@@ -14,9 +14,22 @@ import { DOWNGRADE_FLOORS, FIRMWARE } from "../data/firmware";
 import type { FirmwareVersion } from "../data/firmware";
 import { versionOrdinal } from "./version";
 
+/**
+ * The version a floor is named by: the lowest build its entry covers.
+ *
+ * One matrix row can stand for several builds of one release (`74.00.311A / 74.00.310`). The sources state
+ * the wall at the lowest of them — "from 74.00.310, nothing below 74.00.310" — so naming it by the row's
+ * `id` would put the wall one build too high, and contradict every page that quotes the sources.
+ */
+export const floorName = (floor: FirmwareVersion): string => floor.label
+    .split("/")
+    .map((part) => part.trim())
+    .filter((part) => !Number.isNaN(versionOrdinal(part)))
+    .reduce((lowest, part) => (versionOrdinal(part) < versionOrdinal(lowest) ? part : lowest), floor.id);
+
 export interface Band
 {
-    /** `below 59.00.502`, `59.00.502 → 74.00.311A`, `74.00.311A and above`. */
+    /** `below 59.00.502`, `59.00.502 → 74.00.310`, `74.00.310 and above`. */
     label: string;
     /** Everything in this band, oldest first. */
     entries: FirmwareVersion[];
@@ -35,8 +48,10 @@ export const bands = (): Band[] =>
 
     const label = (index: number): string =>
     {
-        const lower = DOWNGRADE_FLOORS[index - 1]?.id;
-        const upper = DOWNGRADE_FLOORS[index]?.id;
+        const lowerFloor = DOWNGRADE_FLOORS[index - 1];
+        const upperFloor = DOWNGRADE_FLOORS[index];
+        const lower = lowerFloor === undefined ? undefined : floorName(lowerFloor);
+        const upper = upperFloor === undefined ? undefined : floorName(upperFloor);
 
         if (lower === undefined) { return `below ${upper}`; }
         if (upper === undefined) { return `${lower} and above`; }

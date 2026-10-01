@@ -35,18 +35,18 @@ mechanism) · `research/PROCEDURE-DRAFT.md` §7–§8 · `research/FIRMWARE-MATR
 
 ## `/recovery/downgrade.md` — Downgrading
 
-- [ ] What downgrading does and does not achieve. The blunt headline: **coming back down does not restore
+- [X] What downgrading does and does not achieve. The blunt headline: **coming back down does not restore
       tweak access.** After 70.00.335+ the credentials are gone regardless of what you flash next.
-- [ ] The **two version walls**, with the diagram (**downgrade walls**): nothing below **59.00.502**, and
+- [X] The **two version walls**, with the diagram (**downgrade walls**): nothing below **59.00.502**, and
       from ≥**74.00.310** nothing below 74.00.310 — by USB. Crossing either needs an SPI programmer.
-- [ ] Mount **`DowngradeMatrix`** over a static from/to table.
-- [ ] ❓ The unresolved contradiction, stated as such: file order for a downgrade (failsafe-first, as for
+- [X] Mount **`DowngradeMatrix`** over a static from/to table.
+- [X] ❓ The unresolved contradiction, stated as such: file order for a downgrade (failsafe-first, as for
       an upgrade, versus reinstall-first per an older guide). Both have worked; one owner ended with a
       mismatched pair (OS 59.00.502 + failsafe 70.00.100A) that ran but is an undefined state. Do not
       invent a recommendation the evidence does not support.
-- [ ] **No route back to stock Fiat** — no Fiat firmware above 59 exists and Fiat packages do not
+- [X] **No route back to stock Fiat** — no Fiat firmware above 59 exists and Fiat packages do not
       circulate. Say it here too; people look for it in this section.
-- [ ] The old hub may be needed to flash below v70 ⚠️ (reported, unconfirmed).
+- [X] The old hub may be needed to flash below v70 ⚠️ (reported, unconfirmed).
 
 ## `/recovery/brick.md` — Recovering a bricked unit
 

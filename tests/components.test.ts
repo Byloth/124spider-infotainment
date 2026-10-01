@@ -15,6 +15,7 @@ import { createSSRApp, h } from "vue";
 import type { Component } from "vue";
 import { describe, expect, it } from "vitest";
 
+import DowngradeMatrix from "../docs/.vitepress/theme/components/DowngradeMatrix.vue";
 import LinkTable from "../docs/.vitepress/theme/components/LinkTable.vue";
 import PartFinder from "../docs/.vitepress/theme/components/PartFinder.vue";
 import SourceCite from "../docs/.vitepress/theme/components/SourceCite.vue";
@@ -22,6 +23,7 @@ import SourceTable from "../docs/.vitepress/theme/components/SourceTable.vue";
 import SymptomTree from "../docs/.vitepress/theme/components/SymptomTree.vue";
 
 import { FAILURES } from "../docs/.vitepress/data/failures";
+import { DOWNGRADE_PATHS } from "../docs/.vitepress/data/firmware";
 
 import { isHostile, LINKS } from "../docs/.vitepress/data/links";
 import { PARTS } from "../docs/.vitepress/data/parts";
@@ -276,5 +278,22 @@ describe("SymptomTree", () =>
 
         for (const f of FAILURES) { expect(html, f.id).toContain(`id="${f.id}"`); }
         for (const phase of phases) { expect(html, phase).toContain(`id="phase-${phase}"`); }
+    });
+});
+
+describe("DowngradeMatrix", () =>
+{
+    // The complete table on /recovery/downgrade, with or without JavaScript. Every row says what a reader
+    // can or cannot do to their unit, so every row has to show where that comes from.
+    it("renders every path with its caveat and a citation", async () =>
+    {
+        const html = await render(DowngradeMatrix);
+
+        const missing = DOWNGRADE_PATHS.flatMap((d) => [d.from, d.to, d.method, d.caveat ?? ""])
+            .filter((text) => text !== "" && !html.includes(escape(text)));
+
+        expect(missing).toEqual([]);
+        expect(html.match(/class="cite"/g) ?? []).toHaveLength(DOWNGRADE_PATHS.length);
+        expect(html).not.toContain("Unregistered");
     });
 });

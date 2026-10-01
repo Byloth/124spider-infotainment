@@ -11,7 +11,7 @@
 
 import { describe, expect, it } from "vitest";
 
-import { bands } from "../docs/.vitepress/logic/bands";
+import { bands, floorName } from "../docs/.vitepress/logic/bands";
 import { DOWNGRADE_FLOORS, FIRMWARE } from "../docs/.vitepress/data/firmware";
 import { versionOrdinal } from "../docs/.vitepress/logic/version";
 
@@ -71,6 +71,12 @@ describe("bands", () =>
         const labels = bands().map((b) => b.label)
             .join(" | ");
 
-        for (const floor of DOWNGRADE_FLOORS) { expect(labels).toContain(floor.id); }
+        for (const floor of DOWNGRADE_FLOORS) { expect(labels).toContain(floorName(floor)); }
+    });
+
+    it("names each floor by the lowest build it covers, as the sources state it", () =>
+    {
+        // The v74 floor's row is "74.00.311A / 74.00.310"; the wall is at 74.00.310.
+        expect(DOWNGRADE_FLOORS.map(floorName)).toEqual(["59.00.502", "74.00.310"]);
     });
 });

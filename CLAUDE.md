@@ -100,10 +100,10 @@ VitePress 1.6.4, **bun**, Node v24 via nvm. `bun run docs:dev` to serve, `bun ru
   themselves via `import.meta.env.BASE_URL`** (only `SourceCite.vue` needed it — `withBase()` from
   `vitepress` is the idiomatic API but is unavailable in the bare Vitest SSR context, so the env var is
   used instead). A one-time repo setting is required: Pages source = "GitHub Actions".
-- **Twenty-one of the 29 pages are written**; the rest are stubs. `/security/` + `/security/link-safety`, the
+- **Twenty-two of the 29 pages are written**; the rest are stubs. `/security/` + `/security/link-safety`, the
   whole `/firmware/` section (`index`, `regions`, `points-of-no-return`, `obtaining`), and the whole
   `/guide/` "Start here" section (`index`, `eligibility`, `what-changes`, `risks`, and the new `route`), and
-  the whole `/procedure/` section (the hub plus steps 1–5: `prepare`, `flash`, `rebrand`, `hardware`, `verify`) and the whole `/hardware/` section (`index`, `part-numbers`, `oem-vs-clone`) and `/recovery/` (troubleshooting) are finished prose. Every remaining stub carries a warning block pointing at its backing document — keep that
+  the whole `/procedure/` section (the hub plus steps 1–5: `prepare`, `flash`, `rebrand`, `hardware`, `verify`) and the whole `/hardware/` section (`index`, `part-numbers`, `oem-vs-clone`) and `/recovery/` (troubleshooting, downgrading) are finished prose. Every remaining stub carries a warning block pointing at its backing document — keep that
   warning until the page actually stands on its own, so an empty page is never mistaken for guidance, and
   delete it only in the commit that writes the page.
 - **i18n**: English content stays at the root of `docs/` on purpose. VitePress keeps the root locale in
@@ -385,7 +385,15 @@ Read `research/` before doing anything; the headlines:
   touchscreen tweak, A-01; no sound after the hub install, A-25) → 21 entries, `verify-data` expects 19 + 2.
   Found while writing: no source shows a tested way out of a *reinstall certificate failure after the
   failsafe* — the page says so instead of recommending Mazda's ignition-off recovery as safe. 116 tests.
-- **Next:** (1) continue porting the research into the pages — `10` recovery (`downgrade`, `brick`), then `11` reference — written generically for all markets and all starting versions;
+- 2026-10-01: **`/recovery/downgrade` is written** (`TODOs/10`, second page): the "down does not give back tweak
+  access" headline, the two walls (`DowngradeWalls`, first mounted here), every documented path
+  (`DowngradeMatrix`), the three ways out of a dealer-flashed 367 with costs and no winner, the ❓ file-order
+  dispute with no recommendation (moot from 335 on: single package), the ⚠️ old-hub question (A-05, once read as
+  evidence, was a bad stick), and no road back to Fiat. The matrix rows moved out of the component into
+  `firmware.ts` as `DOWNGRADE_PATHS`, each with `sourceIds` (it cited nothing), plus a same-version-reinstall row.
+  **Found:** the diagram named the v74 wall `74.00.311A` (the row's `id`) while every source and page says
+  74.00.310 — `logic/bands.ts` now has `floorName()` (lowest build in the row's `label`), tested. 118 tests.
+- **Next:** (1) continue porting the research into the pages — `10` recovery (`brick`), then `11` reference — written generically for all markets and all starting versions;
   (2) decide where/whether to publish the binaries (proprietary — takedown risk killed every past mirror).
 - **Deferred to a separate task, after the site is complete:** anything specific to the maintainer's own
   car (reading its version string, choosing its route, an actual attempt).

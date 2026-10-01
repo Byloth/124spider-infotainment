@@ -2,7 +2,7 @@
     import { computed } from "vue";
 
     import { DOWNGRADE_FLOORS } from "../../../data/firmware";
-    import { bands as partition } from "../../../logic/bands";
+    import { floorName, bands as partition } from "../../../logic/bands";
 
     // The two version walls, from `research/FIRMWARE-MATRIX.md` §3. Derived rather than drawn: the bands are
     // a partition of `firmware.ts` at the entries flagged `downgradeFloor`, so a new firmware version lands
@@ -51,7 +51,7 @@
     }));
 
     /** The floors, named — used in the description and the prose, so neither can drift from the data. */
-    const floorList = computed(() => DOWNGRADE_FLOORS.map((f) => f.id).join(" and "));
+    const floorList = computed(() => DOWNGRADE_FLOORS.map(floorName).join(" and "));
 
     const width = computed(() => (bands.value.length * PITCH) - PITCH + BAND_W + (MARGIN * 2));
 

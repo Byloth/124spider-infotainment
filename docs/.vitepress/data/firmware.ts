@@ -420,3 +420,79 @@ export const COMMUNITY_TARGET = FIRMWARE.find((f) => f.communityTarget);
 export const DOWNGRADE_FLOORS = FIRMWARE
     .filter((f) => f.downgradeFloor === true)
     .sort((a, b) => (a.pointOfNoReturn ?? 0) - (b.pointOfNoReturn ?? 0));
+
+/** One documented way of moving a unit down, from `research/raw/F-rollback-failures.md` §4. */
+export interface DowngradePath
+{
+    from: string;
+    to: string;
+    method: string;
+    caveat?: string;
+    sourceIds: string[];
+}
+
+/**
+ * Every downgrade the sources document, including the ones that cannot be done by USB and the one that has
+ * never been reported at all. Plain text: `DowngradeMatrix` interpolates these, it does not render markdown.
+ */
+export const DOWNGRADE_PATHS: readonly DowngradePath[] = [
+    {
+        from: "70.00.021 / 70.00.100",
+        to: "59.00.545 or 59.00.502",
+        method: "USB, the same procedure as an upgrade",
+        caveat: "Sources disagree on the file order. Both orders have worked; one owner ended with a mismatched " +
+            "pair that ran but is an undefined state.",
+        sourceIds: ["F-20", "A-05", "F-27"]
+    },
+    {
+        from: "70.00.335 / 352 / 367",
+        to: "70.00.100 or 59.00.502+",
+        method: "USB",
+        caveat: "Coming back down does NOT restore tweak access — the credentials are already gone.",
+        sourceIds: ["A-03", "F-54b", "F-21"]
+    },
+    {
+        from: "70.00.367",
+        to: "70.00.352",
+        method: "USB",
+        caveat: "The documented escape from 367: 352 still takes ID7 v2 over serial during the flash. Since " +
+            "2025 the mp3 method is an alternative to downgrading at all, but on 367 it rests on a single report.",
+        sourceIds: ["F-21", "F-54b", "B-04"]
+    },
+    {
+        from: "74.00.230",
+        to: "70.x or 59.00.502+",
+        method: "USB — bench-tested",
+        sourceIds: ["F-13", "F-19"]
+    },
+    {
+        from: "74.00.310 / 311 / 324",
+        to: "anything below 74.00.310",
+        method: "Not possible over USB",
+        caveat: "Only with an SPI-NOR programmer: write a 70.00.100 failsafe dump and set the boot-select byte.",
+        sourceIds: ["F-19"]
+    },
+    {
+        from: "59.00.502 and above",
+        to: "anything below 59.00.502",
+        method: "Not possible over USB",
+        caveat: "The update screen simply does not list lower versions. Only via SPI-NOR.",
+        sourceIds: ["F-21", "F-27", "F-24", "F-33"]
+    },
+    {
+        from: "Any version",
+        to: "The same version again",
+        method: "USB, as a clean reinstall",
+        caveat: "Reported explicitly for 70.00.335, which installs over itself \"again and again\". Only while " +
+            "the diagnostic screen still opens — that is where every USB flash starts. A unit too broken to " +
+            "open it needs the SPI-NOR route or a replacement.",
+        sourceIds: ["F-24", "A-04"]
+    },
+    {
+        from: "Mazda 70.x",
+        to: "Fiat 59.00.5xx",
+        method: "No report of anyone doing it",
+        caveat: "Fiat packages do not circulate at all. Treat as impossible until someone demonstrates otherwise.",
+        sourceIds: ["A-04", "F-15", "B-10"]
+    }
+];

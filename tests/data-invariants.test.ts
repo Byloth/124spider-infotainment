@@ -20,7 +20,7 @@ import { describe, expect, it } from "vitest";
 
 import { FAILURES } from "../docs/.vitepress/data/failures";
 import { ARTIFACTS } from "../docs/.vitepress/data/files";
-import { FIRMWARE, POINTS_OF_NO_RETURN } from "../docs/.vitepress/data/firmware";
+import { DOWNGRADE_PATHS, FIRMWARE, POINTS_OF_NO_RETURN } from "../docs/.vitepress/data/firmware";
 import { GLOSSARY } from "../docs/.vitepress/data/glossary";
 import { LINKS } from "../docs/.vitepress/data/links";
 import { PARTS } from "../docs/.vitepress/data/parts";
@@ -83,7 +83,8 @@ describe("source references resolve", () =>
         ...FIRMWARE.flatMap((f) => f.sourceIds),
         ...ARTIFACTS.flatMap((a) => a.sourceIds),
         ...PARTS.flatMap((p) => p.sourceIds),
-        ...FAILURES.flatMap((f) => f.sourceIds)
+        ...FAILURES.flatMap((f) => f.sourceIds),
+        ...DOWNGRADE_PATHS.flatMap((d) => d.sourceIds)
     ];
 
     it("every referenced id exists in the registry", () =>
@@ -253,7 +254,9 @@ describe("rendered text", () =>
         ...FIRMWARE.flatMap((f) => [f.notes, ...f.otherRoutes.map((r) => r.note ?? "")]
             .map((text) => [`firmware ${f.id}`, text] as [string, string])),
         ...SOURCES.flatMap((s) => [[`source ${s.id}`, s.title], [`source ${s.id}`, s.summary]] as [string, string][]),
-        ...ARTIFACTS.map((a) => [`artifact ${a.filename}`, a.notes] as [string, string])
+        ...ARTIFACTS.map((a) => [`artifact ${a.filename}`, a.notes] as [string, string]),
+        ...DOWNGRADE_PATHS.flatMap((d) => [d.from, d.to, d.method, d.caveat ?? ""]
+            .map((text) => [`downgrade ${d.from} → ${d.to}`, text] as [string, string]))
     ];
 
     it("carries no markdown, because it is not rendered as markdown", () =>
