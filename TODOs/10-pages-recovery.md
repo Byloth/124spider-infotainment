@@ -10,27 +10,27 @@ mechanism) · `research/PROCEDURE-DRAFT.md` §7–§8 · `research/FIRMWARE-MATR
 
 ## `/recovery/index.md` — Troubleshooting
 
-- [ ] Open with triage, not prose: **is the screen black with the radio still playing?** That is the
+- [X] Open with triage, not prose: **is the screen black with the radio still playing?** That is the
       classic brick — go straight to `/recovery/brick`. Everything else is recoverable from the seat.
-- [ ] The **full 19-row catalogue rendered statically** — symptom → cause(s) → fix(es) → source. This is
+- [X] The **full catalogue rendered statically** (19 rows then; 21 now — two 124-forum rows added, A-01 §2.9 and A-25) — symptom → cause(s) → fix(es) → source. This is
       the no-JS baseline and it must be complete on its own.
-- [ ] Mount **`SymptomTree`** over it for guided narrowing.
-- [ ] Group by phase so the reader can find themselves: during the flash · after the flash · after
+- [X] Mount **`SymptomTree`** over it for guided narrowing.
+- [X] Group by phase so the reader can find themselves: during the flash · after the flash · after
       tweaking · after the hardware install.
-- [ ] The entries that matter most, each written properly rather than as a table cell:
-  - [ ] **Black screen, radio plays, controls dead** — power lost between failsafe and reinstall.
-  - [ ] **"Install Not Successful: System Failure" loop at ~2 %** — reinstall attempted before failsafe,
+- [X] The entries that matter most, each written properly rather than as a table cell:
+  - [X] **Black screen, radio plays, controls dead** — power lost between failsafe and reinstall.
+  - [X] **"Install Not Successful: System Failure" loop at ~2 %** — reinstall attempted before failsafe,
         or a corrupt file, or a bad stick, or tweaks left installed. Mazda's ROOM-fuse retry.
-  - [ ] **"Failed to validate package certificate"** — antivirus altered the download, partial file, bad
+  - [X] **"Failed to validate package certificate"** — antivirus altered the download, partial file, bad
         stick, or **the new hub fitted before the update**.
-  - [ ] **Stuck at 19–21 %** — unreliable stick.
-  - [ ] **Stick not recognised** — wrong format, USB 3.0, >16 GB, dead car port; or you are ≥59.00.502
+  - [X] **Stuck at 19–21 %** — unreliable stick.
+  - [X] **Stick not recognised** — wrong format, USB 3.0, >16 GB, dead car port; or you are ≥59.00.502
         looking for older versions, which are hidden by design.
-  - [ ] **Boot loop or half-dead UI after tweaking** — v56-era packages run on v70. Two 124s ended up
+  - [X] **Boot loop or half-dead UI after tweaking** — v56-era packages run on v70. Two 124s ended up
         needing a used CMU.
-  - [ ] **Navigation shows only a compass** — expected on Mazda firmware; the fix is the NNG restore.
-  - [ ] **Rebranding dialog never appears** — ID7 skipped or silently failed.
-- [ ] Things mistaken for faults: a Mazda logo flashing before the Fiat animation after tweaking; a slow
+  - [X] **Navigation shows only a compass** — expected on Mazda firmware; the fix is the NNG restore.
+  - [X] **Rebranding dialog never appears** — ID7 skipped or silently failed.
+- [X] Things mistaken for faults: a Mazda logo flashing before the Fiat animation after tweaking; a slow
       first boot.
 
 ## `/recovery/downgrade.md` — Downgrading
@@ -73,6 +73,6 @@ mechanism) · `research/PROCEDURE-DRAFT.md` §7–§8 · `research/FIRMWARE-MATR
 
 ## Done when
 
-- [ ] The triage question is the first thing on `/recovery/`.
-- [ ] All 19 catalogue rows are present without JS.
+- [X] The triage question is the first thing on `/recovery/`.
+- [X] All catalogue rows (now 21) are present without JS — `SymptomTree` SSR, tested in `components.test.ts`.
 - [ ] Nothing in this section promises a recovery route that the sources do not actually support.

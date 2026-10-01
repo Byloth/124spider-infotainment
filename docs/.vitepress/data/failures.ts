@@ -1,5 +1,6 @@
 /**
- * The failure catalogue — 19 entries from `research/raw/F-rollback-failures.md` §3.
+ * The failure catalogue — the 19 rows of `research/raw/F-rollback-failures.md` §3, plus two from the 124 forum
+ * (`research/raw/A-124spider-forum.md` §2.9 and A-25).
  *
  * These pages get read by someone with a dead screen in a parked car, so the shape matters: symptom
  * first, in the words an owner would use, then causes, then what actually fixed it for the people who
@@ -140,8 +141,9 @@ export const FAILURES: readonly Failure[] = [
         phase: "during-flash",
         severity: "serious",
         sourceIds: ["F-26", "F-19", "F-53"],
-        caveat: "❓ The AIO FAQ says updating with tweaks installed is safe; two bricks were nevertheless attributed " +
-            "to it. The cautious reading wins here."
+        caveat: "❓ The AIO FAQ says updating with tweaks installed is safe; two failed updates were nevertheless " +
+            "attributed to leftover tweaks — failed updates, not bricks, and removing the tweaks fixed one. The " +
+            "cautious reading wins here."
     },
     {
         id: "boot-loop-after-tweaks",
@@ -162,6 +164,16 @@ export const FAILURES: readonly Failure[] = [
         phase: "after-tweaks",
         severity: "serious",
         sourceIds: ["F-02", "F-06", "F-54a", "F-03"]
+    },
+    {
+        id: "aa-no-sound-after-tweaks",
+        symptom: "Android Auto connects and works, but plays no sound.",
+        causes: ["The touchscreen-while-moving tweak is installed"],
+        fixes: ["Uninstall that tweak"],
+        phase: "after-tweaks",
+        severity: "recoverable",
+        sourceIds: ["A-01"],
+        caveat: "⚠️ A single report."
     },
     {
         id: "dealer-flashed-latest",
@@ -268,6 +280,16 @@ export const FAILURES: readonly Failure[] = [
         severity: "recoverable",
         sourceIds: ["F-07"],
         caveat: "⚠️ A single anecdote."
+    },
+    {
+        id: "no-sound-after-hardware",
+        symptom: "No sound at all after the hub install, CarPlay included.",
+        causes: ["A speaker or ribbon connector not fully seated during the dash work"],
+        fixes: ["Re-seat the connectors behind the unit"],
+        phase: "hardware",
+        severity: "recoverable",
+        sourceIds: ["A-25"],
+        caveat: "⚠️ A single report."
     },
     {
         id: "serial-adapter-burned",

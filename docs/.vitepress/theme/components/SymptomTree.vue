@@ -1,11 +1,15 @@
 <script lang="ts" setup>
     import { computed, ref } from "vue";
 
+    import SourceCite from "./SourceCite.vue";
+
     import { FAILURES } from "../../data/failures";
     import type { FailurePhase } from "../../data/types";
 
     const phase = ref<FailurePhase | "">("");
 
+    // In the reader's order: what can go wrong first, what can go wrong last. The ids double as anchors,
+    // so a page can link straight to a group.
     const PHASES: { value: FailurePhase, label: string }[] = [
         { value: "during-flash", label: "During the firmware flash" },
         { value: "after-flash", label: "After the flash" },
@@ -13,25 +17,21 @@
         { value: "hardware", label: "After the hardware install" }
     ];
 
-    const rows = computed(() =>
-        (phase.value === "" ? FAILURES : FAILURES.filter((f) => f.phase === phase.value)));
+    // Grouped rather than flat: someone looking for their fault knows *when* it happened before they know
+    // what it is called. Unfiltered — which is also the server-rendered, no-JS state — shows every group.
+    const groups = computed(() => PHASES
+        .filter((p) => phase.value === "" || p.value === phase.value)
+        .map((p) => ({ ...p, rows: FAILURES.filter((f) => f.phase === p.value) }))
+        .filter((g) => g.rows.length > 0));
 
-    const bricks = computed(() => rows.value.filter((f) => f.severity === "brick"));
+    const shown = computed(() => groups.value.reduce((n, g) => n + g.rows.length, 0));
+    const bricks = computed(() => groups.value
+        .flatMap((g) => g.rows)
+        .filter((f) => f.severity === "brick").length);
 </script>
 
 <template>
     <div class="symptom-tree">
-        <div class="custom-block danger">
-            <p class="custom-block-title">
-                Start here
-            </p>
-            <p>
-                <strong>Is the screen black while the radio still plays?</strong> That is the classic
-                brick and it cannot be fixed from the driver's seat — go straight to the recovery page.
-                Everything else on this page is recoverable where you sit.
-            </p>
-        </div>
-
         <div class="controls">
             <label for="sym-phase">When did it happen?</label>
             <select id="sym-phase" v-model="phase">
@@ -45,43 +45,59 @@
                 </option>
             </select>
 
-            <span class="count">{{ rows.length }} of {{ FAILURES.length }}</span>
+            <span class="count">{{ shown }} of {{ FAILURES.length }}</span>
         </div>
 
-        <p v-if="bricks.length > 0" class="brick-note">
-            {{ bricks.length }} of these need a flash programmer or a replacement unit.
+        <p v-if="bricks > 0" class="brick-note">
+            {{ bricks }} of these need a flash programmer or a replacement unit.
         </p>
 
-        <details v-for="f in rows"
-                 :key="f.id"
-                 class="failure">
-            <summary>
-                {{ f.symptom }}
-                <span class="severity" :class="f.severity">{{ f.severity }}</span>
-            </summary>
+        <section v-for="g in groups"
+                 :id="`phase-${g.value}`"
+                 :key="g.value"
+                 class="group">
+            <!-- A real heading, so screen-reader heading navigation reaches each group. It carries no id,
+                 so VitePress's outline leaves it out. -->
+            <h3 class="group-title">
+                {{ g.label }}
+            </h3>
 
-            <p class="label">
-                Likely causes
-            </p>
-            <ul>
-                <li v-for="(c, i) in f.causes" :key="i">
-                    {{ c }}
-                </li>
-            </ul>
+            <details v-for="f in g.rows"
+                     :id="f.id"
+                     :key="f.id"
+                     class="failure">
+                <summary>
+                    {{ f.symptom }}
+                    <span class="severity" :class="f.severity">{{ f.severity }}</span>
+                </summary>
 
-            <p class="label">
-                What worked
-            </p>
-            <ul>
-                <li v-for="(x, i) in f.fixes" :key="i">
-                    {{ x }}
-                </li>
-            </ul>
+                <p class="label">
+                    Likely causes
+                </p>
+                <ul>
+                    <li v-for="(c, i) in f.causes" :key="i">
+                        {{ c }}
+                    </li>
+                </ul>
 
-            <p v-if="f.caveat" class="caveat">
-                {{ f.caveat }}
-            </p>
-        </details>
+                <p class="label">
+                    What worked
+                </p>
+                <ul>
+                    <li v-for="(x, i) in f.fixes" :key="i">
+                        {{ x }}
+                    </li>
+                </ul>
+
+                <p v-if="f.caveat" class="caveat">
+                    {{ f.caveat }}
+                </p>
+
+                <p class="sources">
+                    Sources<SourceCite :ids="f.sourceIds.join(',')" />
+                </p>
+            </details>
+        </section>
     </div>
 </template>
 
@@ -129,6 +145,8 @@
     color: var(--vp-c-text-2);
     font-size: 13px;
 }
+
+.group-title { margin: 24px 0 8px; }
 
 .failure
 {
@@ -183,6 +201,13 @@ ul
     padding-left: 20px;
     font-size: 14px;
     line-height: 22px;
+}
+
+.sources
+{
+    margin: 12px 0 0;
+    color: var(--vp-c-text-2);
+    font-size: 13px;
 }
 
 .caveat

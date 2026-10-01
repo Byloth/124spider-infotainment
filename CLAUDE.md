@@ -100,10 +100,10 @@ VitePress 1.6.4, **bun**, Node v24 via nvm. `bun run docs:dev` to serve, `bun ru
   themselves via `import.meta.env.BASE_URL`** (only `SourceCite.vue` needed it — `withBase()` from
   `vitepress` is the idiomatic API but is unavailable in the bare Vitest SSR context, so the env var is
   used instead). A one-time repo setting is required: Pages source = "GitHub Actions".
-- **Twenty of the 29 pages are written**; the rest are stubs. `/security/` + `/security/link-safety`, the
+- **Twenty-one of the 29 pages are written**; the rest are stubs. `/security/` + `/security/link-safety`, the
   whole `/firmware/` section (`index`, `regions`, `points-of-no-return`, `obtaining`), and the whole
   `/guide/` "Start here" section (`index`, `eligibility`, `what-changes`, `risks`, and the new `route`), and
-  the whole `/procedure/` section (the hub plus steps 1–5: `prepare`, `flash`, `rebrand`, `hardware`, `verify`) and the whole `/hardware/` section (`index`, `part-numbers`, `oem-vs-clone`) are finished prose. Every remaining stub carries a warning block pointing at its backing document — keep that
+  the whole `/procedure/` section (the hub plus steps 1–5: `prepare`, `flash`, `rebrand`, `hardware`, `verify`) and the whole `/hardware/` section (`index`, `part-numbers`, `oem-vs-clone`) and `/recovery/` (troubleshooting) are finished prose. Every remaining stub carries a warning block pointing at its backing document — keep that
   warning until the page actually stands on its own, so an empty page is never mistaken for guidance, and
   delete it only in the commit that writes the page.
 - **i18n**: English content stays at the root of `docs/` on purpose. VitePress keeps the root locale in
@@ -377,7 +377,15 @@ Read `research/` before doing anything; the headlines:
   matters for a 124), the clone P-code table (E-44…E-48; "same code, different hub"), the ❓ wireless-hub
   firmware dispute (B-16 vs E-45/E-48), and the site's recommendation labelled as such. `OPEN-QUESTIONS` 10c
   corrected: 74.x no longer costs tweak access outright (mp3 confirmed on 74.00.324/311).
-- **Next:** (1) continue porting the research into the pages — `10` recovery, then `11` reference — written generically for all markets and all starting versions;
+- 2026-10-01: **`/recovery/` (troubleshooting) is written** (`TODOs/10`, first page): the brick triage first,
+  eight common faults written out (each linking to its catalogue entry), things that are not faults, then the
+  full catalogue through `SymptomTree` — now grouped by phase, with per-entry anchors (`#<failure id>`,
+  `#phase-<phase>`) and `SourceCite` sources (it showed none before). `failures.ts`: the stale "two bricks"
+  caveat corrected to match OPEN-QUESTIONS #21; two 124-forum rows added (AA no sound with the
+  touchscreen tweak, A-01; no sound after the hub install, A-25) → 21 entries, `verify-data` expects 19 + 2.
+  Found while writing: no source shows a tested way out of a *reinstall certificate failure after the
+  failsafe* — the page says so instead of recommending Mazda's ignition-off recovery as safe. 116 tests.
+- **Next:** (1) continue porting the research into the pages — `10` recovery (`downgrade`, `brick`), then `11` reference — written generically for all markets and all starting versions;
   (2) decide where/whether to publish the binaries (proprietary — takedown risk killed every past mirror).
 - **Deferred to a separate task, after the site is complete:** anything specific to the maintainer's own
   car (reading its version string, choosing its route, an actual attempt).

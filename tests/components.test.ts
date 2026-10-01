@@ -1,5 +1,5 @@
 /**
- * The two components the security pages introduced.
+ * The components whose server-rendered output is a page's no-JS baseline.
  *
  * Both are pure functions of the data with no state and no lifecycle, so they are testable the same way
  * the diagrams are: render to a string through `@vue/server-renderer` and assert on the relationship
@@ -19,10 +19,20 @@ import LinkTable from "../docs/.vitepress/theme/components/LinkTable.vue";
 import PartFinder from "../docs/.vitepress/theme/components/PartFinder.vue";
 import SourceCite from "../docs/.vitepress/theme/components/SourceCite.vue";
 import SourceTable from "../docs/.vitepress/theme/components/SourceTable.vue";
+import SymptomTree from "../docs/.vitepress/theme/components/SymptomTree.vue";
+
+import { FAILURES } from "../docs/.vitepress/data/failures";
 
 import { isHostile, LINKS } from "../docs/.vitepress/data/links";
 import { PARTS } from "../docs/.vitepress/data/parts";
 import { SOURCES } from "../docs/.vitepress/data/sources";
+
+const escape = (text: string): string => text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 
 const render = (component: Component, props?: Record<string, unknown>): Promise<string> =>
     renderToString(createSSRApp({ render: () => h(component, props) }));
@@ -219,13 +229,6 @@ describe("SourceTable", () =>
 
 describe("PartFinder", () =>
 {
-    const escape = (text: string): string => text
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-
     // Server-rendered with no profile, this table is the no-JS baseline for /hardware/part-numbers, so
     // everything the data holds has to reach the markup: a kit's contents carry part numbers that appear
     // nowhere else, and a price without its note can read as a genuine-part price when it is not.
@@ -240,5 +243,38 @@ describe("PartFinder", () =>
         ]).filter((text) => text !== "" && !html.includes(escape(text)));
 
         expect(missing).toEqual([]);
+    });
+});
+
+describe("SymptomTree", () =>
+{
+    // Server-rendered with no filter, this is the whole catalogue on /recovery/ for a reader without
+    // JavaScript — and that reader may be sitting in a car with a dead screen. Every entry, every
+    // citation and every anchor the page links to has to be in the markup.
+    it("renders every failure, with its causes, fixes and caveat", async () =>
+    {
+        const html = await render(SymptomTree);
+
+        const missing = FAILURES.flatMap((f) => [f.symptom, ...f.causes, ...f.fixes, f.caveat ?? ""])
+            .filter((text) => text !== "" && !html.includes(escape(text)));
+
+        expect(missing).toEqual([]);
+    });
+
+    it("cites every source of every failure", async () =>
+    {
+        const html = await render(SymptomTree);
+
+        for (const id of new Set(FAILURES.flatMap((f) => f.sourceIds))) { expect(html, id).toContain(`>${id}</a>`); }
+        expect(html).not.toContain("Unregistered");
+    });
+
+    it("anchors every failure and every phase group", async () =>
+    {
+        const html = await render(SymptomTree);
+        const phases = new Set(FAILURES.map((f) => f.phase));
+
+        for (const f of FAILURES) { expect(html, f.id).toContain(`id="${f.id}"`); }
+        for (const phase of phases) { expect(html, phase).toContain(`id="phase-${phase}"`); }
     });
 });

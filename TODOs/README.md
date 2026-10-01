@@ -31,7 +31,7 @@ when every child is `[X]`.
 | 08b | [Procedure · Flash](08b-procedure-flash.md) | 18 | `[X]` | Prepare + flash — the brick-risk half (USB prep, failsafe→reinstall, the pedal rule) |
 | 08c | [Procedure · Rebrand](08c-procedure-rebrand.md) | 25 | `[X]` | Rebrand + hardware + verify — the three rebrand routes, the hub fit, the final checks |
 | 09 | [Pages · Hardware](09-pages-hardware.md) | 22 | `[X]` | The kit, part numbers per market, genuine vs clone |
-| 10 | [Pages · Recovery](10-pages-recovery.md) | 33 | `[ ]` | Troubleshooting, downgrading, un-bricking |
+| 10 | [Pages · Recovery](10-pages-recovery.md) | 33 | `[~]` | Troubleshooting, downgrading, un-bricking |
 | 11 | [Pages · Reference](11-pages-reference.md) | 31 | `[ ]` | Sources, inventory, open questions, glossary, changelog |
 | 12 | [Verification](12-verification.md) | 28 | `[ ]` | Build, typecheck, lint, no-JS, dark mode, responsive, hash verifier |
 | 99 | [Deferred](99-deferred.md) | 26 | `[ ]` | Deploy, i18n, binary hosting, the maintainer's own car |
@@ -77,7 +77,7 @@ today serves a scam site.
 - **Binaries: collected and verified.** ~11 GB in the git-ignored `downloads/`, all 28 files hashed in
   `downloads/CHECKSUMS.sha256`. EU, ADR and NA 70.00.100A all present and matching community MD5s.
   20 files scanned clean by VirusTotal; 7 exceed every scanner's size limit and never can be.
-- **Site: twenty pages are written** (files 05, 06, 07, the whole procedure 08a–08c, and 09). `/security/` (2 pages) is finished prose — the
+- **Site: twenty-one pages are written** (files 05, 06, 07, the whole procedure 08a–08c, 09, and `/recovery/` from 10). `/security/` (2 pages) is finished prose — the
   section that exists nowhere else, plus the live hijacked-domain warning. The whole `/firmware/` section
   (4 pages) stands: the version matrix, regions and file naming, points of no return (classic rule vs. the
   2025 mp3 nuance, confidence intact), and obtaining and verifying. And the `/guide/` "Start here" section
