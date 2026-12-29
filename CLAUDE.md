@@ -113,8 +113,10 @@ VitePress 1.6.4, **bun**, Node v24 via nvm. `bun run docs:dev` to serve, `bun ru
 - **i18n**: English content stays at the root of `docs/` on purpose. VitePress keeps the root locale in
   place and gives other locales a subdirectory, so adding Italian later needs only a `locales` key.
 - `bun run docs:build` fails on dead links by design — use it as the link checker.
-- Known: `bun audit` reports esbuild advisories reaching in through vite. Dev-server-only, no fix on the
-  VitePress 1.x line. Accepted for a locally-served docs site; revisit if the site is ever deployed.
+- **`bun audit`, 2026-12-29:** two moderate advisories, both on `minimatch` under ESLint: a crafted pattern can slow
+  the linter down. It only ever reads this repository. The published site is static and ships none of these packages.
+  VitePress 1.6.4 asks for Vite 5, which has a critical hole when the dev server is exposed (`docs:dev --host`), so
+  `package.json` overrides it with Vite 6; the pages built with either are identical. Dependabot alerts are on.
 
 ## Writing components (VitePress theme)
 
