@@ -18,8 +18,8 @@ below cover.
 
 ::: warning Nothing here has been tested on a car by this project
 Every step in this procedure is a synthesis of community reports and Mazda's own documents. Where a step
-rests on a single report it is marked as such. Read the whole of your route before you start, and treat
-the tidy layout of these pages as presentation, not as proof that it works.
+rests on a single report it is marked: ⚠️ one report, or unconfirmed; ❓ the sources disagree. Read the whole of your
+route before you start, and treat the tidy layout of these pages as presentation, not as proof that it works.
 :::
 
 ## What restores it
@@ -161,55 +161,8 @@ screen<SourceCite ids="B-04" />. The published fix is a USB tweak stick, which a
 
 ### Without ID7: the serial console {#serial-console}
 
-The wiring below is also what the [serial route in step 2](/procedure/flash#what-your-route-changes)
-needs during its flash. This is the pre-2025 way in. It still works on 59.00.502 up to 70.00.100<SourceCite ids="C2-08,C2-10" />,
-but it is much more work than the mp3 method, and it leaves ID7 installed permanently. Treat it as the
-fallback.
-
-::: danger The canonical guide for this is on a hijacked domain
-Old guides and forum posts send you to `mazdatweaks.com/serial/`. That address now serves a scam site.
-[Old guides and dead links](/security/link-safety) has the details. Do not follow the link, and do not
-download anything from that domain. The steps below come from a surviving 124-specific write-up<SourceCite ids="F-51" />.
-:::
-
-**What you need:** a CP2102 USB-to-serial adapter with **3.3 V** signals (an owner's warning about the others:
-*"5V variants - not good"* ⚠️<SourceCite ids="C2-10" />), **insulated, solid-core** wire, a 10 mm socket with an
-extension, a terminal program (PuTTY or SecureCRT), and a stick holding an `XX` folder with the ID7
-recovery scripts. For this use, MZD-AIO 2.7.9 or later generates the `XX` folder: **Autorun & Recovery**,
-with "Recovery Via Serial Connection" and "Install ID_7 Recovery Scripts Pack" ticked<SourceCite ids="F-51" />.
-Do not mix its contents with the ID7 v2 `ID7_Recovery_XX` pack<SourceCite ids="C2-10" />.
-
-::: danger A bare wire destroyed an adapter and the unit's serial port
-One 124 owner's transmit wire touched the unit's metal case. The adapter burned out, and the unit's
-serial port no longer answered<SourceCite ids="F-60" /> (⚠️ read only as a search snippet). Use insulated solid-core wire, and check the
-connections with a multimeter before you power anything.
-:::
-
-1. **Get to the back of the unit.** Remove the centre panel with the hazard switch, then the unit's 10 mm
-   bolt, and slide the unit out far enough to reach its connectors<SourceCite ids="F-51" />.
-   [Step 4](/procedure/hardware) has the trim in order.
-2. **Wire three connections** on the unit's main power connector: the adapter's **RX to pin 2S**, its
-   **TX to pin 2T**, and **ground** to the unit's metal case, for example wedged under a slightly
-   loosened case screw. Each wire goes about an inch into the connector<SourceCite ids="F-51" />.
-   ❓ Two sources label these pins the opposite way round<SourceCite ids="F-51,F-62" />. If the console
-   stays silent, swap RX and TX.
-3. **Open the console**: the adapter's COM port, **115200 baud**, 8 data bits, no parity, 1 stop bit. Text
-   should scroll even with the car off.
-4. Plug in the stick with the `XX` folder. Press START once without the pedals to reach ACC.
-5. Reboot the unit by holding **Nav + Mute** for 10 seconds or more. Press Enter in the console. At
-   `login`, type **`user`**, then the password **`jci`**. The text scrolls so fast that you cannot see
-   your typing. Paste rather than type<SourceCite ids="F-51,C2-08" />.
-6. Paste this and press Enter<SourceCite ids="F-51" />:
-
-   ```sh
-   cp -r /mnt/sd*/XX/* /mnt/data_persist/dev/bin/; chmod +x /mnt/data_persist/dev/bin/autorun; /mnt/data_persist/dev/bin/autorun
-   ```
-
-7. Remove the stick and switch off. **ID7 is now installed**, with everything [the security section](/security/#what-id7-installs)
-   describes. From here, the tool runs from a plain USB stick exactly as in the ID7 route:
-   ignition off, SD out, ACC, FM, stick in the upper port, and wait for the dialogs. The
-   [ID7 block above](#with-id7) has those steps in full.
-8. When the tool has run, disconnect the three wires, slide the unit back, and refit the bolt and trim.
+The older way in, on 59.00.502 up to 70.00.100: more work than the mp3 method, with the dashboard apart, and it leaves
+ID7 installed. It has [its own page](/procedure/serial#on-59-00-502-to-70-00-100).
 
 </RouteBranch>
 
@@ -217,7 +170,7 @@ connections with a multimeter before you power anything.
 
 ### ID7 v2, put back during the flash {#id7-v2}
 
-You pasted the ID7 v2 command at the end of step 2, so the unit runs scripts from USB again, as with
+You pasted the ID7 v2 command at the end of the flash, so the unit runs scripts from USB again, as with
 ID7<SourceCite ids="C2-11" />. The procedure is the one in the ID7 route: ignition off, SD out, ACC, FM,
 stick in the upper port, wait for the dialogs.
 
@@ -248,10 +201,10 @@ anyway. It worked for the owner who reported it. Nobody has tested it more widel
    there<SourceCite ids="A-13" />. On 352 nobody has reported trying. The script needs the edit above.
 2. **Downgrade to 70.00.100 by USB, then the mp3 method there**, with the script as it is. ⚠️ Each half has been done.
    Nobody reports both on one car.
-3. **The serial console**, as described here. It is the documented way, and the most invasive.
+3. **The [serial console](/procedure/serial#on-70-00-335-or-352).** It is the documented way, and the most invasive.
 
 ID7 v2 is wiped by every later flash, so after any future update the serial console and step 2's paste
-come back. If the dialogs never appear, the paste did not take. [Step 2](/procedure/flash#what-your-route-changes)
+come back. If the dialogs never appear, the paste did not take. [The serial page](/procedure/serial#on-70-00-335-or-352)
 has the check to do before you close the dash.
 
 </RouteBranch>

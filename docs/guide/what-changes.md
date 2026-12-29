@@ -3,6 +3,7 @@ title: What you gain and lose
 ---
 
 <script lang="ts" setup>
+import GlossaryTip from "@theme/components/GlossaryTip.vue";
 import SourceCite from "@theme/components/SourceCite.vue";
 </script>
 
@@ -25,7 +26,7 @@ That is the whole reason for doing this. Everything else on the page is the cost
 ## What you lose but can get back
 
 All of these are restored by the rebranding tool **`MazdaToFiatV70AIO`** (with factory navigation needing
-its bundled folder swap). Every one of them depends on **tweak access** — ID7, serial, or the mp3 method —
+its bundled folder swap). Every one of them depends on <GlossaryTip term="tweak access">**tweak access**</GlossaryTip> — ID7, serial, or the mp3 method —
 so whether you can apply them at all is decided by your firmware version. See
 [points of no return](/firmware/points-of-no-return) and [what the tweaks leave on your car](/security/).
 

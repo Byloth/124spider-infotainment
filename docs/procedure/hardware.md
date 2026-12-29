@@ -3,7 +3,6 @@ title: 4 · Install the hardware
 ---
 
 <script lang="ts" setup>
-import PartFinder from "@theme/components/PartFinder.vue";
 import SourceCite from "@theme/components/SourceCite.vue";
 import StepChecklist from "@theme/components/StepChecklist.vue";
 import HubWiring from "@theme/components/diagrams/HubWiring.vue";
@@ -19,8 +18,8 @@ easy part.
 
 ::: warning Nothing here has been tested on a car by this project
 Every step in this procedure is a synthesis of community reports and Mazda's own documents. Where a step
-rests on a single report it is marked as such. Read the whole of your route before you start, and treat
-the tidy layout of these pages as presentation, not as proof that it works.
+rests on a single report it is marked: ⚠️ one report, or unconfirmed; ❓ the sources disagree. Read the whole of your
+route before you start, and treat the tidy layout of these pages as presentation, not as proof that it works.
 :::
 
 ## Before you start
@@ -41,11 +40,16 @@ The kit is one hub and a set of two cables. Nothing else is needed: the hub clip
 old one came out of<SourceCite ids="E-08,E-10" />. The hub is the same part worldwide. The cable set has a
 different number in each market, but reports say any of them fits any car<SourceCite ids="E-10,E-19" />.
 
-<PartFinder />
+| Market | Hub | Cable set |
+| --- | --- | --- |
+| **North America** | `TK78-66-9U0C` (now `-9U0E`) | `C922-V6-605A`, or both together as kit `0000-8F-Z34` |
+| **Europe and UK** | `TK78-66-9U0C` (now `-9U0E`) | `C830-V6-60Z` |
+| **ADR** | `TK78-66-9U0C` (now `-9U0E`) | `C924-V6-605` |
+
+[Part numbers](/hardware/part-numbers) has the sources, the prices seen and where to buy.
 
 The **3-inch display** of the base Classica is not compatible. The kit needs the 7-inch screen<SourceCite ids="A-01,B-01" />.
-Genuine hubs, clones and how to tell them apart are covered in [the hardware section](/hardware/), and
-the full part-number list is on [part numbers](/hardware/part-numbers).
+Genuine hubs, clones and how to tell them apart are covered in [the hardware section](/hardware/).
 
 ## Tools and time
 

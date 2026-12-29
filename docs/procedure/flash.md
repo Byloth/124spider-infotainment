@@ -6,45 +6,30 @@ title: 2 · Flash the firmware
 import FlashTimer from "@theme/components/FlashTimer.vue";
 import RouteBranch from "@theme/components/RouteBranch.vue";
 import SourceCite from "@theme/components/SourceCite.vue";
-import StepChecklist from "@theme/components/StepChecklist.vue";
+import TickSteps from "@theme/components/TickSteps.vue";
 import FlashSequence from "@theme/components/diagrams/FlashSequence.vue";
 </script>
 
 # 2 · Flash the firmware
 
-This is the step that can brick the unit. It is also the step with the best documentation, because it is
-Mazda's own dealer procedure and Mazda has written it down in detail. This page explains that procedure
-for a 124 owner working without a dealer. It covers the order of the two files, the one rule that
-prevents the classic brick, what the car looks like when the flash has worked, and what to do when it has
-not.
+This is the step that can brick the unit. It is also the best documented one, because it is Mazda's own dealer
+procedure. This page explains it for a 124 owner working without a dealer.
 
 ::: warning Nothing here has been tested on a car by this project
 Every step in this procedure is a synthesis of community reports and Mazda's own documents. Where a step
-rests on a single report it is marked as such. Read the whole of your route before you start, and treat
-the tidy layout of these pages as presentation, not as proof that it works.
+rests on a single report it is marked: ⚠️ one report, or unconfirmed; ❓ the sources disagree. Read the whole page before
+you start.
 :::
 
 **Mazda's procedure is the authority. This page is a commentary on it.** Have it printed and in the car:
-[step 1](/procedure/prepare#print-mazdas-procedure) says which version<SourceCite ids="F-49,D-04" />. Where this page and Mazda's document seem to disagree,
-stop and work out why before you go on.
+[step 1](/procedure/prepare#print-mazdas-procedure) says which version<SourceCite ids="F-49,D-04" />.
 
 ## Before you start
 
-This step assumes [step 1](/procedure/prepare) is finished. If you have come straight here, check each of
-these first. Several of them cannot be put right once the flash has started.
-
-- The car still has its **original USB hub**. The new CarPlay / Android Auto hub is fitted only in
-  step 4, and Mazda's own instructions say the software cannot be updated through it<SourceCite ids="E-08,E-21" />.
-- The stick is FAT32, formatted on Windows, has passed H2testw, and holds **only** the firmware files for
-  your market. Every file has matched its hash.
-- A **second stick**, prepared and checked in the same way, is in the car.
-- Every phone is un-paired, in the car and on the phone. The navigation SD card and every other USB and
-  AUX device are out.
-- Existing tweaks are uninstalled, **except ID7**, and stored fault codes are cleared.
-- A battery charger is connected, and the blower, rear defogger and lamps are off<SourceCite ids="F-50" />.
-- If your route installs ID7 from USB, it is **already installed**. After this step that is no longer
-  possible.
-- You have an hour with nobody needing the car, and a phone or kitchen timer that is not this web page.
+**[Step 1](/procedure/prepare) must be finished.** Go through [its checklist](/procedure/prepare#before-you-flash) again in the
+car. Three things on it cannot be put right once the flash has started: the **original USB hub** is fitted, a **second
+stick** with the same checked files is within reach, and the **battery charger** is connected. Have a phone or kitchen
+timer that is not this web page.
 
 ## Which flash your route does
 
@@ -57,43 +42,12 @@ Most routes flash the same thing: the two-file [70.00.100A](/firmware/#v70-00-10
 | **Serial console during the flash** | One `…_update.up` (70.00.335 or 352) + the `XX` folder | A single-file flash with a serial console attached, and one command pasted at the end |
 | **The mp3 method only** | Depends on the exact build | A downgrade on 70.00.367, possibly nothing at all on 74.x |
 
-The differences are written out in full [at the end of this page](#what-your-route-changes). Read your
-route's block before you start, not after.
+If yours is one of the last two, read [its block](#what-your-route-changes) now. If your car **already reads 70.00.100**,
+there is nothing to flash: go on to [step 3](/procedure/rebrand).
 
-Three things are true of every route:
-
-- The files must match your car's market: `NA`, `EU` or `ADR` in the filename. An ADR car shows `4A` on its
-  screen. The [regions page](/firmware/regions) explains the codes, and what to do with a Japanese car. Flashing another market's firmware is treated
-  everywhere as a brick risk.
-- From 70.00.335 onwards, Mazda merged the two files into one: *"'Fail Safe Package' has been eliminated
-  since 70.00.335. No need to perform Failsafe installation process since then."*<SourceCite ids="F-49" />
-  If you see only one package, that is why.
-- If your car **already reads 70.00.100** for your market, the target build is already installed and
-  this step has nothing to add. Go on to [step 3](/procedure/rebrand).
-
-## Why the order matters, and where the unit dies
-
-A two-file release has a **failsafe** package (about 7 MB) and a **reinstall** package (0.9–2.3 GB). The
-failsafe goes first and replaces the unit's boot and recovery images. The reinstall follows and replaces
-the operating system<SourceCite ids="B-01,F-62" />.
-
-<FlashSequence />
-
-The dangerous moment is the gap between them. Once the failsafe is in, the unit is set to boot something
-that does not match the system still installed. One reverse-engineer put it this way: *"it cannot boot
-anymore"* if the power goes before the reinstall has run<SourceCite ids="F-19" />. The symptom is always
-the same: a **black screen, the last radio station still playing, and the knob and touchscreen
-dead**<SourceCite ids="F-19,F-22,F-37" />. The reset button combinations do nothing. It is recoverable,
-but only on the bench, with the unit out of the car. [Risks and one-way doors](/guide/risks#the-brick-and-exactly-how-it-happens)
-has the costs.
-
-**Treat the order as a one-way choice.** Choosing the reinstall before the failsafe gives an "Install not
-successful: System failure" loop at about 2 %<SourceCite ids="F-23,F-47,F-19" />. One owner is reported to
-have got out by repeating Mazda's recovery, but this project has read that report only as a search
-snippet<SourceCite ids="F-57" /> ⚠️. Others found no way out. One "tried more then 100
-times"<SourceCite ids="F-19" />. One 124 that ended in a reboot loop had been updated "without running
-fail-safe"<SourceCite ids="F-03" />. Another 124 stayed in the 2 % loop with a correct checksum, every size of stick and a
-serial console, until its owner bought another unit<SourceCite ids="F-63" />.
+The files must match your car's market: `NA`, `EU` or `ADR` in the filename. An ADR car shows `4A` on its screen
+([regions](/firmware/regions)). From 70.00.335 onwards there is a single file: *"'Fail Safe Package' has been eliminated
+since 70.00.335."*<SourceCite ids="F-49" />
 
 ## The pedal rule
 
@@ -112,25 +66,19 @@ unless something resets that timer, the car cuts the power partway through the f
   car<SourceCite ids="F-35" /> ⚠️.
 :::
 
-Mazda's own document asks for a pedal press after approximately 25 minutes and recommends *"a timer to 25
-minutes"*<SourceCite ids="F-49" />. That is the same length as the timeout, so it leaves no margin. The
-124 guides say every 20 minutes<SourceCite ids="A-01,B-01" />, and one vendor's copy of Mazda's procedure
-says 15<SourceCite ids="F-47" />. Pressing more often costs nothing, and this site uses 20.
-
-The timer below counts those 20 minutes, and stays at the bottom of the screen when you scroll or open another
+[Why 20 minutes](#why-20-minutes), and why not with the engine running, is explained below. This timer counts them, and
+stays at the bottom of the screen when you scroll or open another
 page. Use it as a second alarm, never as the only one.
 
 <FlashTimer />
 
-❓ One reverse-engineer's page suggested that the engine has to be running to keep the unit
-powered<SourceCite ids="F-38a,F-38b" />. That contradicts Mazda, whose procedure is done in ACC with the
-engine off and the pedal resetting the timer. This site follows Mazda. Do not start the engine at any
-point in this step.
-
 ## The two-file flash
 
 The numbers in brackets are the matching steps of Mazda's full procedure<SourceCite ids="F-49" />. 124
-owners report the same button combination on their commander<SourceCite ids="A-01" />.
+owners report the same button combination on their commander<SourceCite ids="A-01" />. Tick each step as you do it: the page
+remembers. If anything goes wrong from step 12 on, go straight to **[If the flash fails](#if-the-flash-fails)**.
+
+<TickSteps id="procedure-flash">
 
 ### Wake the unit and clear the fault codes
 
@@ -206,21 +154,8 @@ stick. Later, at step 16, the same thing means the opposite: do not switch off, 
     back, but on a 124 the maps will not work until step 3 has restored navigation, and step 3 is run
     with the card out as well<SourceCite ids="A-01" />.
 
-<StepChecklist id="procedure-flash" :items="[
-  'Original USB hub fitted; SD card, phones and other devices out',
-  'Second stick with the same checked files within reach',
-  'ACC with one press of START, no pedal; AM or FM radio selected',
-  'Fault codes cleared (3 ENTER CLEAR, 2 ENTER CLEAR EXIT)',
-  'Car locked, keys 5 m away, 3 minutes of sleep',
-  'Back to ACC, stick in one port only, 99 then Search',
-  'BOTH packages listed as 70.00.100 (if not, switch off now: nothing has changed yet)',
-  'Pedal pressed before the first Install; timer started',
-  'Fail Safe Package installed first, OK selected',
-  'Pedal pressed again straight after the failsafe; timer restarted',
-  'Reinstallation Package installed, pedal pressed every 20 minutes',
-  'Ignition off at the end (no restart), stick out, 3 minutes of sleep',
-  'ACC, one minute untouched, version checked'
-]" />
+</TickSteps>
+
 
 ## What a finished flash looks like {#what-a-finished-flash-looks-like}
 
@@ -317,6 +252,42 @@ place<SourceCite ids="F-50" />. Check it against the chart on the lid of the fus
 
 Anything else belongs on [troubleshooting](/recovery/).
 
+## Why the order matters, and where the unit dies
+
+A two-file release has a **failsafe** package (about 7 MB) and a **reinstall** package (0.9–2.3 GB). The
+failsafe goes first and replaces the unit's boot and recovery images. The reinstall follows and replaces
+the operating system<SourceCite ids="B-01,F-62" />.
+
+<FlashSequence />
+
+The dangerous moment is the gap between them. Once the failsafe is in, the unit is set to boot something
+that does not match the system still installed. One reverse-engineer put it this way: *"it cannot boot
+anymore"* if the power goes before the reinstall has run<SourceCite ids="F-19" />. The symptom is always
+the same: a **black screen, the last radio station still playing, and the knob and touchscreen
+dead**<SourceCite ids="F-19,F-22,F-37" />. The reset button combinations do nothing. It is recoverable,
+but only on the bench, with the unit out of the car. [Risks and one-way doors](/guide/risks#the-brick-and-exactly-how-it-happens)
+has the costs.
+
+**Treat the order as a one-way choice.** Choosing the reinstall before the failsafe gives an "Install not
+successful: System failure" loop at about 2 %<SourceCite ids="F-23,F-47,F-19" />. One owner is reported to
+have got out by repeating Mazda's recovery, but this project has read that report only as a search
+snippet<SourceCite ids="F-57" /> ⚠️. Others found no way out. One "tried more then 100
+times"<SourceCite ids="F-19" />. One 124 that ended in a reboot loop had been updated "without running
+fail-safe"<SourceCite ids="F-03" />. Another 124 stayed in the 2 % loop with a correct checksum, every size of stick and a
+serial console, until its owner bought another unit<SourceCite ids="F-63" />.
+
+### Why 20 minutes, and why the engine stays off {#why-20-minutes}
+
+Mazda's own document asks for a pedal press after approximately 25 minutes and recommends *"a timer to 25
+minutes"*<SourceCite ids="F-49" />. That is the same length as the timeout, so it leaves no margin. The
+124 guides say every 20 minutes<SourceCite ids="A-01,B-01" />, and one vendor's copy of Mazda's procedure
+says 15<SourceCite ids="F-47" />. Pressing more often costs nothing, and this site uses 20.
+
+❓ One reverse-engineer's page suggested that the engine has to be running to keep the unit
+powered<SourceCite ids="F-38a,F-38b" />. That contradicts Mazda, whose procedure is done in ACC with the
+engine off and the pedal resetting the timer. This site follows Mazda. Do not start the engine at any
+point in this step.
+
 ## What your route changes {#what-your-route-changes}
 
 Every block stays readable whatever your route. If you used the [route wizard](/guide/route), yours is
@@ -343,50 +314,13 @@ flash.
 
 <RouteBranch :routes="['id7v2-serial']">
 
-You are on 70.00.335 or 352, which have already deleted ID7 and the serial passwords. The only window in
-which ID7 v2 can be put back is **the end of a flash, before the first reboot**<SourceCite ids="C2-11,C2-14" />.
-So on this route you re-flash **70.00.335 or 352** for your market (both exist for NA, EU and ADR), a
-single `update.up`, with a serial console attached. Flashing 70.00.100 instead does not bring tweaking back. The credentials are already
-gone<SourceCite ids="A-03" />. (That is true of ID7, USB sticks and serial. The mp3 method needs none of them:
-[step 3](/procedure/rebrand#id7-v2) lists it among the lighter things to try first.)
+**A single file, with a serial console attached.** Your build has deleted ID7 and the serial passwords, and they can be put
+back only at the end of a flash, before the first restart<SourceCite ids="C2-11,C2-14" />. The whole sequence, from the
+wiring to the test, is on [its own page](/procedure/serial#on-70-00-335-or-352). The pedal rule and
+[what to do if it fails](#if-the-flash-fails) are the ones on this page.
 
-How to wire and open the serial console is covered with the rest of the serial method in
-[step 3](/procedure/rebrand#serial-console). Read that before you start. ⚠️ Two sources label the unit's serial
-pins the other way round from each other<SourceCite ids="F-51,F-62" />, so if the console shows nothing,
-swap TX and RX.
-
-::: warning Test the console in both directions before you touch the update
-Press Enter in the console. The unit must answer with a **login prompt**. Text scrolling by only proves that
-the unit can talk to you. The prompt proves that it hears you, and the paste in step 3 depends on
-that<SourceCite ids="C2-18" />. ❓ The sources disagree on whether the login itself still works on 335 and
-352<SourceCite ids="C2-10,C2-14" />. It does not matter here: the paste does not need it.
-:::
-
-1. Put the `update.up` file **and the `XX` folder** from `ID7_Recovery_XX.zip` on the stick, side by
-   side at its root<SourceCite ids="C2-09" />. On this route that is the one exception to "only the
-   firmware on the stick".
-2. Start the console, then follow Mazda's procedure above. There is **no failsafe**: after **99** and
-   **Search**, select **Update Package**, then **Update**<SourceCite ids="F-49" />. The pedal rule
-   applies exactly as above.
-3. When the update is complete, the console text stops. Press Enter. **Before switching the ignition off or
-   restarting anything**, paste this into the console<SourceCite ids="C2-09,C2-11" />:
-
-   ```sh
-   cp -r /mnt/sd*/XX/* /mnt/data_persist/dev/bin/; chmod +x /mnt/data_persist/dev/bin/autorun; /mnt/data_persist/dev/bin/autorun
-   ```
-
-4. Error messages at this point are expected<SourceCite ids="C2-09" />. After a minute, turn ACC off and
-   on again, then continue with Mazda's steps from *(26)*.
-5. **Test it before you close the dash.** Plug in a stick with the rebranding tool, as in
-   [step 3](/procedure/rebrand#id7-v2). If no dialog appears, ID7 did not start. Keep the console open, try to
-   log in as `cmu` with the password `jci`, and run<SourceCite ids="C2-09" />:
-
-   ```sh
-   sh /mnt/data_persist/dev/bin/autorun
-   ```
-
-This has to be repeated after **every** later flash, because each one deletes ID7 v2
-again<SourceCite ids="C2-11" />. Before installing it, read [what ID7 leaves on your car](/security/).
+Before you open the dash, look at the two lighter attempts in [step 3](/procedure/rebrand#id7-v2). They may spare you
+this.
 
 </RouteBranch>
 
@@ -396,7 +330,7 @@ What you flash, if anything, depends on the exact build<SourceCite ids="C2-17,F-
 
 - **70.00.367:** you can downgrade by USB to **70.00.352 or 335**, a single `update.up` for your market.
   That puts you on the serial-console route, and the flash itself is the one in the
-  [serial route's block](#what-your-route-changes) above, with the console attached. If you would rather
+  [serial route's sequence](/procedure/serial#on-70-00-335-or-352), with the console attached. If you would rather
   use the mp3 method, it has one report of working on 70.00.367 itself<SourceCite ids="B-01" /> ⚠️. In
   that case there is nothing to flash.
 - **74.00.230:** a downgrade to v70 by USB has been done, but only on a unit out of the

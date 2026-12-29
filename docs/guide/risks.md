@@ -3,6 +3,7 @@ title: Risks and one-way doors
 ---
 
 <script lang="ts" setup>
+import GlossaryTip from "@theme/components/GlossaryTip.vue";
 import SourceCite from "@theme/components/SourceCite.vue";
 </script>
 
@@ -27,8 +28,8 @@ one common cause, and understanding it is most of avoiding it.
 
 A firmware release for the 124 is **two packages**<SourceCite ids="B-01" />:
 
-1. the **failsafe** (~7 MB) rewrites the bootloader and updater, and installs **first**;
-2. the **reinstall** (0.9–2.3 GB) rewrites the operating system, and installs **second**.
+1. the <GlossaryTip term="failsafe package">**failsafe**</GlossaryTip> (~7 MB) rewrites the bootloader and updater, and installs **first**;
+2. the <GlossaryTip term="reinstall package">**reinstall**</GlossaryTip> (0.9–2.3 GB) rewrites the operating system, and installs **second**.
 
 From the end of the first until the second has finished, the unit is set to boot something that is not fully written
 yet. If it loses power in that stretch, it can start neither the old system nor the new one<SourceCite ids="F-19,F-38a" />.

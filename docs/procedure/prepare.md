@@ -17,8 +17,8 @@ installing ID7, which can only be done now.
 
 ::: warning Nothing here has been tested on a car by this project
 Every step in this procedure is a synthesis of community reports and Mazda's own documents. Where a step
-rests on a single report it is marked as such. Read the whole of your route before you start, and treat
-the tidy layout of these pages as presentation, not as proof that it works.
+rests on a single report it is marked: ⚠️ one report, or unconfirmed; ❓ the sources disagree. Read the whole of your
+route before you start, and treat the tidy layout of these pages as presentation, not as proof that it works.
 :::
 
 If you do not yet know which route you are on, [choose your route](/procedure/) first. Most of this page
@@ -255,13 +255,12 @@ access to the unit's serial pins, which means taking the dashboard apart.
 
 <RouteBranch :routes="['id7v2-serial']">
 
-A **USB-to-serial adapter** and the wiring for it, listed under [the serial console](/procedure/rebrand#serial-console)
-in step 3; access to the unit's serial pins (the dashboard comes apart); a terminal program; the single
+A **USB-to-serial adapter** and the wiring for it, listed on [the serial console](/procedure/serial#what-you-need) page; access to the unit's serial pins (the dashboard comes apart); a terminal program; the single
 firmware file from the table above; and `ID7_Recovery_XX.zip`. Its `XX` folder goes on the flash stick, next to
 the firmware. Prepare another stick with the rebranding tool, to test the result before you close the dash.
 Have the commands you will paste ready to hand. They go in during step 2, before the
 first reboot, and there is no second chance within that flash<SourceCite ids="C2-11,C2-14" />.
-[Flash](/procedure/flash) has the timing.
+[The serial console](/procedure/serial#on-70-00-335-or-352) has the whole sequence.
 
 </RouteBranch>
 

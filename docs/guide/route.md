@@ -5,13 +5,14 @@ title: Which route is mine?
 <script lang="ts" setup>
 import RouteWizard from "@theme/components/RouteWizard.vue";
 import RouteBranch from "@theme/components/RouteBranch.vue";
+import GlossaryTip from "@theme/components/GlossaryTip.vue";
 import SourceCite from "@theme/components/SourceCite.vue";
 </script>
 
 # Which route is mine?
 
 There are four routes through this upgrade, and which one is yours is decided entirely by where your car
-starts — its firmware version, and whether ID7 is already installed. They are not interchangeable, and
+starts — its firmware version, and whether <GlossaryTip term="ID7" /> is already installed. They are not interchangeable, and
 none of them is the "normal" one: the right route for a 56.x car is the wrong route for a 74.x car and
 vice versa.
 

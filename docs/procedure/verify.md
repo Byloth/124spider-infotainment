@@ -1,5 +1,6 @@
 ---
 title: 5 · Verify
+next: false
 ---
 
 <script lang="ts" setup>
@@ -15,8 +16,8 @@ things that will **stay** Mazda whatever you do, so that nobody spends an evenin
 
 ::: warning Nothing here has been tested on a car by this project
 Every step in this procedure is a synthesis of community reports and Mazda's own documents. Where a step
-rests on a single report it is marked as such. Read the whole of your route before you start, and treat
-the tidy layout of these pages as presentation, not as proof that it works.
+rests on a single report it is marked: ⚠️ one report, or unconfirmed; ❓ the sources disagree. Read the whole of your
+route before you start, and treat the tidy layout of these pages as presentation, not as proof that it works.
 :::
 
 ## What a finished car looks like

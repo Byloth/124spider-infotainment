@@ -4,6 +4,7 @@ title: Is my car eligible?
 
 <script lang="ts" setup>
 import VersionDecoder from "@theme/components/VersionDecoder.vue";
+import GlossaryTip from "@theme/components/GlossaryTip.vue";
 import SourceCite from "@theme/components/SourceCite.vue";
 </script>
 
@@ -46,13 +47,13 @@ below and this will decode it and tell you which route it puts you on. Some cars
 ## What your starting point means
 
 Every 124 can *reach* CarPlay in principle, but the version your car is on now decides which door is still
-open to get a tweak onto it. This table covers every starting situation; none is hidden behind the
+open to get a <GlossaryTip term="tweak">tweak</GlossaryTip> onto it. This table covers every starting situation; none is hidden behind the
 decoder above.
 
 | You are on | Situation | What it means for you |
 | --- | --- | --- |
-| **56.00.521 / 56.00.530** | Factory firmware of MY2017–early-2018 cars | The easy path. ID7 can still be installed straight from USB — see [the matrix](/firmware/#v56). |
-| **59.00.502 / 504 / 545** (Mazda) | USB side-loading already closed | ID7 must have been installed earlier, or you use serial / the mp3 method. [The lock](/firmware/#v59-00-502). |
+| **56.00.521 / 56.00.530** | Factory firmware of MY2017–early-2018 cars | The easy path. <GlossaryTip term="ID7" /> can still be installed straight from USB — see [the matrix](/firmware/#v56). |
+| **59.00.502 / 504 / 545** (Mazda) | USB side-loading already closed | ID7 must have been installed earlier, or you use a <GlossaryTip term="serial console" /> or the <GlossaryTip term="mp3 method" />. [The lock](/firmware/#v59-00-502). |
 | **59.00.524 / 562 / 563** (Fiat) | Fiat's own later builds — the "latest Fiat" trap | No CarPlay, side-loading already dead. [Why this traps people](/firmware/#v59-fiat). |
 | **70.00.021 – 70.00.150** (Mazda) | Already on v70 | On 70.00.100, nothing to flash: go straight to [step 3](/procedure/rebrand). On the others, flash 70.00.100 first. |
 | **70.00.335 / 352** | ID7 has been deleted by the firmware | Serial console during the flash, or the mp3 method. [The shutdown](/firmware/#v70-locks). |
@@ -63,7 +64,7 @@ ID7 is already installed.
 
 ## Two things worth knowing before you buy or flash
 
-**Replacement units often arrive locked.** A CMU fitted as a warranty or repair replacement frequently
+**Replacement units often arrive locked.** A <GlossaryTip term="CMU" /> fitted as a warranty or repair replacement frequently
 comes on **59.00.563** — Fiat's latest, and already tweak-locked<SourceCite ids="B-01,A-01" />. If your
 car has had its head unit replaced, check the version before assuming you are on the easy path.
 

@@ -56,6 +56,57 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
             "notably safer: the classic power-loss brick belongs to the two-file era."
     },
     {
+        term: "tweak",
+        aliases: ["tweaks"],
+        definition: "A change made to the unit by a script instead of by a firmware update: a new boot animation, " +
+            "a different speedometer. On a 124 one tweak matters above all, the one that puts back the Fiat " +
+            "branding and the factory navigation after Mazda's firmware has replaced them."
+    },
+    {
+        term: "tweak access",
+        definition: "A way to make the unit run a script. Early firmware ran one from any prepared USB stick. " +
+            "Mazda closed that, and then the ways round it, one version at a time, which is why the right route " +
+            "depends on the version the car starts from."
+    },
+    {
+        term: "flash",
+        aliases: ["flashing", "re-flash"],
+        definition: "To install firmware on the unit. A flash replaces the operating system and resets every " +
+            "personal setting. It must not lose power."
+    },
+    {
+        term: "brick",
+        aliases: ["bricked"],
+        definition: "To leave the unit unable to start. On this one it shows as a black screen with the radio still " +
+            "playing and every control dead. It cannot be cured from the driver's seat."
+    },
+    {
+        term: "serial console",
+        aliases: ["serial"],
+        definition: "A text terminal on a computer, joined to the unit by three wires and a USB adapter. It shows " +
+            "what the unit is doing and accepts commands. The unit has to come out of the dashboard to reach the " +
+            "pins."
+    },
+    {
+        term: "side-loading",
+        aliases: ["USB autorun"],
+        definition: "Running a script from a USB stick with no preparation. It worked up to Mazda firmware " +
+            "59.00.449 and Fiat 56.00.530; 59.00.502 and Fiat 59.00.524 closed it."
+    },
+    {
+        term: "ACC",
+        aliases: ["accessory mode"],
+        definition: "The car's accessory mode: electrics on, engine off. One press of START with no foot on a " +
+            "pedal. It switches itself off after 25 minutes unless a pedal is pressed, which is what the pedal " +
+            "rule is about."
+    },
+    {
+        term: "hub",
+        aliases: ["USB hub"],
+        definition: "The small unit in the centre console with the USB ports, the SD slot and the AUX socket. " +
+            "CarPlay and Android Auto need Mazda's newer one, with a phone icon beside its first port."
+    },
+    {
         term: "ID7",
         definition: "A set of scripts that keeps USB tweaks working after Mazda closed the way in with " +
             "firmware 59.00.502, so it has to be installed before that version. It stays on the car, with three root " +
