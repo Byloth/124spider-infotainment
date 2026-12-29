@@ -1,56 +1,31 @@
 <script lang="ts" setup>
-    import { computed, onUnmounted, ref } from "vue";
+    // The large face of the timer, on step 2. The alarm, the wake lock and the tab title belong to `PedalBar`,
+    // which is on every page: the countdown has to go on when the reader looks something up elsewhere.
 
-    // The CMU drops out of ACC after 25 minutes, and losing power mid-flash is the classic way to brick the
-    // unit. The advice is to press the clutch or brake roughly every 20 minutes — this counts that down.
-    const INTERVAL_SECONDS = 20 * 60;
+    import { computed, onMounted, ref } from "vue";
 
-    const remaining = ref(INTERVAL_SECONDS);
-    const running = ref(false);
-    let handle: ReturnType<typeof setInterval> | undefined;
+    import { formatSpan } from "../../logic/pedal-timer";
+    import { prepareAlarm } from "../../logic/pedal-alarm";
+    import { usePedalTimer } from "../../logic/use-pedal-timer";
 
-    const clock = computed(() =>
+    const { status, dueAt, press, stop } = usePedalTimer();
+
+    const ready = ref(false);
+    const staysAwake = ref(true);
+    onMounted(() =>
     {
-        const m = Math.floor(remaining.value / 60);
-        const s = remaining.value % 60;
-
-        return `${m}:${String(s).padStart(2, "0")}`;
+        ready.value = true;
+        staysAwake.value = "wakeLock" in navigator;
     });
 
-    const elapsed = ref(false);
+    const running = computed(() => status.value.phase !== "idle");
+    const late = computed(() => status.value.phase === "overdue" || status.value.phase === "power-may-be-cut");
 
-    const tick = (): void =>
+    const pressed = (): void =>
     {
-        remaining.value -= 1;
-        if (remaining.value <= 0)
-        {
-            elapsed.value = true;
-            remaining.value = INTERVAL_SECONDS;
-        }
+        prepareAlarm();
+        press();
     };
-
-    const start = (): void =>
-    {
-        if (running.value) { return; }
-
-        running.value = true;
-        elapsed.value = false;
-        handle = setInterval(tick, 1000);
-    };
-
-    const stop = (): void =>
-    {
-        running.value = false;
-        if (handle !== undefined)
-        {
-            clearInterval(handle);
-            handle = undefined;
-        }
-    };
-
-    const acknowledge = (): void => { elapsed.value = false; };
-
-    onUnmounted(stop);
 </script>
 
 <template>
@@ -60,41 +35,52 @@
                 An aid, not a guarantee
             </p>
             <p>
-                This is a countdown in a web page. It stops if the tab is discarded, the phone sleeps or
-                the browser is closed. Set an alarm on something else as well — a missed pedal press
-                during the reinstall is how units die.
+                <strong>A locked phone or a hidden tab may not alert you at all.</strong> Set an alarm on
+                something else as well. A missed pedal press during the reinstall is how units die.
             </p>
         </div>
 
-        <div class="face" :class="{ elapsed }">
-            <span class="clock">{{ clock }}</span>
-            <span class="label">until the next pedal press</span>
-        </div>
-
-        <p v-if="elapsed"
-           class="due"
-           role="alert">
-            Press and release the clutch or brake now, then acknowledge.
+        <p v-if="!ready" class="no-script">
+            This timer needs JavaScript. Set a 20-minute alarm on your phone instead, and set it again after every
+            pedal press.
         </p>
 
-        <div class="actions">
-            <button v-if="!running"
-                    type="button"
-                    @click="start">
-                Start
-            </button>
-            <button v-else
-                    type="button"
-                    @click="stop">
-                Stop
-            </button>
-            <button v-if="elapsed"
-                    type="button"
-                    class="primary"
-                    @click="acknowledge">
-                Done — reset
-            </button>
-        </div>
+        <template v-else>
+            <div class="face" :class="{ late }">
+                <template v-if="status.phase === 'idle'">
+                    <span class="clock">20:00</span>
+                    <span class="label">press the pedal, then start</span>
+                </template>
+                <template v-else-if="status.phase === 'counting'">
+                    <span class="clock">{{ formatSpan(status.remaining, "up") }}</span>
+                    <span class="label">next press by <strong>{{ dueAt }}</strong></span>
+                </template>
+                <template v-else>
+                    <span class="now">Press the pedal now</span>
+                    <span class="label">due at {{ dueAt }}, {{ formatSpan(status.late) }} ago</span>
+                    <strong v-if="status.phase === 'power-may-be-cut'" class="label">
+                        The car may already have cut the power
+                    </strong>
+                </template>
+            </div>
+
+            <div class="actions">
+                <button type="button"
+                        class="primary"
+                        @click="pressed">
+                    {{ running ? "Pedal pressed" : "Start" }}
+                </button>
+                <button v-if="running"
+                        type="button"
+                        @click="stop">
+                    Stop
+                </button>
+            </div>
+
+            <p v-if="running && !staysAwake" class="no-script">
+                This browser cannot keep the screen on. Set the phone so that it does not lock by itself.
+            </p>
+        </template>
     </div>
 </template>
 
@@ -116,10 +102,10 @@
 
     transition: color .25s, border-color .25s, background-color .25s;
 
-    &.elapsed
+    &.late
     {
-        border-color: var(--vp-c-warning-1);
-        background-color: var(--vp-c-warning-soft);
+        border-color: var(--vp-c-danger-1);
+        background-color: var(--vp-c-danger-soft);
     }
 }
 
@@ -137,12 +123,20 @@
     font-size: 13px;
 }
 
-.due
+.now
 {
-    margin: 0 0 12px;
+    color: var(--vp-c-danger-1);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+}
 
-    color: var(--vp-c-warning-1);
-    font-weight: 600;
+.no-script
+{
+    margin: 12px 0;
+    color: var(--vp-c-text-2);
+    font-size: 14px;
 }
 
 .actions

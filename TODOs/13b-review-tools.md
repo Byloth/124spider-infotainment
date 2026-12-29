@@ -7,24 +7,25 @@ render the result. Milestones are in [13-review.md](13-review.md).
 
 ---
 
-- [ ] **#1** Rebuild the pedal timer on the clock (R1 · M)
+- [~] **#1** Rebuild the pedal timer on the clock (R1 · M)
   - `FlashTimer.vue:22-52` subtracts 1 per interval callback and never reads the time. With the page suspended for 18 minutes it shows
     19:59. The car cuts the power at 25. At zero the large figure jumps back to 20:00 while the instruction to press is small text
     below it. "Done — reset" resets nothing. Leaving the page loses the countdown. `03` marks it "Audible"; it has no sound.
-  - [ ] `logic/pedal-timer.ts`: given a deadline and the current time, return the time remaining, whether it is overdue and by how much,
+  - [x] `logic/pedal-timer.ts`: given a deadline and the current time, return the time remaining, whether it is overdue and by how much,
     and whether 25 minutes have passed.
-  - [ ] The component stores a deadline with `useStorage`, and recomputes every second and on `visibilitychange`. It ignores a stored deadline more
+  - [x] The component stores a deadline with `useStorage`, and recomputes every second and on `visibilitychange`. It ignores a stored deadline more
     than an hour old.
-  - [ ] Show the wall-clock time of the next press ("next press by 14:35"). It stays correct even on a frozen page.
-  - [ ] Overdue: replace the figure with **PRESS THE PEDAL NOW** and the time overdue. From 25 minutes: "the car may already have cut the power".
-  - [ ] One button, always available while running: "Pedal pressed", which starts 20 minutes from now.
-  - [ ] On Start, and again each time the page becomes visible while the timer runs, ask for a screen wake lock: the browser drops it when the page is
+  - [x] Show the wall-clock time of the next press ("next press by 14:35"). It stays correct even on a frozen page.
+  - [x] Overdue: replace the figure with **PRESS THE PEDAL NOW** and the time overdue. From 25 minutes: "the car may already have cut the power".
+  - [x] One button, always available while running: "Pedal pressed", which starts 20 minutes from now.
+  - [x] On Start, and again each time the page becomes visible while the timer runs, ask for a screen wake lock: the browser drops it when the page is
     hidden. `useWakeLock` in the installed `@vueuse/core` does this. If it is refused, say so. Also prepare a tone, use vibration where it
     exists, and put the time in the tab title.
-  - [ ] Add to the notice: a hidden tab or a locked phone may not alert you at all.
+  - [x] Add to the notice: a hidden tab or a locked phone may not alert you at all.
   - **Done when:** the unit tests cover a clock jump to 18, 21 and 26 minutes and a late press; the author has started it on a real phone, locked the phone for
     two minutes and compared it with a watch. Use the live address: the wake lock needs HTTPS. Leave this `[~]` until then, and do not use
     `docs:dev --host` (see `13e #4`).
+  - *Missing: the test on a real phone, on the live address.*
 
 - [ ] **#2** Look versions up by number, not by searching a label (R2 · M)
   - `logic/route.ts:36` tests `f.label.includes(version)` with the revision letter attached. `59.00.502A EU N`, the example printed on

@@ -116,7 +116,8 @@ minutes"*<SourceCite ids="F-49" />. That is the same length as the timeout, so i
 124 guides say every 20 minutes<SourceCite ids="A-01,B-01" />, and one vendor's copy of Mazda's procedure
 says 15<SourceCite ids="F-47" />. Pressing more often costs nothing, and this site uses 20.
 
-The timer below counts those 20 minutes. Use it as a second alarm, never as the only one.
+The timer below counts those 20 minutes, and stays at the bottom of the screen when you scroll or open another
+page. Use it as a second alarm, never as the only one.
 
 <FlashTimer />
 
