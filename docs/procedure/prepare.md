@@ -36,26 +36,42 @@ bulletin asks for a charge current of about 7 A<SourceCite ids="F-50" />.
 
 ## Files
 
-What you need depends on your route, but everyone needs the first three:
+What you need depends on your route:
 
-| File | Who needs it | What it is for |
+| Your route | Firmware for step 2 | Tools |
 | --- | --- | --- |
-| `cmu150_<REGION>_70.00.100A_failsafe.up` | Every route that flashes | Step 2, installed first |
-| `cmu150_<REGION>_70.00.100A_reinstall.up` | Every route that flashes | Step 2, installed second |
-| `MazdaToFiatV70AIO.zip` | Everyone | Step 3: Fiat / Abarth branding, boot animation and navigation |
-| `autorun_copy_to_usb.zip` (ID7) | Install ID7 from USB | Installed on this page, [below](#install-id7-now) |
-| `ID7_Recovery_XX.zip` (ID7 v2) | Serial console during the flash | Pasted in during step 2 |
-| The `mzd-connect-1-root` payload | The mp3 method | Step 3 |
+| **Install ID7 from USB, then flash** | `cmu150_<REGION>_70.00.100A_failsafe.up` and `…_70.00.100A_reinstall.up` | `autorun_copy_to_usb.zip` (ID7, installed [on this page](#install-id7-now)) and `MazdaToFiatV70AIO.zip` |
+| **Flash first, then the mp3 method (or serial)** | The same two files | The `mzd-connect-1-root` payload, or ID7's recovery scripts for serial, and `MazdaToFiatV70AIO.zip` |
+| **Serial console during the flash** | **One** file: `cmu150_<REGION>_70.00.352B_update.up` or `…_70.00.335C_update.up` | `ID7_Recovery_XX.zip` (ID7 v2) and `MazdaToFiatV70AIO.zip` |
+| **The mp3 method only** | None, unless you downgrade from 70.00.367. Then the same single file as the row above | The `mzd-connect-1-root` payload and `MazdaToFiatV70AIO.zip` |
 
-`<REGION>` must match your car's market: `NA`, `EU`, `4A` (ADR) or `JP`, as explained on
-[regions and file naming](/firmware/regions). Flashing another market's firmware is treated everywhere as a
+`MazdaToFiatV70AIO.zip` is what puts the Fiat or Abarth branding and the navigation back in step 3. Every
+route needs it.
+
+⚠️ **This project holds no copy and no SHA-256 of 70.00.335C or 70.00.352B.** What is known: Mazda's own server
+still offers both for North America. For Europe, 335C has a published
+MD5, `4980D1E107A37209F4D7FE42803EFB3E`<SourceCite ids="D-26" />. For ADR nothing has been verified, not even
+the name of the 352B file. See [obtaining the files](/firmware/obtaining).
+
+`<REGION>` must match your car's market: `NA`, `EU` or `ADR`. An ADR car shows `4A` on its screen, but the
+files say `ADR`. [Regions and file naming](/firmware/regions) explains it. No source documents this upgrade for
+a Japanese car. Flashing another market's firmware is treated everywhere as a
 brick risk. Which file to get for
 which market, where each one comes from and the hashes to check against are all on
 [obtaining and verifying the files](/firmware/obtaining). Nothing is duplicated here, so there is one
 place to keep correct.
 
-Also print **Mazda's own update procedure**: the 30-step dealer document for these files<SourceCite ids="D-04,F-49" />.
-Step 2 on this site explains that document; it does not replace it.
+### Print Mazda's own procedure {#print-mazdas-procedure}
+
+Step 2 on this site explains Mazda's update procedure; it does not replace it. Two versions are in circulation:
+
+- **Flashing the two 70.00.100A files:** print *2018 Firmware CMU Update Procedure – Worldwide*<SourceCite ids="D-04" />.
+- **Flashing a single `update.up`:** print the later revision, which covers 70.00.335 and
+  above<SourceCite ids="F-49" />.
+
+If you have only the later one, beware of its step 14. It marks the failsafe "Only when updating to software
+version 31.00.100A", a leftover from an older release. For 70.00.100 the failsafe **is** needed, and it goes
+first.
 
 Two things about the downloads themselves:
 
@@ -77,7 +93,7 @@ unusable<SourceCite ids="A-01" />. The stick deserves more care than it seems to
   rejected repeatedly<SourceCite ids="A-01,F-24,F-47" />.
 - **USB 2.0 is the safer choice.** Some USB 3.0 sticks work, but in one long-running thread "Install not
   successful" was fixed by switching to an old 2 GB USB 2.0 stick<SourceCite ids="F-31" />.
-- **Put nothing else on it.** For the flash, the stick holds only the two `.up` files. For ID7, it holds
+- **Put nothing else on it.** For the flash, the stick holds only the `.up` files for your route. For ID7, it holds
   only the contents of the ID7 package<SourceCite ids="F-49,B-05" />.
 
 What owners have reported, for what it is worth. These are individual reports, not a tested list:
@@ -225,8 +241,11 @@ access to the unit's serial pins, which means taking the dashboard apart.
 
 <RouteBranch :routes="['id7v2-serial']">
 
-A **USB-to-serial adapter**, access to the unit's serial pins (the dashboard comes apart) and
-`ID7_Recovery_XX.zip`, with the commands you will paste ready to hand. They go in during step 2, before the
+A **USB-to-serial adapter** and the wiring for it, listed under [the serial console](/procedure/rebrand#serial-console)
+in step 3; access to the unit's serial pins (the dashboard comes apart); a terminal program; the single
+firmware file from the table above; and `ID7_Recovery_XX.zip`. Its `XX` folder goes on the flash stick, next to
+the firmware. Prepare another stick with the rebranding tool, to test the result before you close the dash.
+Have the commands you will paste ready to hand. They go in during step 2, before the
 first reboot, and there is no second chance within that flash<SourceCite ids="C2-11,C2-14" />.
 [Flash](/procedure/flash) has the timing.
 
@@ -244,7 +263,7 @@ covers build by build. ⚠️ Whether the original hub's ports drive the keyboar
 ## Before you move on
 
 Everything on the checklist is done, every file has matched its hash, and both sticks have passed H2testw
-and hold only the two `.up` files for your market. If you are on the ID7 route, it is installed.
+and hold only the firmware for your route and market. If you are on the ID7 route, it is installed.
 
 **[2 · Flash the firmware →](/procedure/flash)**
 

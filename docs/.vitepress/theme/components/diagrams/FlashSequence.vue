@@ -11,11 +11,12 @@
         <svg viewBox="0 0 900 260"
              role="img"
              aria-labelledby="fs-title fs-desc">
-            <title id="fs-title">The two-file flash sequence, and the window where power loss is fatal</title>
+            <title id="fs-title">The two-file flash sequence, and the stretch where losing power is fatal</title>
             <desc id="fs-desc">
                 The failsafe package is installed first and replaces the bootloader and updater. The
-                reinstall package follows and replaces the operating system. Between the two the unit
-                cannot boot either system, which is why losing power there kills it.
+                reinstall package follows and replaces the operating system. From the end of the first to
+                the end of the second the unit has no complete system to boot, so losing power anywhere
+                in that stretch kills it. The danger ends only when the reinstall has finished.
             </desc>
 
             <!-- step 1 -->
@@ -35,25 +36,22 @@
                   y="132"
                   class="step-detail">replaces bootloader + updater</text>
 
-            <!-- the danger window -->
-            <rect x="280"
-                  y="46"
-                  width="180"
-                  height="118"
+            <!-- the danger zone: from the end of the failsafe to the end of the reinstall -->
+            <rect x="264"
+                  y="22"
+                  width="460"
+                  height="146"
                   rx="12"
                   class="danger-zone" />
-            <text x="370"
-                  y="76"
-                  class="danger-title">danger</text>
-            <text x="370"
+            <text x="494"
+                  y="44"
+                  class="danger-title">danger: no complete system to boot</text>
+            <text x="376"
                   y="100"
-                  class="danger-detail">the unit points at</text>
-            <text x="370"
+                  class="danger-detail">the old system no longer </text>
+            <text x="376"
                   y="118"
-                  class="danger-detail">a system not yet</text>
-            <text x="370"
-                  y="136"
-                  class="danger-detail">written</text>
+                  class="danger-detail">matches the new boot files</text>
 
             <!-- step 2 -->
             <rect x="490"
@@ -86,10 +84,10 @@
                   y="122"
                   class="step-detail">70.00.100A</text>
 
-            <path d="M 252 105 L 276 105"
+            <path d="M 252 105 L 280 105"
                   class="flow"
                   marker-end="url(#fs-arrow)" />
-            <path d="M 462 105 L 486 105"
+            <path d="M 472 105 L 486 105"
                   class="flow"
                   marker-end="url(#fs-arrow)" />
             <path d="M 712 105 L 736 105"
@@ -109,8 +107,8 @@
             </text>
             <text x="450"
                   y="228"
-                  class="rule-note">
-                never switch the ignition off between the two files
+                  class="rule-label bad">
+                never switch the ignition off until the reinstall has finished
             </text>
 
             <defs>
@@ -129,13 +127,14 @@
         <figcaption>
             <p>
                 The failsafe package goes first and replaces the bootloader and the updater itself. The
-                reinstall package follows with the operating system. In the window between them the unit
-                is configured to boot something that has not been written yet — so a power cut there
-                leaves it unable to start either the old system or the new one.
+                reinstall package follows with the operating system. From the end of the first until the
+                end of the second, the unit is set up to boot something that is not fully written yet. A
+                power cut anywhere in that stretch leaves it unable to start either the old system or the
+                new one.
             </p>
             <p>
-                The symptom is unmistakable: a black screen with the radio still playing, and the knob
-                and touchscreen dead. It cannot be recovered from the driver's seat.
+                During a flash, the sign of it is a black screen with the radio still playing, and the
+                knob and touchscreen dead. It cannot be recovered from the driver's seat.
             </p>
         </figcaption>
     </figure>
@@ -208,13 +207,8 @@ svg { display: block; width: 100%; height: auto; }
     font-size: 13px;
     font-weight: 700;
     text-anchor: middle;
-}
 
-.rule-note
-{
-    fill: var(--vp-c-text-2);
-    font-size: 12px;
-    text-anchor: middle;
+    &.bad { fill: var(--vp-c-danger-1); }
 }
 
 figcaption

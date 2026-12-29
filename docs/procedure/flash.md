@@ -24,8 +24,8 @@ rests on a single report it is marked as such. Read the whole of your route befo
 the tidy layout of these pages as presentation, not as proof that it works.
 :::
 
-**Mazda's procedure is the authority. This page is a commentary on it.** Have the 30-step document
-printed and in the car<SourceCite ids="F-49,D-04" />. Where this page and Mazda's document seem to disagree,
+**Mazda's procedure is the authority. This page is a commentary on it.** Have it printed and in the car:
+[step 1](/procedure/prepare#print-mazdas-procedure) says which version<SourceCite ids="F-49,D-04" />. Where this page and Mazda's document seem to disagree,
 stop and work out why before you go on.
 
 ## Before you start
@@ -62,8 +62,8 @@ route's block before you start, not after.
 
 Three things are true of every route:
 
-- The files must match your car's market: `NA`, `EU`, `4A` (ADR) or `JP`. The
-  [regions page](/firmware/regions) explains the codes. Flashing another market's firmware is treated
+- The files must match your car's market: `NA`, `EU` or `ADR` in the filename. An ADR car shows `4A` on its
+  screen. The [regions page](/firmware/regions) explains the codes, and what to do with a Japanese car. Flashing another market's firmware is treated
   everywhere as a brick risk.
 - From 70.00.335 onwards, Mazda merged the two files into one: *"'Fail Safe Package' has been eliminated
   since 70.00.335. No need to perform Failsafe installation process since then."*<SourceCite ids="F-49" />
@@ -87,10 +87,12 @@ dead**<SourceCite ids="F-19,F-22,F-37" />. The reset button combinations do noth
 but only on the bench, with the unit out of the car. [Risks and one-way doors](/guide/risks#the-brick-and-exactly-how-it-happens)
 has the costs.
 
-Doing it the other way round does not work either. Choosing the reinstall before the failsafe gives an
-"Install not successful: System failure" loop at about 2 %, which Mazda's recovery step below has
-fixed<SourceCite ids="F-23,F-47,F-57" />. That mistake is recoverable. Losing power after the failsafe is
-not.
+**Treat the order as a one-way choice.** Choosing the reinstall before the failsafe gives an "Install not
+successful: System failure" loop at about 2 %<SourceCite ids="F-23,F-47,F-19" />. One owner is reported to
+have got out by repeating Mazda's recovery, but this project has read that report only as a search
+snippet<SourceCite ids="F-57" /> ⚠️. Others found no way out: one "tried more then 100
+times"<SourceCite ids="F-19" />, and one 124 that ended in a reboot loop had been updated "without running
+fail-safe"<SourceCite ids="F-03" />.
 
 ## The pedal rule
 
@@ -98,8 +100,8 @@ not.
 In accessory mode (ACC) the car **switches itself off after 25 minutes**. The reinstall takes up to 40, so
 unless something resets that timer, the car cuts the power partway through the flash<SourceCite ids="F-49" />.
 
-- **Press and release the clutch** (manual) **or the brake** (automatic) **as soon as the failsafe
-  finishes**, and then **about every 20 minutes** until the flash is complete. Press the pedal only. Do
+- **Press and release the clutch** (manual) **or the brake** (automatic) **before the first Install, again
+  as soon as the failsafe finishes**, and then **about every 20 minutes** until the flash is complete. Press the pedal only. Do
   not touch START.
 - **Never switch the ignition off** until the flash is complete. Mazda: *"DO NOT turn IG OFF to avoid
   damaging CMU."*<SourceCite ids="F-49" />
@@ -141,7 +143,8 @@ owners report the same button combination on their commander<SourceCite ids="A-0
 
 ### Let the unit sleep
 
-6. Switch the ignition **off**, close every door, **lock the car** with the remote, take all the keys
+6. Switch the ignition **off**. From ACC that takes **two presses of START, with no foot on any
+   pedal**<SourceCite ids="A-01,B-01" />; wherever this page says "ignition off", do the same. Close every door, **lock the car** with the remote, take all the keys
    **at least 5 m away**, and **wait 3 minutes** *(7)*. This puts the unit into its sleep mode, so the
    flash starts from a clean boot.
 7. Unlock the car and press START **once, without the pedals**, to get back to ACC *(8)*.
@@ -154,21 +157,33 @@ owners report the same button combination on their commander<SourceCite ids="A-0
    and replug it.
 10. Open the Diagnostic Test screen again (**Music + Favorites + Mute**), enter **99**, then ENTER
     *(11–12)*.
-11. Select **Search** *(13)*. The packages on the stick are listed.
+11. Select **Search** *(13)*. **Do not go on unless both packages are listed**: *Fail Safe Package* and
+    *Reinstallation Package*, each with version 70.00.100. Mazda's one-page version of this procedure asks
+    for the same check: *"verify that both packages have actual version."*<SourceCite ids="D-04" />
+
+::: tip The last moment when stopping is free
+Nothing has been changed yet. If a package is missing **on this first search**, switch off and sort out the
+stick. Later, at step 16, the same thing means the opposite: do not switch off, and go to
+[stay powered](#before-the-bar). A package that is listed can still fail its certificate check.
+:::
 
 ### File one: the failsafe
 
-12. Select **Fail Safe Package**, then **Install** *(14–15)*. Mazda: *"CAUTION: Always do the 'Fail Safe
-    Package' first."*
+12. **Press and release the clutch or brake, and start your 20-minute timer.** The 25 minutes have been
+    running since step 7. Then select **Fail Safe Package**, then **Install** *(14–15)*. Mazda: *"CAUTION:
+    Always do the 'Fail Safe Package' first."*<SourceCite ids="D-04" /> In the longer version of Mazda's
+    document this step carries the note "Only when updating to software version 31.00.100A". That is a
+    leftover from an older release<SourceCite ids="F-49" />. For 70.00.100 the failsafe **is** needed.
 13. It takes several minutes. One 124 owner timed it at about 8<SourceCite ids="A-01" />.
 14. When it finishes, select **OK** *(17)*.
-15. **Press and release the clutch or brake now**, and start your 20-minute timer *(18)*. Carry straight
+15. **Press and release the clutch or brake again**, and restart the timer *(18)*. Carry straight
     on. Mazda's note: *"proceed with following steps without stopping."*
 
 ### File two: the reinstall
 
-16. Open the Diagnostic Test screen again, enter **99**, ENTER, then **Search** *(19–21)*.
-17. Select **Reinstallation Package**, then **Install** *(22–23)*.
+16. Open the Diagnostic Test screen again, enter **99**, ENTER, then **Search** *(19–21)*. If nothing is
+    listed now, **do not switch off**: go to [stay powered](#before-the-bar).
+17. Press and release the pedal once more. Select **Reinstallation Package**, then **Install** *(22–23)*.
 18. The screen shows "Preparing to update", goes black, then white, and a progress bar climbs from 0 to
     100 % *(24)*. Mazda says about 40 minutes. The same 124 owner took about 27<SourceCite ids="A-01" />.
     The bar can pause for several minutes, which is normal. Keep pressing the pedal every 20 minutes.
@@ -194,8 +209,10 @@ owners report the same button combination on their commander<SourceCite ids="A-0
   'Fault codes cleared (3 ENTER CLEAR, 2 ENTER CLEAR EXIT)',
   'Car locked, keys 5 m away, 3 minutes of sleep',
   'Back to ACC, stick in one port only, 99 then Search',
+  'BOTH packages listed as 70.00.100 (if not, switch off now: nothing has changed yet)',
+  'Pedal pressed before the first Install; timer started',
   'Fail Safe Package installed first, OK selected',
-  'Pedal pressed straight after the failsafe; timer started',
+  'Pedal pressed again straight after the failsafe; timer restarted',
   'Reinstallation Package installed, pedal pressed every 20 minutes',
   'Ignition off at the end (no restart), stick out, 3 minutes of sleep',
   'ACC, one minute untouched, version checked'
@@ -279,17 +296,15 @@ several minutes, which is normal. Mazda's text, word for word<SourceCite ids="F-
 > i. Confirm that update process restarts.\
 > j. Continue from step 25 (update successful) again.
 
-⚠️ **Find the ROOM fuse before you start, not when you need it.** Mazda's bulletin places it in the fuse
-block in the engine compartment<SourceCite ids="F-50" />, but that is Mazda's documentation for Mazda cars.
-No source this project has found says which fuse carries that name on a 124, and a 124 owner who asked on
-the forum got no answer<SourceCite ids="A-01" />. Check the fuse chart in your owner's manual or on the
-fuse-box lid.
+**Find the ROOM fuse before you start, not when you need it.** On a 124 it is **F26, marked ROOM, 25 A, in
+the fuse box in the engine compartment**<SourceCite ids="B-25" />. Mazda's bulletin puts it in the same
+place<SourceCite ids="F-50" />. Check it against the chart on the lid of the fuse box.
 
 ### What the reports say about each message
 
 | What you see | What it has meant | What has fixed it |
 | --- | --- | --- |
-| "Install not successful: System failure", looping at about 2 % | The reinstall was chosen before the failsafe; or a corrupt file or a bad stick | Mazda's recovery above, then the failsafe first. Recheck the hashes and try another stick<SourceCite ids="F-23,F-47,F-57,F-30" /> |
+| "Install not successful: System failure", looping at about 2 % | The reinstall was chosen before the failsafe; or a corrupt file or a bad stick<SourceCite ids="F-23,F-47,F-30" /> | An old or USB 2.0 stick fixed it for three owners<SourceCite ids="F-31" />. If the order was wrong, there is one second-hand report of Mazda's recovery helping ⚠️<SourceCite ids="F-57" />; if the diagnostic screen no longer opens, this is bench work. See [troubleshooting](/recovery/#system-failure-loop) |
 | "Failed to validate package certificate" | The file or the stick: an altered download (an antivirus has done it), the wrong file, a failing stick, or the new hub fitted too early | **If the failsafe is already in, do not switch off:** [stay powered](#before-the-bar). If nothing is installed yet: download again, check the hash of the copy on the stick, refit the original hub<SourceCite ids="F-47,F-26,F-24,A-12" /> |
 | Stuck at 19–21 %, radio frozen | An unreliable stick | Another stick; a branded one worked<SourceCite ids="F-36" /> |
 | The stick is not seen, or no packages are listed | Wrong format, a Mac-formatted or oversized stick, or files older than your firmware allows | [Step 1](/procedure/prepare#the-usb-stick); [points of no return](/firmware/points-of-no-return)<SourceCite ids="F-24,F-31" /> |
@@ -332,9 +347,16 @@ single `update.up`, with a serial console attached. Flashing 70.00.100 instead d
 gone<SourceCite ids="A-03" />.
 
 How to wire and open the serial console is covered with the rest of the serial method in
-[step 3](/procedure/rebrand#serial-console). Read that before you start, and have the console working before you touch
-the update. ⚠️ Two sources label the unit's serial pins the other way round from each
-other<SourceCite ids="F-51,F-62" />, so if the console shows nothing, swap TX and RX.
+[step 3](/procedure/rebrand#serial-console). Read that before you start. ⚠️ Two sources label the unit's serial
+pins the other way round from each other<SourceCite ids="F-51,F-62" />, so if the console shows nothing,
+swap TX and RX.
+
+::: warning Test the console in both directions before you touch the update
+Press Enter in the console. The unit must answer with a **login prompt**. Text scrolling by only proves that
+the unit can talk to you. The prompt proves that it hears you, and the paste in step 3 depends on
+that<SourceCite ids="C2-18" />. ❓ The sources disagree on whether the login itself still works on 335 and
+352<SourceCite ids="C2-10,C2-14" />. It does not matter here: the paste does not need it.
+:::
 
 1. Put the `update.up` file **and the `XX` folder** from `ID7_Recovery_XX.zip` on the stick, side by
    side at its root<SourceCite ids="C2-09" />. On this route that is the one exception to "only the
@@ -342,7 +364,7 @@ other<SourceCite ids="F-51,F-62" />, so if the console shows nothing, swap TX an
 2. Start the console, then follow Mazda's procedure above. There is **no failsafe**: after **99** and
    **Search**, select **Update Package**, then **Update**<SourceCite ids="F-49" />. The pedal rule
    applies exactly as above.
-3. When the update is complete, the console text stops. **Before switching the ignition off or
+3. When the update is complete, the console text stops. Press Enter. **Before switching the ignition off or
    restarting anything**, paste this into the console<SourceCite ids="C2-09,C2-11" />:
 
    ```sh
@@ -351,6 +373,13 @@ other<SourceCite ids="F-51,F-62" />, so if the console shows nothing, swap TX an
 
 4. Error messages at this point are expected<SourceCite ids="C2-09" />. After a minute, turn ACC off and
    on again, then continue with Mazda's steps from *(26)*.
+5. **Test it before you close the dash.** Plug in a stick with the rebranding tool, as in
+   [step 3](/procedure/rebrand#id7-v2). If no dialog appears, ID7 did not start. Keep the console open, try to
+   log in as `cmu` with the password `jci`, and run<SourceCite ids="C2-09" />:
+
+   ```sh
+   sh /mnt/data_persist/dev/bin/autorun
+   ```
 
 This has to be repeated after **every** later flash, because each one deletes ID7 v2
 again<SourceCite ids="C2-11" />. Before installing it, read [what ID7 leaves on your car](/security/).
@@ -366,8 +395,8 @@ What you flash, if anything, depends on the exact build<SourceCite ids="C2-17,F-
   [serial route's block](#what-your-route-changes) above, with the console attached. If you would rather
   use the mp3 method, it has one report of working on 70.00.367 itself<SourceCite ids="B-01" /> ⚠️. In
   that case there is nothing to flash.
-- **74.00.230:** a downgrade to v70 has been done, but only on the bench<SourceCite ids="F-19" /> ⚠️.
-  This site does not give a procedure for it.
+- **74.00.230:** a downgrade to v70 by USB has been done, but only on a unit out of the
+  car<SourceCite ids="F-13,F-19" /> ⚠️. This site does not give a procedure for it.
 - **74.00.310 and later:** there is **no USB road back to v70**. The unit hides every lower version from
   the package list<SourceCite ids="C2-17,F-24,F-19" />. There is nothing to flash. Go on to
   [step 3](/procedure/rebrand), where the mp3 method and the script edits for 74.00.324 are covered.

@@ -19,6 +19,7 @@ import type { Component } from "vue";
 import { describe, expect, it } from "vitest";
 
 import DowngradeWalls from "../docs/.vitepress/theme/components/diagrams/DowngradeWalls.vue";
+import FlashSequence from "../docs/.vitepress/theme/components/diagrams/FlashSequence.vue";
 import RouteComparison from "../docs/.vitepress/theme/components/diagrams/RouteComparison.vue";
 import VersionTimeline from "../docs/.vitepress/theme/components/diagrams/VersionTimeline.vue";
 
@@ -32,6 +33,18 @@ const textOf = (html: string): string => html
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+
+describe("FlashSequence", () =>
+{
+    it("keeps the danger zone open until the reinstall has finished", async () =>
+    {
+        const text = textOf(await render(FlashSequence));
+
+        // The drawing once ended the zone at the start of the reinstall, which is when units are lost.
+        expect(text).toContain("until the reinstall has finished");
+        expect(text).not.toMatch(/off between the two files/);
+    });
+});
 
 describe("VersionTimeline", () =>
 {

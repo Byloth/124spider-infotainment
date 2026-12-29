@@ -39,6 +39,10 @@ version boundaries are on [points of no return](/firmware/points-of-no-return). 
 **Fiat 59.00.562 / 563**, note that the very first flash from those builds onto 70.00.100A is itself
 [unconfirmed](/guide/eligibility).
 
+**Japanese cars are not covered.** The Abarth 124 was sold in Japan, but no source this project has found
+documents this upgrade on one. [Regions](/firmware/regions#the-region-codes) explains why. If your car's screen
+shows `JP`, do not go on.
+
 ## The order of operations
 
 ::: danger Firmware first, with the old hub still fitted. Hardware last.
@@ -121,7 +125,8 @@ may also work on these builds, but one owner could not get it to run on 70.00.33
    exact build:
    - **70.00.367:** a USB downgrade to 70.00.352 or 335 is documented, after which the serial route's
      ID7 v2 at install becomes possible again ([points of no return #3](/firmware/points-of-no-return#pnr-3)).
-   - **74.00.230:** a downgrade to v70 has been done, but only on the bench<SourceCite ids="F-19" /> ⚠️.
+   - **74.00.230:** a downgrade to v70 by USB has been done, but only on a unit out of the
+     car<SourceCite ids="F-13,F-19" /> ⚠️.
    - **74.00.310 and later:** there is **no USB road back to v70**<SourceCite ids="C2-17,F-19" />
      ([points of no return #4](/firmware/points-of-no-return#pnr-4)). You stay where you are, and on
      74.00.324 the rebranding tool needs a few script edits, which step 3 explains.

@@ -6,14 +6,22 @@
     import { useProfile } from "../../logic/profile";
     import VersionDecoder from "./VersionDecoder.vue";
 
+    const base = import.meta.env.BASE_URL;
+
     const { profile, ready, route, parsedVersion, reset } = useProfile();
 
     const eligible = computed(() => profile.value.display !== "3-inch");
 
+    // Only the first two routes flash the 70.00.100A pair, and a car already on it flashes nothing. For the others
+    // the files depend on the exact build, which step 2 lays out: listing the wrong ones means a needless flash.
+    const flashesTarget = computed(() =>
+        (route.value === "id7-from-usb" || route.value === "serial-or-mp3") &&
+        parsedVersion.value?.version !== "70.00.100");
+
     const files = computed(() =>
     {
         const market = profile.value.market;
-        if (market === null) { return []; }
+        if (market === null || !flashesTarget.value) { return []; }
 
         return ARTIFACTS.filter((a) =>
             a.kind === "firmware" &&
@@ -144,6 +152,11 @@
                     </ul>
                 </template>
 
+                <p v-else-if="route" class="files-elsewhere">
+                    Which files you need, if any, depends on your exact version. See
+                    <a :href="`${base}procedure/flash#what-your-route-changes`">what your route changes</a>.
+                </p>
+
                 <p v-if="parsedVersion" class="summary">
                     Recorded: {{ parsedVersion.raw }}<template v-if="profile.market">
                         , {{ profile.market }}
@@ -239,6 +252,8 @@ ul
     font-size: 14px;
     line-height: 24px;
 }
+
+.files-elsewhere { margin: 16px 0 0; font-size: 14px; }
 
 .sha
 {

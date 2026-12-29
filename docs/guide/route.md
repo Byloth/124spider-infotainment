@@ -54,8 +54,10 @@ have not already flashed past 59.00.502. ID7 leaves a permanent SSH service on t
 Route: Install ID7 from USB, then flash
 Car on: 56.00.521 / 530 (or any build below 59.00.502)
 Steps: install ID7 from USB → flash 70.00.100A (failsafe, then reinstall) → run MazdaToFiatV70AIO → restore nav
-Files (your region): cmu150_<REGION>_70.00.100A_failsafe.up + _reinstall.up, MazdaToFiatV70AIO.zip
-Watch: keep the unit powered through the whole flash; ID7 leaves a permanent SSH service
+Files (your region): autorun_copy_to_usb.zip (ID7), cmu150_<REGION>_70.00.100A_failsafe.up + _reinstall.up,
+  MazdaToFiatV70AIO.zip
+Bring: a second stick with the same two firmware files, a battery charger, Mazda's printed procedure
+Watch: once the failsafe is in, never switch off until the reinstall has finished; ID7 leaves a permanent SSH service
 ```
 
 </RouteBranch>
@@ -72,8 +74,10 @@ step](/guide/eligibility).
 Route: Flash first, then the mp3 method (or serial)
 Car on: 59.00.502–70.00.130, no ID7 (includes Fiat 59.00.524/562/563)
 Steps: flash 70.00.100A (failsafe, then reinstall) → run the mp3 method (or serial) → run MazdaToFiatV70AIO → restore nav
-Files (your region): cmu150_<REGION>_70.00.100A_failsafe.up + _reinstall.up, MazdaToFiatV70AIO.zip, the mp3-method payload
-Watch: keep power up through the flash; if starting from Fiat 59.00.563 the first flash is unconfirmed
+Files (your region): cmu150_<REGION>_70.00.100A_failsafe.up + _reinstall.up, MazdaToFiatV70AIO.zip, the mzd-connect-1-root payload
+Bring: a USB keyboard, a second stick with the same two firmware files, a battery charger, Mazda's printed procedure
+Watch: once the failsafe is in, never switch off until the reinstall has finished; from Fiat 59.00.563 the first flash is unconfirmed;
+  on the diagnostic screen never touch DISPLAY TOGGLE
 ```
 
 </RouteBranch>
@@ -89,9 +93,10 @@ to run on 70.00.335 — see [points of no return](/firmware/points-of-no-return)
 ```
 Route: Serial console during the flash
 Car on: 70.00.335 / 352
-Steps: open the dashboard for serial access → flash → paste ID7 v2 over serial before first reboot → run MazdaToFiatV70AIO
-Files (your region): the 70.00.100A pair (if downgrading) or your update.up, MazdaToFiatV70AIO.zip
-Watch: ID7 v2 must be re-applied after every flash; serial means taking the dash apart
+Steps: open the dashboard for serial access → test the console both ways → re-flash 335 or 352 → paste ID7 v2 before the first reboot → run MazdaToFiatV70AIO
+Files (your region): ONE file, cmu150_<REGION>_70.00.352B_update.up or _70.00.335C_update.up; ID7_Recovery_XX.zip; MazdaToFiatV70AIO.zip
+Not these: the 70.00.100A pair. Going down to it does not give USB tweaks back
+Watch: ID7 v2 must be re-applied after every flash; serial means taking the dash apart; the tool needs one edit (step 3)
 ```
 
 </RouteBranch>
@@ -106,9 +111,11 @@ committing<SourceCite ids="C2-17,B-01" />. It leaves nothing behind, which is it
 ```
 Route: The mp3 method only
 Car on: 70.00.367 / 74.x
-Steps: prepare the mp3-method payload + USB keyboard → open the JCI terminal → run the tweaks → run MazdaToFiatV70AIO
-Files (your region): your update.up (or the 70.00.100A pair if downgrading), MazdaToFiatV70AIO.zip, the mp3-method payload
-Watch: evidence is thin outside 74.00.324/311; check the firmware page for your exact build
+Steps: prepare the mzd-connect-1-root payload + USB keyboard → open the terminal → edit and run MazdaToFiatV70AIO
+Files: MazdaToFiatV70AIO.zip, the mzd-connect-1-root payload. No firmware: you do not flash anything
+Only on 70.00.367, if you prefer the serial route: cmu150_<REGION>_70.00.352B_update.up (or 335C) + ID7_Recovery_XX.zip
+74.00.310 and later: there is no USB road back to v70
+Watch: evidence is thin outside 74.00.324/311; on the diagnostic screen never touch DISPLAY TOGGLE
 ```
 
 </RouteBranch>
