@@ -1,5 +1,6 @@
 ---
 title: 2 · Flash the firmware
+description: How to flash Mazda firmware 70.00.100 on a 124 Spider step by step, with a pedal timer and what to do if the update stops.
 ---
 
 <script lang="ts" setup>
@@ -22,7 +23,8 @@ you start.
 :::
 
 **Mazda's procedure is the authority. This page is a commentary on it.** Have it printed and in the car:
-[step 1](/procedure/prepare#print-mazdas-procedure) says which version<SourceCite ids="F-49,D-04" />.
+[step 1](/procedure/prepare#print-mazdas-procedure) says which version<SourceCite ids="F-49,D-04" />. This site has a
+[card for the car](/procedure/card) too: this page on one sheet.
 
 ## Before you start
 

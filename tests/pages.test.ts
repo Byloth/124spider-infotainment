@@ -87,3 +87,46 @@ describe("the licence", () =>
         expect(readFileSync(join(root, "LICENSE-CONTENT"), "utf8")).toContain("Attribution-ShareAlike 4.0");
     });
 });
+
+describe("descriptions", () =>
+{
+    // A forum shows this sentence under a pasted link, and a search engine under the title.
+    const described = PAGES.filter((p) => p.route !== "/").map((p) => ({
+        page: p.route,
+        description: (/^description: "?(.+?)"?$/m).exec(p.text)?.[1] ?? ""
+    }));
+
+    it("say what each page holds, in one sentence of a length that is shown whole", () =>
+    {
+        expect(described.filter((d) => d.description.length < 60 || d.description.length > 160)).toEqual([]);
+    });
+
+    it("are all different", () =>
+    {
+        expect(new Set(described.map((d) => d.description)).size).toBe(described.length);
+    });
+});
+
+describe("the card for the car", () =>
+{
+    const page = (route: string): string => PAGES.find((p) => p.route === route)!.text;
+
+    it("covers every step of the flash page", () =>
+    {
+        const [sheet] = page("/procedure/card").split("## Single-file flash");
+        const ranges = [...sheet.matchAll(/^\| (\d+)(?:–(\d+))? \|/gm)]
+            .map(([, from, to]) => [Number(from), Number(to ?? from)]);
+        const steps = [...page("/procedure/flash").matchAll(/^(\d+)\. /gm)].map(([, n]) => Number(n));
+
+        // Consecutive, with no step left out, up to the last one on the page.
+        expect(ranges.map(([from]) => from)).toEqual([1, ...ranges.slice(0, -1).map(([, to]) => to + 1)]);
+        expect(ranges.at(-1)![1]).toBe(Math.max(...steps));
+    });
+
+    it("gives the console command exactly as the full page does", () =>
+    {
+        const command = (/^\s*cp -r .+$/m).exec(page("/procedure/serial"))![0].trim();
+
+        expect(page("/procedure/card")).toContain(command);
+    });
+});

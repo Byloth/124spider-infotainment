@@ -9,7 +9,7 @@ hero:
     factory Fiat firmware to Mazda firmware — collected in one place, sourced, hashed and honest
     about what is still unverified.
   image:
-    src: /logo.png
+    src: /logo.webp
     alt: A red-and-cyan scorpion emblem linking a phone to a car's infotainment screen
   actions:
     - theme: brand
@@ -50,7 +50,7 @@ the sources it cites.
 ## Where to start
 
 - **Never done this before?** [Start here](/guide/): whether your car qualifies, what you gain and lose, and what can go wrong.
-- **Ready to do it?** [The procedure](/procedure/), in five steps. Print it, or have it on a second device.
+- **Ready to do it?** [The procedure](/procedure/), in five steps. Print it, with the [card for the car](/procedure/card).
 - **Something has gone wrong?** [Troubleshooting](/recovery/). If a flash is running, do not switch the car off.
 - **Following an older guide?** Some of its links now lead [somewhere they should not](/security/link-safety).
 
