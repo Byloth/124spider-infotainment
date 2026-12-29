@@ -55,7 +55,7 @@ infeasible<SourceCite ids="C2-14" />. This is the last v70 build. **What reopens
 ### 4 · 74.00.310 — the road back to v70 closes {#pnr-4}
 
 From 74.00.310 upward, **USB can no longer take the car below 74.00.310**<SourceCite ids="C2-17,F-19" />.
-74.00.230 was still downgradable to v70 on the bench; from 310 the floor rises and v70 is out of USB
+74.00.230 could still go back to v70 by USB, tried on a unit out of the car; from 310 the floor rises and v70 is out of USB
 reach. **What reopens it:** only SPI-NOR surgery — a 70.00.100 failsafe dump written with a hardware
 programmer and the boot-select flipped. Not a field procedure.
 

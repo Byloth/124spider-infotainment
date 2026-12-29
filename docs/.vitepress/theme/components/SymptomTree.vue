@@ -25,9 +25,9 @@
         .filter((g) => g.rows.length > 0));
 
     const shown = computed(() => groups.value.reduce((n, g) => n + g.rows.length, 0));
-    const bricks = computed(() => groups.value
+    const bench = computed(() => groups.value
         .flatMap((g) => g.rows)
-        .filter((f) => f.severity === "brick").length);
+        .filter((f) => f.bench === true).length);
 </script>
 
 <template>
@@ -48,8 +48,8 @@
             <span class="count">{{ shown }} of {{ FAILURES.length }}</span>
         </div>
 
-        <p v-if="bricks > 0" class="brick-note">
-            {{ bricks }} of these need a flash programmer or a replacement unit.
+        <p v-if="bench > 0" class="brick-note">
+            {{ bench }} of these are marked <em>bench</em>: owners needed a flash programmer or another unit.
         </p>
 
         <section v-for="g in groups"
@@ -69,6 +69,7 @@
                 <summary>
                     {{ f.symptom }}
                     <span class="severity" :class="f.severity">{{ f.severity }}</span>
+                    <span v-if="f.bench" class="severity">bench</span>
                 </summary>
 
                 <p class="label">

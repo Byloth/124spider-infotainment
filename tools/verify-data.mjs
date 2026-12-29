@@ -147,7 +147,7 @@ const countIn = (file, pattern) =>
 const expectations = [
     ["firmware.ts", /^ {8}id: "/gm, 21, "firmware versions"],
     // The 19 rows of F-rollback-failures.md §3, plus two from the 124 forum report (A-01 §2.9, A-25).
-    ["failures.ts", /^ {8}id: "/gm, 19 + 2, "failure modes"]
+    ["failures.ts", /^ {8}id: "/gm, 19 + 3, "failure modes"]
 ];
 
 for (const [file, pattern, expected, label] of expectations)

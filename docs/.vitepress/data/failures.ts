@@ -1,12 +1,13 @@
 /**
  * The failure catalogue — the 19 rows of `research/raw/F-rollback-failures.md` §3, plus two from the 124 forum
- * (`research/raw/A-124spider-forum.md` §2.9 and A-25).
+ * (`research/raw/A-124spider-forum.md` §2.9 and A-25) and the DISPLAY TOGGLE trap (B-26, B-04).
  *
  * These pages get read by someone with a dead screen in a parked car, so the shape matters: symptom
  * first, in the words an owner would use, then causes, then what actually fixed it for the people who
  * hit it.
  *
- * `severity: "brick"` marks the ones that cannot be recovered from the driver's seat.
+ * `severity: "brick"` marks a unit that no longer starts. `bench` is the wider question a reader has: did the
+ * owners who got out of this need a programmer or another unit?
  */
 
 import type { FailurePhase } from "./types";
@@ -21,6 +22,8 @@ export interface Failure
     phase: FailurePhase;
     severity: "brick" | "serious" | "recoverable" | "cosmetic";
     sourceIds: string[];
+    /** Owners who solved it, or tried to, needed a flash programmer or a replacement unit. */
+    bench?: boolean;
     /** Set where the sources disagree or rest on a single report. */
     caveat?: string;
 }
@@ -48,6 +51,7 @@ export const FAILURES: readonly Failure[] = [
         ],
         phase: "during-flash",
         severity: "brick",
+        bench: true,
         sourceIds: ["F-19", "F-03", "F-38a", "F-38b"]
     },
     {
@@ -60,15 +64,19 @@ export const FAILURES: readonly Failure[] = [
             "Tweaks left installed during the update"
         ],
         fixes: [
-            "Mazda's own recovery: ignition off, wait for the black screen, remove the stick, pull the ROOM fuse for " +
-            "one minute, refit it, switch to ACC, then re-insert the stick",
-            "Try another stick — smaller and older is better",
-            "Verify the file hashes before copying",
-            "Remove the navigation SD card"
+            "Try another stick. An old, small or USB 2.0 one got three owners through",
+            "Verify the hashes, on the stick too, and remove the navigation SD card",
+            "If the reinstall was chosen first: one owner is reported to have got out by repeating Mazda's recovery " +
+            "(ignition off, stick out, ROOM fuse F26 out for one minute and back, ACC, stick in). Others found no " +
+            "way out from the seat",
+            "If the diagnostic screen opens again, install the failsafe first. If it does not, this is bench work"
         ],
         phase: "during-flash",
         severity: "serious",
-        sourceIds: ["F-23", "F-47", "F-30", "F-49"]
+        bench: true,
+        sourceIds: ["F-23", "F-47", "F-19", "F-31", "F-30", "F-57", "F-49"],
+        caveat: "⚠️ The one report of Mazda's recovery helping was read only as a search snippet. An owner who chose " +
+            "the reinstall first tried more than a hundred times without success."
     },
     {
         id: "certificate-validation-failed",
@@ -177,7 +185,23 @@ export const FAILURES: readonly Failure[] = [
         ],
         phase: "after-tweaks",
         severity: "serious",
+        bench: true,
         sourceIds: ["F-02", "F-06", "F-54a", "F-03"]
+    },
+    {
+        id: "display-toggle-black-screen",
+        symptom: "Black screen after touching DISPLAY TOGGLE on the diagnostic screen, with no firmware flash under " +
+            "way.",
+        causes: ["The option switches the display off, and the setting survives a restart"],
+        fixes: [
+            "This is not the brick: do not open the unit or touch its flash chip",
+            "With ID7 installed, run the black-screen fix that Ameridan publishes, from a USB stick",
+            "Without ID7 no fix has been reported, because a USB tweak stick does not run"
+        ],
+        phase: "after-tweaks",
+        severity: "serious",
+        sourceIds: ["B-26", "B-04", "B-08"],
+        caveat: "⚠️ One reader of the mp3 write-up reported it, with no outcome."
     },
     {
         id: "aa-no-sound-after-tweaks",
@@ -216,7 +240,11 @@ export const FAILURES: readonly Failure[] = [
         ],
         phase: "after-flash",
         severity: "serious",
-        sourceIds: ["F-19"]
+        bench: true,
+        sourceIds: ["F-19"],
+        caveat: "⚠️ Owners warn against this on a unit delivered with 74.x, and one puts the limit at 70.00.335 from " +
+            "the factory. No 124 left the factory so, but a replacement unit can have. This project holds no " +
+            "verified older image."
     },
     {
         id: "tweaks-no-longer-autorun",
@@ -272,6 +300,7 @@ export const FAILURES: readonly Failure[] = [
         fixes: ["Replacement CMU"],
         phase: "after-flash",
         severity: "brick",
+        bench: true,
         sourceIds: ["F-19", "F-34"]
     },
     {
@@ -282,6 +311,7 @@ export const FAILURES: readonly Failure[] = [
         fixes: ["Unresolved in the source thread; SPI-NOR recovery was the plan"],
         phase: "during-flash",
         severity: "brick",
+        bench: true,
         sourceIds: ["F-35"],
         caveat: "⚠️ Anecdotal, and the cause was never confirmed."
     },
@@ -317,21 +347,26 @@ export const FAILURES: readonly Failure[] = [
         ],
         phase: "after-flash",
         severity: "serious",
+        bench: true,
         sourceIds: ["F-60"]
     },
     {
         id: "reboot-loop-after-nor-patch",
         symptom: "A 45-second reboot loop after patching the NOR flash (seen on 59.00.545 ADR).",
-        causes: ["Not established — possibly the wrong rescue image"],
+        causes: [
+            "Not established. The owner reports two things: \"I updated to v70 without running fail-safe\", and an " +
+            "offset typed as 0x01000, one zero short of 0x010000"
+        ],
         fixes: ["Unresolved in the source threads"],
         phase: "during-flash",
         severity: "brick",
+        bench: true,
         sourceIds: ["F-03", "F-19"],
-        caveat: "⚠️ Unresolved. Recorded so nobody assumes NOR recovery always works."
+        caveat: "⚠️ Nobody confirmed either as the cause. Recorded so nobody assumes NOR recovery always works."
     }
 ];
 
 /** The ones that cannot be fixed from the driver's seat. */
-export const BRICKS = FAILURES.filter((f) => f.severity === "brick");
+export const BENCH = FAILURES.filter((f) => f.bench === true);
 
 export const failuresByPhase = (phase: FailurePhase): Failure[] => FAILURES.filter((f) => f.phase === phase);

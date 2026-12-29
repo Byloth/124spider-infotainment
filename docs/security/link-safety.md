@@ -91,9 +91,9 @@ is permanently locked" and "there is a route, though a less proven one".
 part of an old guide is the procedure, not the URL. If a link does resolve, that is not reassurance — the
 `mazdatweaks.com` case is precisely a link that still works.
 
-**Check anything you are about to run against [the file inventory](/reference/inventory).** Every file
-this project holds is listed there with its SHA-256, and you can check a download in your own browser
-without uploading it anywhere. A file that hashes to a value nobody has published is not necessarily bad,
+**Check anything you are about to run
+[in your own browser](/firmware/obtaining#check-a-file-in-your-own-browser).** That page lists every file this
+project holds with its SHA-256, and compares yours with them without uploading it anywhere. A file that hashes to a value nobody has published is not necessarily bad,
 but it is not the file the guide was written about.
 
 **Prefer the author's own copy.** Where a package still exists in the place its author put it —

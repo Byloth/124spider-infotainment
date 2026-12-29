@@ -61,6 +61,15 @@ Mazda's instruction sheet is for the MX-5, and the 124's dash and console are th
 guide follows Mazda's sheet unchanged, with two practical differences noted below<SourceCite ids="A-01,E-12" />.
 Lower the roof and the windows, and open both doors.
 
+::: warning Mazda's own warning, before any work
+*"Before performing any work, park the vehicle on level ground, apply the parking brake securely, and then
+block the wheels."* Mazda also asks you to hold the connectors, never the wires, and to press each one in
+*"until a click sound is heard"*: a poor contact can overheat<SourceCite ids="E-08" />.
+
+**On an automatic, select N now**, with the wheels blocked and before you disconnect the battery. Step 4
+needs the selector out of P. ❓ No source says whether it can still be moved once the battery is off.
+:::
+
 ## The removal order
 
 <TrimOrder />
@@ -74,7 +83,7 @@ Numbers in brackets are the matching items on Mazda's sheet<SourceCite ids="E-08
    rearwards *(③)*.
 4. **Shift knob.** On a manual it unscrews *(④)*. On an **automatic**, it is better not to remove the knob:
    the white lock rod inside is easy to misplace, and if it goes back misaligned the ignition stays on.
-   Select N and work around the boot surround instead<SourceCite ids="E-01" />.
+   With the selector in N, work around the boot surround instead<SourceCite ids="E-01" />.
 5. **The centre console panel, as one piece.** Mazda's sheet removes the shift panel, the cubby and the
    commander-knob panel separately *(⑤⑥⑦)*. On the 124 they come out together. Start at the rear of the
    shifter bezel on the passenger side and work round. **Two plugs underneath** at the commander. The
@@ -108,25 +117,30 @@ side<SourceCite ids="E-14,E-15,E-19" />. Mazda's sheet shows left-hand drive onl
 
 <HubWiring />
 
-14. **Swap the hub.** On the front-console unit, remove the trim, the two Phillips screws either side of
+14. **Take the navigation SD card out of the old hub.** It goes into the new one: the slot is part of the
+    hub<SourceCite ids="E-08" />. **Then swap the hub.** On the front-console unit, remove the trim, the two Phillips screws either side of
     the warning-light unit, then press the hub's **four tabs** and slide it out forwards. Slide the new
-    one in and reassemble the unit<SourceCite ids="A-01" />. One owner did it without taking the panel
-    apart.
+    one in, **put the SD card in it**, and reassemble the unit<SourceCite ids="A-01,E-08" />. One owner did
+    it without taking the panel apart.
 15. **Prepare the cables** to Mazda's diagram: line up the plugs, measure the run, and bundle the excess
     with ties and foam. The measurements suit the 124<SourceCite ids="A-01,E-08" />.
 16. **Route them** from the top of the dash down to the hub area, through the gap by the head-unit
     opening. Wrap the **disconnected old connector** in foam, fold it back, and tie the new cables to the
     existing harness. Tuck the excess under the upper dash member. Pass the harness **under** the head
     unit before you refit it<SourceCite ids="A-01,E-08" />.
-17. **Connect:** grey/blue to brown, grey/green to black. Each plug fits only its own socket. Reconnect
-    the head unit's other plugs, **the blue GPS plug included**, and the hazard and warning-light
-    plugs<SourceCite ids="A-01,E-08" />.
+17. **Connect the new cables:** grey/blue to brown, grey/green to black. Each plug fits only its own socket.
+    Then put back **every plug you took out**, until each one clicks<SourceCite ids="A-01,E-08" />:
+    - the head unit's other four, **the blue GPS plug included** (step 13);
+    - the hazard-switch plug (step 11);
+    - the two console plugs that are reused, for the warning-light panel and the seat heaters (step 10);
+    - the two plugs under the commander knob (step 5).
 
 ## Test before you reassemble
 
 18. Reconnect the battery. Press START **once** (ACC). Plug your phone into the hub's port with the
     **phone icon**. CarPlay or Android Auto should appear under Applications<SourceCite ids="A-01,E-08" />.
-19. If it does, press START to switch off and refit the trim in reverse order. If it does not, see
+    Check that the commander knob answers and that the navigation shows maps.
+19. If all of that works, press START **twice** to switch off<SourceCite ids="A-01" /> and refit the trim in reverse order. If it does not, see
     [below](#things-that-are-not-faults) before taking anything apart again.
 20. Mazda's sheet ends with the servicing required after a battery disconnect<SourceCite ids="E-08" />.
     Check that anything the disconnect may have reset, such as the one-touch power windows, still
@@ -134,13 +148,14 @@ side<SourceCite ids="E-14,E-15,E-19" />. Mazda's sheet shows left-hand drive onl
 
 <StepChecklist id="procedure-hardware" :items="[
   'Steps 2 and 3 finished; original hub kept for future updates',
+  'Level ground, parking brake on, wheels blocked (automatic: N selected)',
   'Battery negative disconnected',
   'Trim removed in order; the two commander plugs unplugged',
-  'Old hub out, new hub in (four tabs)',
+  'Old hub out, new hub in (four tabs); navigation SD card moved to the new hub',
   'Old USB connector wrapped in foam and tied back, never reused',
   'Cables routed under the head unit; excess bundled',
   'Grey/blue to brown, grey/green to black',
-  'Every head-unit plug refitted, blue GPS plug included',
+  'Every plug refitted until it clicks: head unit (blue GPS included), hazard switch, console, commander',
   'Battery reconnected; phone on the phone-icon port launches CarPlay or Android Auto',
   'Trim refitted in reverse; windows and clock checked'
 ]" />

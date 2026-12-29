@@ -74,6 +74,11 @@ file has to be renamed back to `tweaks.sh` before it will run again.
 | 6 | RESTORE OEM NAVIGATION *(sic)* | *"Do you want to change the vehicle Bluetooth ID from 'Mazda' to '124 Spider'?"* | Renames the car. It reuses the previous dialog's title, so read the question, not the title. It also clears some stored settings, after copying them to the stick. |
 | 7 | COPY SYSTEM FOR DEBUG ANALYSIS | *"Do you want to copy your system to your USB stick for debug analysis? In most cases, you should answer 'No' to this …"* | A copy of the system for troubleshooting, not a backup you can restore. It needs a stick of at least 4 GB and can take up to 30 minutes<SourceCite ids="B-01" />. Answer **NO - FINISH**. |
 
+**What the first YES also does.** As soon as you accept, before any of the seven questions, the script
+switches off the unit's watchdogs, the timers that restart it when a program hangs. That is meant to avoid
+boot loops if something goes wrong, and nothing in the package switches them back on. This comes from
+reading the script in the package this project holds.
+
 The spelling mistakes are in the original. Dialogs 2–6 answer with **YES - CONTINUE** or **NO - SKIP**.
 While a step runs, a message says *"You do not need to click OK on this screen."* At the end the unit
 says *"THE SYSTEM WILL REBOOT IN A FEW SECONDS!"*, then *"YOU CAN REMOVE THE USB DRIVE NOW"*.
@@ -119,6 +124,13 @@ fitted<SourceCite ids="A-13" />. Whether the **original** hub's ports will drive
 If the keyboard does nothing, you may have to fit the new hub (step 4) before this step. That does not
 break Mazda's order of operations, because this step does not update the firmware. But any *future*
 firmware update needs the original hub back in first.
+:::
+
+::: danger On the diagnostic screen, never touch DISPLAY TOGGLE
+The screen that opens at step 4 has many buttons. Touch only **Open Terminal**, **Next** and **Terminal**.
+**DISPLAY TOGGLE switches the display off for good.** Ameridan's description of it is "DO NOT TOUCH THIS
+OPTION"<SourceCite ids="B-26" />, and one reader of the mp3 write-up who tried it was left with a black
+screen<SourceCite ids="B-04" />. The published fix is a USB tweak stick, which a unit without ID7 cannot run.
 :::
 
 1. On the empty stick, copy the **contents** of the `mzd-connect-1-root` payload (four files named
@@ -240,6 +252,8 @@ alternative, although one 124 owner could not get it to run on 70.00.335 ⚠️.
 On 70.00.367 and every 74.x build, the mp3 method is the only reported way in. The steps are the mp3
 steps in the second block on this page: payload plus tool on one stick, keyboard in the other port,
 audio source USB1, **Terminal**, then `cd /mnt`, `cd sdb1`, `./tweaks.sh`<SourceCite ids="B-04" />.
+**Never touch DISPLAY TOGGLE** on the diagnostic screen: it leaves you with a black screen, and the published
+fix cannot run on your build<SourceCite ids="B-26,B-04" />.
 ⚠️ The same keyboard question applies: it is not known whether the original hub drives it.
 
 **On 74.00.324 the script needs three edits** before it will run, all in `tweaks.sh`, in a plain-text
@@ -276,11 +290,17 @@ they could not test later builds.
 ## Never run v56-era packages on v70 {#never-run-v56-era-packages-on-v70}
 
 ::: danger Ameridan's AIO 1.51 and other v56 tweak packages break a v70 unit
-Two 124 owners ran Ameridan's older tweak package (AIO 1.51, written for v56) after upgrading to v70. One
-unit stuck at the Abarth logo with an unusable diagnostic screen, so it could not even be re-flashed. The
-other lost its touchscreen and the knob's select button. **Both needed a used replacement
-unit**<SourceCite ids="A-04,F-06" />. On v70, use only `MazdaToFiatV70AIO` and, for further tweaks,
-MZD-AIO 2.8.3 or later<SourceCite ids="B-01" />.
+Two 124 owners ran Ameridan's older tweak package (AIO 1.51, written for v56) after upgrading to v70. **Both
+ended up needing a used replacement unit**, in different ways:
+
+- One unit lost its touchscreen and the knob's select button<SourceCite ids="F-06" />.
+- The other came back once the package was removed, and worked for a week. Then its owner added the
+  **Speedometer** with the latest MZD-AIO, navigation froze, and after removing it the unit stuck at the Abarth
+  logo for good. ⚠️ Which of the two did it is not known: the owner was not sure of having repaired every
+  file the first time<SourceCite ids="A-04" />.
+
+On v70, use only `MazdaToFiatV70AIO` and, for further tweaks, MZD-AIO 2.8.3 or later<SourceCite ids="B-01" />.
+**Add one tweak at a time, and check that the unit restarts normally before the next.**
 :::
 
 ## After the tool has run

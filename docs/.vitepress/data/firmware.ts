@@ -462,21 +462,23 @@ export const DOWNGRADE_PATHS: readonly DowngradePath[] = [
     {
         from: "74.00.230",
         to: "70.x or 59.00.502+",
-        method: "USB — bench-tested",
+        method: "USB, tried on a bench unit only ⚠️",
         sourceIds: ["F-13", "F-19"]
     },
     {
         from: "74.00.310 / 311 / 324",
         to: "anything below 74.00.310",
-        method: "Not possible over USB",
-        caveat: "Only with an SPI-NOR programmer: write a 70.00.100 failsafe dump and set the boot-select byte.",
+        method: "Not possible over USB (programmer only)",
+        caveat: "Write a 70.00.100 failsafe dump to the SPI-NOR chip and set the boot-select byte. ⚠️ Owners warn " +
+            "against it on a unit delivered with 74.x, and one puts the limit at 70.00.335 from the factory. This " +
+            "project holds no verified older image.",
         sourceIds: ["F-19"]
     },
     {
         from: "59.00.502 and above",
         to: "anything below 59.00.502",
-        method: "Not possible over USB",
-        caveat: "The update screen simply does not list lower versions. Only via SPI-NOR.",
+        method: "Not possible over USB (programmer only)",
+        caveat: "The update screen simply does not list lower versions.",
         sourceIds: ["F-21", "F-27", "F-24", "F-33"]
     },
     {
@@ -491,7 +493,7 @@ export const DOWNGRADE_PATHS: readonly DowngradePath[] = [
     {
         from: "Mazda 70.x",
         to: "Fiat 59.00.5xx",
-        method: "No report of anyone doing it",
+        method: "Never reported",
         caveat: "Fiat packages do not circulate at all. Treat as impossible until someone demonstrates otherwise.",
         sourceIds: ["A-04", "F-15", "B-10"]
     }

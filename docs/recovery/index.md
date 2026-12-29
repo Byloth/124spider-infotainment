@@ -6,23 +6,36 @@ title: Troubleshooting
 import SourceCite from "@theme/components/SourceCite.vue";
 import SymptomTree from "@theme/components/SymptomTree.vue";
 
-import { BRICKS, FAILURES } from "../.vitepress/data/failures";
+import { BENCH, FAILURES } from "../.vitepress/data/failures";
 </script>
 
 # Troubleshooting
 
-::: danger First: is the screen black while the radio still plays?
-If the screen is black, **the radio or the last audio source keeps playing**, and neither the knob nor the
-touchscreen responds, this is the classic brick. The unit lost power between the failsafe and the
-reinstall package<SourceCite ids="F-19,F-03" />. **It cannot be fixed from the driver's seat.** Go
-straight to [recovering a bricked unit](/recovery/brick).
+::: danger Were you in the middle of a firmware flash?
+**The screen still works:** do not switch off. Go to
+[the bar has not appeared: stay powered](/procedure/flash#before-the-bar).
 
-The NAV+BACK+MUTE reset does not fix it, and neither does pulling the ROOM fuse or disconnecting the
-battery. Owners have tried all three<SourceCite ids="F-19,F-35,F-37" />.
-
-**Anything else** can be dealt with where you sit, except the {{ BRICKS.length }} entries marked *brick* in
-the catalogue below.
+**The screen is black, the radio or the last audio source keeps playing, and neither the knob nor the
+touchscreen responds:** this is the classic brick. The unit lost power between the failsafe and the
+reinstall package<SourceCite ids="F-19,F-03" />. **It cannot be fixed from the driver's seat.** Go to
+[recovering a bricked unit](/recovery/brick). The NAV+BACK+MUTE reset does not fix it, and neither does
+pulling the ROOM fuse or disconnecting the battery. Owners have tried all three<SourceCite ids="F-19,F-35,F-37" />.
 :::
+
+::: tip A black screen with no flash under way is something else
+Do not open the unit for it. In this order:
+
+1. **Restart the unit:** hold **Nav + Mute** for 10 seconds.
+2. **Were you on the diagnostic screen?** You may have touched
+   [DISPLAY TOGGLE](#display-toggle-black-screen), which switches the display off.
+3. **The blind factory reset** that ASH8 published, a sequence of knob movements. It does nothing for a bricked
+   unit, and it erases your settings<SourceCite ids="B-15" />.
+4. If the screen has been going black now and then, and more and more often, suspect
+   [the hardware](#cmu-dying-hardware).
+:::
+
+Most other problems can be dealt with where you sit. The {{ BENCH.length }} entries marked *bench* in the
+catalogue below cannot: there, owners needed a flash programmer or another unit.
 
 ::: warning Nothing here has been tested on a car by this project
 This page collects what owners have reported and what fixed it for them. A fix that worked once is a
@@ -57,14 +70,19 @@ The fix is on the bench, not in the seat: [recovering a bricked unit](/recovery/
 
 The update validates, fails and starts again every 5 to 10 seconds. It has meant that the reinstall
 package was chosen before the failsafe, that a file was corrupt or incomplete, or that the stick was
-failing<SourceCite ids="F-23,F-47,F-57,F-30" />. Leftover tweaks have also been blamed. That is disputed,
+failing<SourceCite ids="F-23,F-47,F-30" />. Leftover tweaks have also been blamed. That is disputed,
 and [step 1 explains why this site removes them anyway](/procedure/prepare#tweaks-left-installed).
 
-Start with **Mazda's own recovery**, which uses the ROOM fuse and is quoted in full on
-[step 2](/procedure/flash#if-the-flash-fails)<SourceCite ids="F-49" />. ⚠️ No source says which fuse
-carries that name on a 124. Then install the **failsafe first**, recheck the hashes on
-[obtaining and verifying](/firmware/obtaining), try a different stick (smaller and older is better), and
-take the navigation SD card out<SourceCite ids="F-30" />.
+**If a stick or a file is to blame**, a different stick is what has worked: three owners got through with an
+old, small or USB 2.0 one<SourceCite ids="F-31" />. Recheck the hashes on
+[obtaining and verifying](/firmware/obtaining) too, and take the navigation SD card out.
+
+**If you chose the reinstall first**, there may be no way out from the seat. One owner is reported to have
+got through by repeating **Mazda's own recovery**, which uses the ROOM fuse (F26 on a 124) and is quoted in
+full on [step 2](/procedure/flash#after-the-bar). ⚠️ This project has read that report only as a search
+snippet<SourceCite ids="F-57" />. Another owner tried more than a hundred times without
+success<SourceCite ids="F-19" />. **If the diagnostic screen opens again**, install the failsafe first. If it
+does not, this is [bench work](/recovery/brick).
 → [catalogue entry](#system-failure-loop)
 
 ### "Failed to validate package certificate"
@@ -72,7 +90,8 @@ take the navigation SD card out<SourceCite ids="F-30" />.
 Also seen as *"Verification not successful. Certificate validation failed"*. Usually it is the file or the
 stick: an antivirus program altered the download, the file is partial or for the wrong region, or the
 stick is failing<SourceCite ids="F-19,F-47,F-26,F-24" />. ⚠️ A matching hash does not rule it out. One 124
-owner reports this error with files whose hashes matched<SourceCite ids="A-12" />. Check the hash of the
+owner reports this error, and then a dead unit, with files whose hashes matched<SourceCite ids="A-12" />
+([the account](/firmware/obtaining#eu-certificate-report)). Check the hash of the
 copy **on the stick**, not only of the download.
 
 One cause is easy to miss: **the new CarPlay hub was fitted before the update.** Mazda's order is firmware

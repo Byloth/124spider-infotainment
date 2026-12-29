@@ -47,14 +47,18 @@ Inside a band, USB moves the unit up and down. Across a wall it only moves up:
   packages<SourceCite ids="F-21,F-24" />. The firmware-downloads sticky on mazda3revolution puts it
   bluntly: if your car "was born with ANY 59.00.xxxx or above DO NOT roll back"<SourceCite ids="F-33" />.
   [Point of no return 1](/firmware/points-of-no-return#pnr-1).
-- **Nothing below 74.00.310, once you are on it.** 74.00.230 could still go back to v70 on the bench.
-  From 74.00.310 it cannot<SourceCite ids="F-13,F-19" />.
+- **Nothing below 74.00.310, once you are on it.** 74.00.230 could still go back to v70 by USB,
+  tried on a unit out of the car. From 74.00.310 it cannot<SourceCite ids="F-13,F-19" />.
   [Point of no return 4](/firmware/points-of-no-return#pnr-4).
 
 Crossing either wall takes an SPI-NOR programmer on the opened unit: an older failsafe image written
 straight to the flash chip, and the boot-select byte set so the unit installs from the
 stick<SourceCite ids="F-19,F-27" />. That is the same bench work as
 [recovering a bricked unit](/recovery/brick), and the same warnings apply.
+
+⚠️ Two limits. Owners warn against this method on a unit that was **delivered** with 74.x, and one puts the
+limit at 70.00.335 from the factory<SourceCite ids="F-19" />. No 124 left the factory so, but a replacement
+unit can have. And this project holds no verified copy of an older image.
 
 ## Every documented path
 

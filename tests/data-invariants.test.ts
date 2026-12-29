@@ -96,6 +96,36 @@ describe("failure instructions", () =>
 
         expect(contradictory).toEqual([]);
     });
+
+    it("marks every failure that owners could not solve from the seat", () =>
+    {
+        // By id, not by searching the text: some of these mention neither a programmer nor another unit. A new
+        // entry has to be put on one side or the other on purpose.
+        const bench = FAILURES.filter((f) => f.bench === true).map((f) => f.id);
+
+        expect(bench.sort()).toEqual([
+            "74-downgrade-wall",
+            "black-screen-after-failsafe",
+            "boot-loop-after-tweaks",
+            "cmu-dying-hardware",
+            "reboot-loop-after-nor-patch",
+            "serial-adapter-burned",
+            "system-failure-loop",
+            "technician-interrupted-update"
+        ]);
+        expect(FAILURES.filter((f) => f.severity === "brick" && f.bench !== true)).toEqual([]);
+    });
+});
+
+describe("firmware filenames", () =>
+{
+    it("write the ADR region as ADR, not as the 4A of the car's screen", () =>
+    {
+        const adr = ARTIFACTS.filter((a) => a.kind === "firmware" && a.market === "ADR" && a.filename.endsWith(".up"));
+
+        expect(adr.length).toBeGreaterThan(0);
+        expect(adr.filter((a) => !a.filename.includes("_ADR_"))).toEqual([]);
+    });
 });
 
 describe("source references resolve", () =>

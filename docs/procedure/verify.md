@@ -79,6 +79,7 @@ These are known, and none of them is a fault in your installation<SourceCite ids
 | --- | --- |
 | The version is not the one you flashed | [Step 2](/procedure/flash#what-a-finished-flash-looks-like) |
 | Mazda animation, Mazda wording or the compass is still there | The tool did not run, or you skipped that question. Run it again: [step 3](/procedure/rebrand) |
+| Maps gone after the hardware install | The navigation SD card is still in the old hub: [step 4](/procedure/hardware#swap-the-hub-and-run-the-cables) |
 | Wrong position or clock, or CarPlay greyed out | The blue GPS plug: [step 4](/procedure/hardware#the-removal-order) |
 | USB ports or CarPlay not recognised straight after the install | [Things that are not faults](/procedure/hardware#things-that-are-not-faults) |
 | Anything else | [Troubleshooting](/recovery/) |
@@ -90,7 +91,9 @@ These are known, and none of them is a fault in your installation<SourceCite ids
 - **Do not let a dealer update the head unit.** Mazda dealers flash the newest firmware they have, and a
   124 has lost its branding and navigation that way<SourceCite ids="B-01,A-01" />. If the car goes in for
   other work, say so.
-- **Further tweaks:** on v70 use MZD-AIO 2.8.3 or later, never the v56-era packages. [Step 3](/procedure/rebrand#never-run-v56-era-packages-on-v70)
+- **Further tweaks:** on v70 use MZD-AIO 2.8.3 or later, never the v56-era packages. Add one at a time, and
+  restart the unit before the next: one 124 was lost after adding and removing the
+  Speedometer<SourceCite ids="A-04" /> ⚠️. [Step 3](/procedure/rebrand#never-run-v56-era-packages-on-v70)
   explains why.
 - If you installed ID7, remember what it left behind: [the security section](/security/#what-id7-installs).
 

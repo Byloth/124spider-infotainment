@@ -12,24 +12,26 @@
         <table>
             <thead>
                 <tr>
+                    <th>Is it possible?</th>
                     <th>From</th>
                     <th>To</th>
-                    <th>How</th>
+                    <th>What to know</th>
                 </tr>
             </thead>
             <tbody>
                 <tr v-for="(r, i) in DOWNGRADE_PATHS" :key="i">
-                    <td class="nowrap">
-                        {{ r.from }}
-                    </td>
-                    <td class="nowrap">
-                        {{ r.to }}
+                    <!-- The verdict comes first: on a phone it is the one column that is always on screen. -->
+                    <td>
+                        <strong>{{ r.method }}</strong>
                     </td>
                     <td>
-                        {{ r.method }}<SourceCite :ids="r.sourceIds.join(',')" />
-                        <div v-if="r.caveat" class="caveat">
-                            {{ r.caveat }}
-                        </div>
+                        {{ r.from }}
+                    </td>
+                    <td>
+                        {{ r.to }}
+                    </td>
+                    <td class="caveat">
+                        {{ r.caveat }}<SourceCite :ids="r.sourceIds.join(',')" />
                     </td>
                 </tr>
             </tbody>
