@@ -1,5 +1,6 @@
 ---
 title: Open questions
+status: stub
 ---
 
 # Open questions

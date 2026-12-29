@@ -24,6 +24,12 @@ Nothing else on this site applies to a 3-inch car. Check this first, before read
 If you are not sure which you have: the 7-inch is the central tablet-style touchscreen that sits on top of
 the dashboard. The 3-inch is a small strip display and is not a touchscreen.
 
+::: warning Japanese cars are not covered
+The Abarth 124 was sold in Japan<SourceCite ids="A-33" />, but no source this project has found documents this
+upgrade on a Japanese car. Its firmware and navigation are different, and the restore tool does not cover them.
+If your version string contains `JP`, do not follow this guide.
+:::
+
 ## Read your firmware version
 
 Everything downstream depends on knowing your exact version. On the car:

@@ -23,14 +23,14 @@ cmu150_EU_70.00.100A_reinstall.up
 │      │  │          │
 │      │  │          └─ package type: failsafe · reinstall · update
 │      │  └─ version and revision: 70.00.100, revision A
-│      └─ region: NA · EU · 4A (ADR) · JP
+│      └─ region: NA · EU · ADR · JP
 └─ platform: cmu150 (the CMU generation; constant for the 124)
 ```
 
 | Fragment | In the example | What it means |
 | --- | --- | --- |
 | `cmu150` | `cmu150` | The head-unit generation. The same across every 124 file. |
-| region | `EU` | Which regional lineage the file belongs to. **`4A` here means ADR.** |
+| region | `EU` | Which regional lineage the file belongs to. ADR files say `ADR`, although the car's screen says `4A`. |
 | version | `70.00.100` | The firmware version proper. |
 | revision | `A` | A minor revision. A later letter is newer: `335C` is newer than `335`. |
 | type | `reinstall` | `failsafe`, `reinstall` or `update` — see below. |
@@ -62,10 +62,17 @@ number — the `A` in `70.00.100A` — never the one at the end.
 | `4A` | **ADR** | Australia / NZ, the Middle East, Asia-Pacific, South Africa, South America |
 | `JP` | Japan | Japan only; uses the `M` nav protocol |
 
-`4A` is the code that surprises people: on screen and in filenames the ADR region is written `4A`, not
-`ADR`<SourceCite ids="C2-16" />. Japan is a special case throughout — the 124 was never sold there, its
-firmware uses a different nav protocol, and its images are effectively unobtainable — so for a 124 owner
-the live choice is really NA, EU or ADR.
+`4A` is the code that surprises people. The car's screen writes the ADR region as `4A`<SourceCite ids="C2-16" />,
+while the files are named `ADR`: `cmu150_ADR_70.00.100A_failsafe.up`.
+
+::: warning Japanese cars: nobody has documented this upgrade
+The Abarth 124 was sold in Japan, from October 2016<SourceCite ids="A-33" />. But no source this project has found
+describes this upgrade on a Japanese car. Its firmware uses a different navigation engine, so the step that
+restores navigation does not apply to it, and its images are practically impossible to obtain. **If your car's
+screen shows `JP`, stop here.** Do not flash another region's files instead.
+:::
+
+For everyone else the choice is NA, EU or ADR.
 
 ## The three package types
 

@@ -8,8 +8,8 @@ appears under several ids. This is the lookup table the other research docs (`IN
 
 **Date of registry:** 2026-08-23 (all link-status checks were done on that date).
 
-**Total sources registered:** 256 — A-01…A-32 (33), B-01…B-29 (32), C1-01…C1-15 (15),
-C2-01…C2-26 (26), D-01…D-25 (30), E-01…E-48 (55), F-01…F-62 (65).
+**Total sources registered:** 259 — A-01…A-34 (35), B-01…B-29 (32), C1-01…C1-15 (15),
+C2-01…C2-26 (26), D-01…D-26 (31), E-01…E-48 (55), F-01…F-62 (65).
 
 **Split ids (2026-09-23).** Twelve raw ids bundled several distinct pages under one URL cell. Each
 page is now its own source with a letter suffix — raw `F-54` became `F-54a` (issue #47) and `F-54b`
@@ -181,6 +181,8 @@ id where the thread appears there; threads only surfaced by themes E/F keep thei
 | A-29 | February 2021 North America Nav update available (38950) | …february-2021-north-america-nav-update-available.38950/ | — | Feb 2021 | bot-blocked; archived | `124spider-feb2021-nav-update-38950.html` | C | Map update (not firmware); not read in detail | — |
 | A-30 | V59.00.524 to Car Play / Android Auto (42352) | …v59-00-524-to-car-play-android-auto.42352/ | 2018 NA user | Sep–Oct 2022 | bot-blocked; no Wayback (snippet) | `wb-124spider-59.00.524-to-carplay-42352.html` | C | Serial-method upgrade from 59.00.524, "no major issues"; factory nav retained | E-41 (partial) |
 | A-31 | CarPlay installation question (42640) | …carplay-installation-question.42640/ | — | ~2023 | no Wayback; not read | — | — | (not read) | — |
+| A-33 | FCA Japan announces the Abarth 124 spider (Car Watch, Japanese) | https://car.watch.impress.co.jp/docs/news/1013994.html | Car Watch / Impress | 2016-08-05 | live (2026-12-29) | `carwatch-impress-abarth-124-japan-2016.html` | B | On sale in Japan from 2016-10-08, manual and automatic, with prices | — |
+| A-34 | BillsWebSpace: 2019 Fiat 124 Spider Abarth | https://www.billswebspace.com/124Abarth.html | Bill | 2020 → | live (2026-12-29) | `billswebspace-124-abarth.html` | B | A 2019 Abarth delivered on 59.00.563 NA: ID7 over a serial harness first, then Mazda v70 + MazdaToFiatV70AIO; does not name the v70 build | same author hosts E-08, F-49 |
 | A-32a | Ameridan "Universal Version 70 Fiat AIO Tweak", as referenced by the forum | https://21stcenturyfiat124spider.wordpress.com/2019/02/18/universal-version-70-fiat-tweak/ | ameridan | 2019 | live | (see B) | B | Forum repeatedly says "follow the blog / PDFs, not the OP" | split from raw A-32; **= B-01** |
 | A-32b | Ameridan "V70 & V74 Tweaks without ID7", as referenced by the forum | https://21stcenturyfiat124spider.wordpress.com/2025/05/25/v70-tweaks-without-id7-no-serial-connection-needed-yes-you-can/ | ameridan | 2025 | live | (see B) | B | Forum points owners of locked v70/v74 at the blog's mp3-hack write-up | split from raw A-32; **= B-04** |
 | F-03 | I bricked my CMU then recovered it (22986) | …i-bricked-my-cmu-then-recovered-it.22986/ | Doriath; SJWhiteley; Mrphanbg | 2017-12 → 2020-02 | bot-blocked | `F-rollback/124s-22986-p1.*` | B | Two full recovery write-ups (SPI-NOR squashfs passwd; CH341A boot-select FF→00) | — |
@@ -253,6 +255,7 @@ wrapper. URLs abbreviated to `m3r.com/threads/…<id>`.
 | D-06 | Mazda-MZD Connect FIRMWARE Downloads-UPDATED (180578) | ASH8 | bot-blocked; Wayback | `wb-m3r-firmware-downloads-updated-180578.html`; `F-rollback/m3r-180578-p1.*` | B | Original file index (links DMCA-stripped); "born on ≥59.00.xxxx DO NOT roll back"; nav-SD VIN lock | **F-33** |
 | D-07 | NEW 74 Mazda CONNECT MZD Firmware, CP/AA, WCP, Help (236775) | ASH8 | bot-blocked; Wayback | `wb-m3r-new-74-firmware-236775.html`, `wb-m3r-236775-p13.html` | B | Current distribution hub; files only by PM to @ASH8 (MEGA link) | see A-§3 (post-2520624) |
 | C2-17 | MZD-AIO tweak on FW 74+ (252435) | aeromiata 2024-11 → 2025-03 | bot-blocked; local Wayback | `wb-m3r-aio-tweak-on-fw74-252435.html` | B | mp3-hack on 74.00.324A EU; run.sh `-eq 70`→`-eq 74`; 74.00.331 wireless-CP warning; downgrade floors | — |
+| D-26 | Checksum for EU 70.00.335C firmware (248962) | Tristan-cx5, 2023-09-22 | bot-blocked; local Wayback | `wb-m3r-checksum-eu-335C-248962.html` | B | MD5 `4980D1E1…` and SHA-1 of `cmu150_EU_70.00.335C_update.up` | — |
 | C2-18 | AIO tweaks in 59 and 70 version (240484) | 2020-04 → 08 | Wayback | `wb-m3r-aio-tweaks-in-59-and-70-240484.html` | B | Tristan-cx5: serial for 59.00.504/70.00.100; ID7v2 for .335/.352; "do not update to .367 NA" | — |
 | C2-20 | old 70.00.367A (240820) / update 367 to last (246357) | Albuyeh 2020-06 → | local Wayback | `wb-m3r-old-70.00.367A-240820.html`, `wb-m3r-old-367A-p2.html`, `wb-m3r-update-367-to-last-246357.html` | B | 367 has same neutralize_ID7.sh as 335C; "367 WILL BREAK YOUR SERIAL"; 74.00.324A released | — |
 | E-07 | GENUINE CarPlay + Android Auto ALL HERE NOW (230249) | ASH8 et al., 2018–2020, 183+ pp | bot-blocked; Wayback last page | `hardware/wb-m3r-230249-p183-2018.html` | B | Same retrofit material as E-06 at scale; "0000-8F-Z34 on eBay for some time (US)" | see D-09/E-06 |

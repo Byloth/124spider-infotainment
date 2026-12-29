@@ -367,7 +367,7 @@ before updating; do not switch ignition off mid-update (S-04).
   to verify on hardware.
 - **JP firmware:** essentially unobtainable publicly ("JP = no firmware available", S-05); JP
   cars use SatNav protocol **M**. JP owners are told to flash NA/EU/ADR instead (accepting TAU
-  frequency mismatch). Not relevant to the 124 (never sold in JP) but explains the "M vs N"
+  frequency mismatch). Not relevant to a non-Japanese 124 (corrected 2026-12-29: the Abarth 124 *was* sold in JP, from 2016-10-08) but explains the "M vs N"
   letter.
 - **Dead first-party index:** the Modfreakz **HiDrive** server (S-20) that once held the full
   regional back-catalogue + a `y Checksum` folder is gone; its exact folder tree survives only

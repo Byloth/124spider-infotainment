@@ -41,23 +41,21 @@ features:
       points of no return are documented as prominently as the happy path.
 ---
 
-## This site is a work in progress
-
-::: warning Still being written — and nothing here has been tested on a car yet
-The research behind this guide is complete, but the guide itself is **actively being written**, and two
-things are worth knowing before you rely on any of it:
-
-- **Not every page exists yet.** The [security](/security/), [firmware](/firmware/) and
-  [Start here](/guide/) sections are finished prose; the procedure, hardware, recovery and reference
-  sections are still stubs pointing at the working documents. A stub says so at the top of the page.
-- **None of this has been verified on a real car by the author.** It is a careful synthesis of community
-  reports and Mazda's own documents, not yet a first-hand account. **It will be** — the maintainer owns
-  an EU Abarth 124 Spider that is intended as the first real-world test, once the documentation is
-  complete. Until then, treat every procedure as unproven and cross-check it against the sources it cites.
+::: warning Not tested on a car yet
+Nothing here has been verified on a real car by this project. It is a careful synthesis of community reports
+and Mazda's own documents, not a first-hand account. Treat every procedure as unproven, and check it against
+the sources it cites.
 :::
 
-The finished sections stand on their own. Where a page is still a stub, the working documents in the
-repository under `research/` remain the real content:
+## What is still being written
+
+Every other page is finished. These are not, and each one says so at the top:
+
+- [Recovering a bricked unit](/recovery/brick) gives the choices and their cost, not yet the bench procedure.
+- The reference section: [overview](/reference/), [sources](/reference/sources), [file inventory](/reference/inventory),
+  [open questions](/reference/open-questions) and [glossary](/reference/glossary).
+
+Until they are written, the working documents in the repository hold their content:
 
 | Document | What it holds |
 | --- | --- |
@@ -73,4 +71,6 @@ For **Fiat and Abarth 124 Spider (2016–2019)** owners with the 7-inch display.
 Johnson Controls CMU used in the Mazda MX-5 ND, so Mazda sources apply directly and are used throughout.
 Mazda owners should go to a dealer — this exists because Fiat never released the firmware that Mazda did.
 
-All markets are covered: EU, North America, ADR and Japan.
+The guide covers Europe, North America and ADR (Australia, the Middle East, Asia-Pacific, South Africa, South
+America). **It does not cover Japan.** The Abarth 124 was sold there, but no source this project has found
+documents this upgrade on a Japanese car.

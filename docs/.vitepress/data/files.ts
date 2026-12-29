@@ -366,9 +366,9 @@ export const ARTIFACTS: readonly Artifact[] = [
         provenance: "community-bundle",
         scan: "too-large",
         sourceIds: ["A-12"],
-        notes: "MD5 matches d5c042..., settling a long-standing contradiction with a rival 279f1b81... value that " +
-            "turned out to be a bad copy. Both sources for the good value are Google Drive re-hosts and may share an " +
-            "upstream."
+        notes: "The MD5 matches the one value published for this file, in a comment on Ameridan's blog. A rival " +
+            "value, 279f1b81..., belongs to a copy that one car refused after it had installed on others. ⚠️ One " +
+            "124 owner lost a unit after a certificate error with this bundle, although the hashes matched."
     },
     {
         path: "firmware/ADR/cmu150_ADR_70.00.100A_failsafe.up",

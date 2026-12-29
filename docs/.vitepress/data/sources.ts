@@ -694,6 +694,45 @@ export const SOURCES: readonly Source[] = [
         alias: "—",
         summary: "(not read)"
     },
+    {
+        id: "A-33",
+        title: "FCA Japan announces the Abarth 124 spider (Car Watch, in Japanese)",
+        url: "https://car.watch.impress.co.jp/docs/news/1013994.html",
+        type: "news",
+        author: "Car Watch / Impress",
+        dates: "2016-08-05",
+        category: "blog-other",
+        status: "alive",
+        trust: "B",
+        archive: "carwatch-impress-abarth-124-japan-2016.html",
+        summary: "On sale in Japan from 8 October 2016, manual and automatic, with prices"
+    },
+    {
+        id: "A-34",
+        title: "BillsWebSpace: 2019 Fiat 124 Spider Abarth",
+        url: "https://www.billswebspace.com/124Abarth.html",
+        type: "owner's build page",
+        author: "Bill",
+        dates: "2020 →",
+        category: "blog-other",
+        status: "alive",
+        trust: "B",
+        archive: "billswebspace-124-abarth.html",
+        summary: "A 2019 Abarth delivered on 59.00.563 NA: ID7 over a serial harness first, then Mazda v70 and " +
+            "MazdaToFiatV70AIO. Does not name the v70 build"
+    },
+    {
+        id: "D-26",
+        title: "Checksum for EU 70.00.335C firmware (248962)",
+        url: "https://www.mazda3revolution.com/threads/checksum-for-eu-70-00-335c-firmware.248962/",
+        author: "Tristan-cx5",
+        dates: "2023-09-22",
+        category: "forum-mazda3revolution",
+        status: "bot-blocked",
+        trust: "B",
+        archive: "wb-m3r-checksum-eu-335C-248962.html",
+        summary: "MD5 and SHA-1 of cmu150_EU_70.00.335C_update.up"
+    },
     // Split from raw A-32, which bundled several pages under one id; each page is its own source.
     {
         id: "A-32a",

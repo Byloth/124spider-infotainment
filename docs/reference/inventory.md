@@ -1,5 +1,6 @@
 ---
 title: File inventory
+status: stub
 ---
 
 # File inventory

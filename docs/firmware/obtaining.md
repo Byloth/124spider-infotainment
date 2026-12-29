@@ -43,8 +43,9 @@ NA, this is the best source there is: the manufacturer, at no cost.
 The same CDN refuses EU and ADR objects. For those regions the realistic options, best first:
 
 - **The 124spider.org community bundles** — Google-Drive archives holding the failsafe, the reinstall and
-  the tweak packages together, free, and verified byte-for-byte against the community
-  hashes<SourceCite ids="A-03,A-12" />. This is what the project itself holds for EU and ADR.
+  the tweak packages together, free, and matching the hashes the community has
+  published<SourceCite ids="A-12" />. This is what the project itself holds for EU and ADR. ⚠️ One owner lost a
+  unit while using the EU bundle: [read this first](#eu-certificate-report).
 - **The paid official EU portal** — `mazdashare.com/mtds`, Mazda's own paid distribution.
 - **Resellers** — €29–39 for a stick or a download. They work, but you are paying for a file you can
   verify is identical to a free one.
@@ -91,9 +92,21 @@ Mazda<SourceCite ids="A-03,D-02" />.
 | `cmu150_EU_70.00.100A_failsafe.up` | 7,078,085 | `cc485f4f16541cd803f615df42dc3512` |
 | `cmu150_EU_70.00.100A_reinstall.up` | 2,355,206,863 | `d5c042588b5de7f0d72e02b03ec78590` |
 
-The reinstall MD5 `d5c042…` settled a long-standing contradiction: a rival value `279f1b81…` circulated
-for years but turns out to be an older copy that threw *"Invalid packet certificate"* on
-flashing<SourceCite ids="A-03,D-02,D-07" />.
+The reinstall MD5 `d5c042…` was published in one comment on Ameridan's blog<SourceCite ids="B-01" />, and the
+community bundle's file has it. A rival value, `279f1b81…`, belongs to one owner's older copy. A car with
+tweaks on it refused that copy with *"Invalid packet certificate"*. By the owner's account the same copy had
+installed on other cars before<SourceCite ids="A-01" />, so it is not shown to be bad.
+
+::: warning One owner lost a unit with these EU files {#eu-certificate-report}
+In June 2025 an Abarth 124 owner used the EU bundle and got *"Failed to validate package certificate"*, then
+"requested update package is missing" on the second try. When the car was turned on again, the unit was
+dead. The owner then checked: **the hashes matched**, on a stick that was new<SourceCite ids="A-12" />.
+
+It is a single report ⚠️. But the certificate error has now been seen with both EU files, and **its cause is
+unknown**. A matching hash tells you that you have the same file as everyone else. It does not promise that the
+unit will accept it. That is why step 1 asks for [a second stick](/procedure/prepare#a-second-stick), and why
+step 2 says [not to switch off](/procedure/flash#before-the-bar).
+:::
 
 ::: warning The EU hashes are corroborated, not independently confirmed
 The two sources that agree on the EU reinstall MD5 are **both Google-Drive re-hosts, and may share a

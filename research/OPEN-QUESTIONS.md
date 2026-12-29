@@ -12,16 +12,17 @@ tested on the car. Ordered by how much they block the project. Source ids → `S
    `_reinstall.up` (2,355,206,863 B), plus the full ADR pair. Both zips passed `unzip -t`. [A-12]
 
 2. ~~**The two contradictory EU 70.00.100A reinstall MD5s.**~~ → **RESOLVED 2026-08-23.** The file we
-   obtained hashes to **`d5c042588b5de7f0d72e02b03ec78590`**, matching the value reported by the
-   2024-04-22 Google-Drive uploader; the EU failsafe matches its community MD5
+   obtained hashes to **`d5c042588b5de7f0d72e02b03ec78590`**, the value one uploader published on
+   2024-04-22 in a comment on Ameridan's blog [B-01]; the EU failsafe matches its community MD5
    `cc485f4f16541cd803f615df42dc3512` exactly. The competing `279f1b81e1fa43b1b43ea1af38aab834` is
-   jayrock's 2020 copy — the one that threw "Invalid packet certificate" on his fourth car. Working
-   conclusion: `d5c0…` is the good file, `279f…` was a bad/older copy. "Invalid packet certificate" is
-   the CMU failing the `.up` certificate/signature check (root → subordinate → publisher → appended
-   signature [F-62]) — i.e. that copy was altered or truncated, not a region mismatch.
-   ⚠️ **Caveat:** the two sources agreeing on `d5c0…` are both Google Drive re-hosts and may share an
-   upstream, so this is corroboration, not true independence. The **ADR** pair is stronger: both halves
-   match community MD5s (`46d7a81a…`, `afb5cf9a…`) from a different source lineage.
+   jayrock's 2020 copy. One car, with tweaks on it, refused that copy with "Invalid packet certificate"; by
+   his account the same copy had installed on his earlier cars [A-01] ⚠️, so it is not shown to be bad.
+   ⚠️ **What stays open (2026-12-29).** The certificate error has been reported with *both* EU files. In
+   [A-12] posts 10, 12 and 15 (June 2025) an Abarth owner used the `d5c0…` bundle, got "Failed to validate
+   package certificate", then "requested update package is missing", and lost the unit. He then found that
+   the hashes matched, on a stick that was new. The cause is unknown. "One published value plus our own copy" is
+   not two independent sources. The **ADR** pair is stronger: both halves match community MD5s (`46d7a81a…`,
+   `afb5cf9a…`) from a different source lineage.
 
 3. **Every route must be documented to the same standard.** The guide cannot lean on whichever path the
    maintainer's own car happens to need. Each of the four starting points in PROCEDURE-DRAFT §0 has to be
@@ -151,10 +152,9 @@ tested on the car. Ordered by how much they block the project. Source ids → `S
     VIN? (One Fiat dealership demonstrably flashed *Mazda* firmware onto a 124.) Unknown.
 18. **Nav SD after a CMU swap:** the Fiat card is VIN-locked after ~100 km; whether it survives a different
     CMU is not reported for the 124.
-18a. **Which fuse is "ROOM" on a 124?** Mazda's failed-update recovery pulls the ROOM fuse for one minute
-    [F-49], and the NA TSB puts it in the engine-compartment fuse block [F-50] — both Mazda documents. A 124
-    owner asked the question in the how-to thread and got no answer [A-01]. The Fiat owner's manual fuse
-    chart should settle it; not yet checked. `/procedure/flash` tells readers to find it before they start.
+18a. ~~**Which fuse is "ROOM" on a 124?**~~ → **ANSWERED 2026-12-29.** F26, ROOM, 25 A, in the engine-compartment
+    fuse box: the fuse table in Ameridan's specifications page [B-25]. Mazda's TSB puts it in the same place
+    [F-50]. Worth checking against the chart on the lid.
 
 ## D. Known contradictions to flag in the published guide
 

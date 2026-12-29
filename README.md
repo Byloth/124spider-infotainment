@@ -17,8 +17,8 @@ A single, versioned, sourced and hash-verified knowledge base, honest about what
 
 Two things to know before relying on any of it:
 
-- **It is still being written.** The security, firmware and "Start here" sections are finished prose;
-  the procedure, hardware, recovery and reference sections are still stubs. Every stub says so at the top.
+- **Two parts are still being written.** The bench procedure for a bricked unit and the reference section.
+  Every unfinished page says so at the top.
 - **Nothing here has been tested on a real car by the author yet.** It is a careful synthesis of
   community reports and Mazda's own documents — not a first-hand account. It *will* be: the maintainer
   owns an EU Abarth 124 Spider intended as the first real-world test, once the documentation is complete.
@@ -41,8 +41,8 @@ parts still hold — and, crucially:
 ## Scope
 
 For 124 Spider owners with the **7-inch display**. The unit is the same CMU used in the Mazda MX-5 ND,
-so Mazda sources apply directly and are used throughout. All markets are covered — **EU, North America,
-ADR and Japan**. Mazda owners should go to a dealer; this exists because Fiat never released the firmware
+so Mazda sources apply directly and are used throughout. It covers **Europe, North America and ADR**. It does
+not cover Japan: no source found documents this upgrade on a Japanese car. Mazda owners should go to a dealer; this exists because Fiat never released the firmware
 that Mazda did.
 
 ## Repository layout

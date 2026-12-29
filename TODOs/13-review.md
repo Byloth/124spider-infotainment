@@ -2,7 +2,7 @@
 
 What a full review of the project found, and the plan to put it right. It covers the pages, the data, the
 components, the visual design, security, the build, the published site, the documents and the roadmap itself,
-at commit `e151a31`. This file is the overview; the tasks are in `13a` to `13f`.
+at commit `4437b6e`. This file is the overview; the tasks are in `13a` to `13f`.
 
 | File | Area | Tasks |
 | --- | --- | ---: |
@@ -19,7 +19,7 @@ at commit `e151a31`. This file is the overview; the tasks are in `13a` to `13f`.
 - **(R1 · S)** after a title gives the milestone and the size: **S** under 30 changed lines, **M** one diff that
   can be reviewed in one go, **L** several diffs.
 - Ids in square brackets, such as `[F-19]`, are sources in `research/SOURCES.md`.
-- Line numbers are those of commit `e151a31`: `git show e151a31:<path>` shows the text they refer to.
+- Line numbers are those of commit `4437b6e`: `git show 4437b6e:<path>` shows the text they refer to.
 - Bare file names: pages are under `docs/`, `.vue` files under `docs/.vitepress/theme/components/`, `.ts` files under
   `docs/.vitepress/data/` or `logic/`, and `raw/F` is `research/raw/F-….md`.
 - A task without a *Done when* is finished when every box in it is ticked.

@@ -23,7 +23,7 @@ const ARCHIVE = join(ROOT, "research/archive");
 const MANIFEST = join(ROOT, "research/ARCHIVE-MANIFEST.tsv");
 
 // The archive repository's own files, which are not copies of anything.
-const OWN_FILES = ["README.md", ".gitattributes"];
+const OWN_FILES = ["README.md", ".gitattributes", "disarm.py"];
 const COLUMNS = ["path", "bytes", "sha256", "sources", "url", "captured"];
 
 const walk = (dir) => readdirSync(dir, { withFileTypes: true })
