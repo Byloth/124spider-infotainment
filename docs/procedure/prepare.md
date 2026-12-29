@@ -61,6 +61,15 @@ which market, where each one comes from and the hashes to check against are all 
 [obtaining and verifying the files](/firmware/obtaining). Nothing is duplicated here, so there is one
 place to keep correct.
 
+Two things about the downloads themselves:
+
+- **Download each `.up` file on its own.** Some file hosts offer a "download all" button that zips the
+  whole folder first, and that zip has corrupted the update files<SourceCite ids="A-01" />.
+- **Check the hash of every file before copying it to the stick, and again on the stick.** An antivirus
+  program that quietly modifies a download gives you a corrupt file with the right name, and a bad stick
+  does the same during the copy. The unit then rejects it with a certificate or validation error, halfway
+  through the process<SourceCite ids="F-47,F-24" />.
+
 ### Print Mazda's own procedure {#print-mazdas-procedure}
 
 Step 2 on this site explains Mazda's update procedure; it does not replace it. Two versions are in circulation:
@@ -70,17 +79,8 @@ Step 2 on this site explains Mazda's update procedure; it does not replace it. T
   above<SourceCite ids="F-49" />.
 
 If you have only the later one, beware of its step 14. It marks the failsafe "Only when updating to software
-version 31.00.100A", a leftover from an older release. For 70.00.100 the failsafe **is** needed, and it goes
-first.
-
-Two things about the downloads themselves:
-
-- **Download each `.up` file on its own.** Some file hosts offer a "download all" button that zips the
-  whole folder first, and that zip has corrupted the update files<SourceCite ids="A-01" />.
-- **Check the hash of every file before copying it to the stick, and again on the stick.** An antivirus
-  program that quietly modifies a download gives you a corrupt file with the right name, and a bad stick
-  does the same during the copy. The unit then rejects it with a certificate or validation error, halfway
-  through the process<SourceCite ids="F-47,F-24" />.
+version 31.00.100A". That reads like a leftover from an older release: the 2018 version has the same step without
+it. For 70.00.100 the failsafe **is** needed, and it goes first.
 
 ## The USB stick
 

@@ -173,8 +173,9 @@ stick. Later, at step 16, the same thing means the opposite: do not switch off, 
 12. **Press and release the clutch or brake, and start your 20-minute timer.** The 25 minutes have been
     running since step 7. Then select **Fail Safe Package**, then **Install** *(14–15)*. Mazda: *"CAUTION:
     Always do the 'Fail Safe Package' first."*<SourceCite ids="D-04" /> In the longer version of Mazda's
-    document this step carries the note "Only when updating to software version 31.00.100A". That is a
-    leftover from an older release<SourceCite ids="F-49" />. For 70.00.100 the failsafe **is** needed.
+    document this step carries the note "Only when updating to software version
+    31.00.100A"<SourceCite ids="F-49" />, which reads like a leftover from an older release. For 70.00.100 the
+    failsafe **is** needed.
 13. It takes several minutes. One 124 owner timed it at about 8<SourceCite ids="A-01" />.
 14. When it finishes, select **OK** *(17)*.
 15. **Press and release the clutch or brake again**, and restart the timer *(18)*. Carry straight

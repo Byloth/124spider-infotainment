@@ -209,7 +209,7 @@ is lost.
     page and sits below outdated status.
   - **Done when:** a test compares every page that has a `status` (see `#10`) with those the home page names.
 
-- [ ] **#15** Read, then publish (R1 · S)
+- [~] **#15** Read, then publish (R1 · S)
   - [ ] Render the pages touched here to plain text and read them end to end, as `CLAUDE.md` asks.
   - [ ] Walk the procedure as four owners: NA on 56.00.530, EU on 59.00.563, ADR on 70.00.352, EU on 74.00.311.
   - [ ] The author pushes (Q1), and someone watches the run: it will be the first on GitHub's new `ubuntu-latest` image. Then add to `CLAUDE.md`: a finished page is published the same day.
