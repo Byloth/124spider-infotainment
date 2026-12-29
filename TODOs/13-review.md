@@ -61,13 +61,15 @@ The problems are concentrated in four places:
 
 ## Milestones
 
+R1 waits for one thing: the pedal timer on two real phones (`13b #1`).
+
 | Milestone | Goal that can be checked | Status |
 | --- | --- | :---: |
-| **R1** | **Nothing sends an owner the wrong way.** No page or tool tells an owner to do something its own sources say ended in a dead unit, and the result is online. | `[ ]` |
-| **R2** | **The tools agree with the pages, and a way out exists.** Wizard, decoder and pages give one answer for every build in the matrix; `/recovery/brick` is written; the gates check hashes and citations. | `[ ]` |
-| **R3** | **Usable in the car.** Every procedure and recovery table can be read at 375 px, the procedure prints, every citation lands on its source, and the written pages have no known factual error. | `[ ]` |
-| **R4** | **The site is complete.** `/reference/` is written, search finds symptoms and part numbers, and the checklist in `12` passes. | `[ ]` |
-| **R5** | **The repository says what is true.** One licence, one set of numbers, a journal. Independent of the others; can be done at any point. | `[ ]` |
+| **R1** | **Nothing sends an owner the wrong way.** No page or tool tells an owner to do something its own sources say ended in a dead unit, and the result is online. | `[~]` |
+| **R2** | **The tools agree with the pages, and a way out exists.** Wizard, decoder and pages give one answer for every build in the matrix; `/recovery/brick` is written; the gates check hashes and citations. | `[x]` |
+| **R3** | **Usable in the car.** Every procedure and recovery table can be read at 375 px, the procedure prints, every citation lands on its source, and the written pages have no known factual error. | `[x]` |
+| **R4** | **The site is complete.** `/reference/` is written, search finds symptoms and part numbers, and the checklist in `12` passes. | `[x]` |
+| **R5** | **The repository says what is true.** One licence, one set of numbers, a journal. Independent of the others; can be done at any point. | `[x]` |
 
 ### R1 — Nothing sends an owner the wrong way
 

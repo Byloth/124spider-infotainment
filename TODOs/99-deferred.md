@@ -1,76 +1,41 @@
 # 99 · Deferred
 
-Explicitly out of scope until the documentation site is finished. Recorded here so they stop resurfacing
-in every planning conversation — each one is a real decision, just not this one.
-
----
-
-## Deployment
-
-- [X] **Decided: GitHub Pages project site.** `base: '/124spider-infotainment/'`;
-      `.github/workflows/publish.yml` builds and deploys on every push to `master`
-      (2026-08-27). `SourceCite` switched to `withBase()`; sitemap added.
-- [X] `package.json` repackaged under `@byloth/` (v0.1.0, Apache-2.0); root `README.md` + `LICENSE` added.
-- [ ] **One-time repo setting still required:** set Pages source to "GitHub Actions" (Settings → Pages,
-      or `gh api -X POST repos/Byloth/124spider-infotainment/pages -f build_type=workflow`). The first
-      push after that publishes.
-- [ ] Consider whether a takedown-resistant host matters here. The site itself carries no binaries, only
-      hashes and prose, so the exposure is low — but the subject matter is proprietary firmware and every
-      historic mirror in this community died for exactly that reason.
-- [ ] Latent data bug to fix (found during deploy): 28 `blog-ameridan` sources in `sources.ts` store
-      domain-less relative URLs (`/2016/10/30/navigation/` …) that render as broken links. Fix with the
-      `/reference/sources` page (file 11) or a dedicated data pass; add a `verify:data` check that every
-      source `url` is absolute.
-
-## Internationalisation
-
-- [ ] Italian, most likely, given the audience overlap.
-- [ ] The scaffold is already prepared: English lives at the root of `docs/` on purpose, because VitePress
-      keeps the root locale in place and gives additional locales their own subdirectory. Adding Italian
-      needs a `locales` key in `config.mts` and no file moves.
-- [ ] Do this only once the English content is stable. Translating a moving target doubles the work and
-      guarantees the two drift.
-- [ ] Note the tension to resolve later: safety-critical warnings must not depend on a translation being
-      up to date. Consider marking untranslated pages rather than serving stale ones.
-
-## Hosting the binaries
-
-- [ ] Still open. Current position: **the site hosts nothing** — hashes and provenance only, with
-      `HashVerifier` so a reader can check whatever they obtained from wherever.
-- [ ] On **Mega.nz** specifically, since it was raised: it is a poor bet *for this content*, and our own
-      research is the evidence — every historic MEGA folder in this community is dead or empty (ASH8's
-      2018 folder, Ameridan's 2021 one). Add its transfer quotas on 2.3 GB files and readers hit a wall
-      before they hit a takedown.
-- [ ] The design that survives is not a host at all, it is `links.data.ts`:
-  - [ ] **NA needs no mirror** — Mazda's own dealer CDN still serves it, first-party and free.
-  - [ ] **EU/ADR**: list every known source ranked with its status, rather than betting on one.
-  - [ ] **A torrent** (magnet + webseed) is the only mirror that cannot be taken down with its host: the
-        magnet is a line of text in git, and it can be seeded by whoever cares.
-  - [ ] Any choice is then **one row in a data file**, so a dead link is a five-minute fix.
-- [ ] Whatever is decided, keep the principle: the project's value is the verification, not the bytes.
+Out of scope for now. Recorded here so it stops coming back in every planning conversation: each is a real decision, just
+not one for now.
 
 ## The maintainer's own car
 
-- [ ] **A separate task, to be started only once the site is finished.** One thing at a time.
-- [ ] It is not a prerequisite for any page: the documentation is generic by design and must serve every
-      market and every starting version equally (see `CLAUDE.md`).
-- [ ] When it does start: read the exact version string, pick the route from the finished guide, and treat
-      the whole thing as the site's first real-world test — the results feed back into the pages,
-      especially the open questions the sources could not settle.
-- [ ] The car is an EU Abarth 124 Spider, retrofit kit not yet fitted. The EU 70.00.100A pair is already
-      held and hash-verified.
+- [ ] A separate task, now possible because the site is finished. Read the exact version string, choose the route from the
+      guide, and treat it as the first real test: the results feed back into the pages, above all into the open questions.
+      What is known about the car is in `research/MAINTAINER-CAR.md`. No page is written for it.
 
-## The development gallery
+## Italian
 
-- [ ] `docs/dev/components.md` mounts every component with sample state. It is unlisted in the navigation
-      and written for us, not for readers — but it currently builds and would ship.
-- [ ] Decide at deploy time: exclude it via `srcExclude` in `config.mts`, or keep it. It stays useful for
-      as long as pages are being written, and it is where the no-JavaScript and dark-mode checks run.
+- [ ] Worth doing once the English text is stable. It needs a `locales` key and moves no file. First decide how a safety
+      warning and its translation are kept in step (VIS-Q2).
 
-## Nice-to-have, unprioritised
+## The ID7 successor
 
-- [ ] A printable one-page checklist for use in the car (offline, no phone signal in a garage).
-- [ ] Offline/PWA support for the same reason.
-- [ ] Contribution guide: how someone with a different car or a forum login can close an open question.
-- [ ] Re-check external link health periodically and update `links.ts` — decay is the project's
-      permanent adversary.
+- [ ] A tool to run the tweaks on 74.x without ID7's open doors. Designed in
+      [`design/id7-successor.md`](../design/id7-successor.md), with six points to settle before any code. Not before the
+      task about the car has begun.
+
+## An offline copy of the site
+
+- [ ] "Save this guide for offline use", network first, with the date of the copy in sight. Paper covers a garage without
+      signal, and an old safety text that looks current is a new risk. Worth picking up if readers say that paper is not
+      enough. The design is in [`13e`](13e-review-delivery.md) `#11`.
+
+## Hosting the firmware
+
+- [ ] The site hosts nothing. Mazda's server covers North America. For Europe and ADR, every public folder this community had is
+      dead or empty, and transfer limits on 2.3 GB files stop readers before a takedown does. If this is ever reopened, a
+      torrent is the one kind of mirror that does not depend on a host. Whatever is chosen is one row in `links.ts`.
+
+## Smaller things
+
+- [ ] A guide for contributors: how somebody with another car, or with a forum login, can close an open question. The short
+      version is on `/reference/open-questions`.
+- [ ] A host that resists takedowns (DEL-Q1). The site holds no binaries, so the exposure is low.
+- [ ] VitePress 2, after its release.
+- [ ] Tell the author of MZD-AIO that `trevelopment.win` changed hands, with an issue on its repository.

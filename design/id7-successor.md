@@ -1,4 +1,7 @@
-# TODO — a security-first successor to ID7 for locked CMU firmware (74.x)
+# A security-first successor to ID7 for locked CMU firmware (74.x)
+
+> **Parked.** Not to be started before the site is finished and the task about the maintainer's car has begun
+> ([`TODOs/99-deferred.md`](../TODOs/99-deferred.md)). The six points of section 11 are to be settled before any code.
 
 **Status: design document. No code exists yet.** Written 2026-08-25, from the repository's own research
 and a line-by-line read of the two held payloads (`downloads/tweaks/ID7_Recovery_XX.zip`,
@@ -409,11 +412,24 @@ Phase 7 passes on hardware.**
 
 ## 10. Relationship to this repository
 
-- This file is a **plan**, parallel to `TODOs/` (the site backlog). It does not interrupt the site's
-  phase order; the next site task remains the firmware pages (`TODOs/06-pages-firmware.md`).
+- This file is a **plan**, outside the roadmap of the site.
 - Research produced by Phase 1 lands in `research/` and follows repo conventions (citations, hashing,
   inventory entries for any new artifact).
 - Hardware validation (Phase 7) joins the deferred maintainer-car task unless that rule is lifted;
   `CLAUDE.md` and `TODOs/99-deferred.md` govern.
 - If the tool becomes real, `CLAUDE.md`'s layout section and the site's security section are updated in
   the same commit that ships it — not before.
+
+## 11. To settle before any code
+
+- **[Open]** **The stick's serial number is not authentication.** Anyone can write any serial on a stick. State that it is a
+  convenience. If an owner check is wanted, it needs a secret.
+- **[Open]** **A list of hashes proves integrity, not origin.** Whoever can edit the list can add a hash. Prefer a signed
+  manifest if the unit has the tools to check one.
+- **[Open]** **What "intact" means** in "run the agent only if present and intact". On a unit without verified boot, the hook
+  is not a trust boundary.
+- **[Open]** **The boot hook is the only edit that can kill the unit.** Specify an atomic write, a read-back and a recovery, and
+  test a power cut during that write.
+- **[Open]** **Remote access brings back ID7's worst fault.** Make it a separate, later deliverable, not part of the first
+  version.
+- **[Open]** **Where the key that signs releases lives**, and how a user gets the public one.

@@ -81,7 +81,7 @@ and fast; the gaps are in what it does not check. Milestones are in [13-review.m
   - [x] After a page opens, load its full module too, so that Back works without signal. Only then may the text say so.
   - **Done when:** with `/procedure/flash` opened directly and the network off, a link to step 3 shows this text, and Back shows the flash page.
 
-- [ ] **#11** An offline copy (R4 · M) — only if paper turns out not to be enough
+- [x] **#11** An offline copy (R4 · M) — decided: not now, see `99` and `NOTES/13-review.md`
   - Print (`13d #8`) and the card (`13d #13`) already cover a garage without signal, and an old safety text shown as current is a new risk. Decide after both exist. If the answer is no, move this to `99`.
   - [ ] A button on `/procedure/`: "Save this guide for offline use". Network first, saved copy as fallback, with a visible "offline copy from <date>". A small service worker written at build time is enough.
     It must hold the full page modules, not only the light ones (see `#10`). Without the gallery and the fonts for other alphabets, and with the smaller logo, the site is about 0.9 MB compressed (1.8 MB today).

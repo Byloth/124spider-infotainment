@@ -74,9 +74,9 @@ currently contain, so progress is measurable.
       `LinkStatus`, `FileStatus`, `Route`).
 - [X] All seven are plain bundled modules. A build-time loader was considered and rejected for now:
       every one of them feeds a component that filters interactively, and the loader form cannot do that.
-  - [ ] ⏳ **Measure the bundle cost once the components exist** (task 03). If `sources.ts` (200 rows)
+  - [x] **Measured:** `sources.ts` is an 88 kB chunk, loaded on `/reference/sources` alone; citations use a light index. ~~Measure the bundle cost once the components exist~~ (task 03). If `sources.ts` (200 rows)
         proves disproportionate on a page that only renders it statically, that is the one worth moving.
-- [ ] **`FirmwareVersion` has no build metadata.** Build dates and `SWI10-…` part numbers are now known for five
+- [ ] ~~**`FirmwareVersion` has no build metadata.**~~ — dropped: known for five NA builds only, and no page needs it. It stays in `FIRMWARE-MATRIX.md` §1a. Build dates and `SWI10-…` part numbers are now known for five
       NA builds (`research/FIRMWARE-MATRIX.md` §1a, [F-62]); add optional `buildDate?` / `swiPartNumber?` fields
       once EU/ADR values exist too, so the matrix can show them per market rather than NA-only.
 

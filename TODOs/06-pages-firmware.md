@@ -75,7 +75,7 @@ Backing: `research/FIRMWARE-MATRIX.md` · `research/INVENTORY.md` §1 · `resear
 
 ## Done when
 
-- [~] The weight-bearing versions have stable anchors (`#v70-00-100a`, `#pnr-1`…`#pnr-4`, etc.) and are
+- [x] Every row of the matrix has an anchor (`#fw-<version>`), and search leads to it. The weight-bearing versions have stable anchors (`#v70-00-100a`, `#pnr-1`…`#pnr-4`, etc.) and are
       cross-linked between the four firmware pages. Anchoring *every* one of the 21 rows and linking each
       from another page waits on the downstream pages (guide/procedure/recovery) that would cite them.
 - [X] `HashVerifier` correctly identifies a known local file and correctly reports an unknown one.

@@ -127,10 +127,10 @@ render the result. Milestones are in [13-review.md](13-review.md).
   - [x] One `useReady()` helper for the flag that several files now build by hand. Until ready, the timer says "This timer needs JavaScript. Set a 20-minute alarm on your phone", and filters, buttons and the file field are disabled.
   - **Done when:** the server output of these components contains no enabled button, select or file field.
 
-- [ ] **#13** Remove duplicates and dead code (R2 · S)
-  - [ ] `VersionTimeline.vue:15-21` has its own `versionOrdinal`, which returns `0` where the shared one returns `NaN`. Import it, and derive "Four thresholds" from the data.
-  - [ ] `RouteComparison` says ID7 is "Only installable while still on 56.x"; the data says below 59.00.502.
-  - [ ] `D-01` is `bot-blocked` in `sources.ts` and `alive` in `links.ts`, for the same address.
-  - [ ] Delete what the tasks above leave unused: `FIRMWARE_ARTIFACTS`, `PROBLEM_SOURCES`, `failuresByPhase`, `partsForMarket`, `useProfile().known`, `ROUTES` in `route.ts`, and the fields `factoryOn` and `vendor`.
-  - [ ] `theme/index.ts`: the comment promises global registration for components used on three pages or more. `SourceCite` is on 22 and is imported per page, which is the better choice. Correct the comment.
+- [x] **#13** Remove duplicates and dead code (R2 · S)
+  - [x] `VersionTimeline.vue:15-21` has its own `versionOrdinal`, which returns `0` where the shared one returns `NaN`. Import it, and derive "Four thresholds" from the data.
+  - [x] `RouteComparison` says ID7 is "Only installable while still on 56.x"; the data says below 59.00.502.
+  - [x] `D-01` is `bot-blocked` in `sources.ts` and `alive` in `links.ts`, for the same address.
+  - [x] Delete what the tasks above leave unused: `FIRMWARE_ARTIFACTS`, `PROBLEM_SOURCES`, `failuresByPhase`, `partsForMarket`, `useProfile().known`, `ROUTES` in `route.ts`, and the fields `factoryOn` and `vendor`.
+  - [x] `theme/index.ts`: the comment promises global registration for components used on three pages or more. `SourceCite` is on 22 and is imported per page, which is the better choice. Correct the comment.
   - **Done when:** no exported name in `data/` or `logic/` is without a user outside the tests.

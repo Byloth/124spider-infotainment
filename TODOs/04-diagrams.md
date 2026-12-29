@@ -47,7 +47,7 @@ something inferred from the numbering.
 - [X] `role="img"` with `<title>` and `<desc>`, **plus a full prose equivalent inside the component
       itself** rather than left to the page. These carry safety information and cannot depend on the
       page author remembering.
-- [~] Readable at 375 px. Honestly: the four 900-unit-wide diagrams are comfortable on a desktop column
+- [x] Readable at 375 px: two are drawn upright and fit, the wide ones scroll in their own box and say the same in words. Honestly: the four 900-unit-wide diagrams are comfortable on a desktop column
       and need panning on a phone. `.diagram` is therefore a horizontal scroll container with a 600 px
       floor (`theme/style.css`), the way VitePress already treats wide tables, and the prose equivalent
       is the reading path on a narrow screen. Smallest label is now 10 px, up from 9.
@@ -57,7 +57,7 @@ something inferred from the numbering.
 - [X] **Version timeline with the points of no return** — `VersionTimeline.vue`.
       Positions by rank rather than by value: the 70.00.1xx builds would otherwise collapse into a
       smudge. The axis is a sequence, not a measurement. Labels stagger on two rows.
-  - [ ] The original ask also wanted it to separate "confirmed" from the 2025 mp3-method nuance. It does
+  - [ ] ~~The original ask also wanted it to separate~~ — dropped, the page next to it does. The original ask wanted it to separate "confirmed" from the 2025 mp3-method nuance. It does
         not — that nuance is carried by `RouteComparison`, which states the confidence per route. Decide
         when writing `/firmware/points-of-no-return` whether the timeline needs it too, or whether
         putting the two diagrams on the same page is enough.

@@ -110,14 +110,10 @@ tested on the car. Ordered by how much they block the project. Source ids → `S
 
 ## B-bis. Findings from the 2026-08-23 script review (new)
 
-10b. **The unidentified `adb` binary in ID7 v2.** A 220 KB stripped ARM ELF shipped in
-    `44-recovery-recovery/` and installed persistently on the CMU. Undocumented in every source we have.
-    Should be disassembled, or at minimum hash-checked against a known Android `adb` build, before the
-    guide recommends ID7 v2.
-10c. **ID7's SSH exposure is undocumented everywhere.** See PROCEDURE-DRAFT §4b. Root accounts with
-    published hashes + sshd with `PermitEmptyPasswords yes` on all interfaces, and the CMU WiFi is
-    **enabled on EU cars**. No community guide mentions this. Decide how prominently the site warns about
-    it — and whether to recommend the mp3 route by default on EU cars for this reason.
+10b. ~~**The unidentified `adb` binary in ID7 v2.**~~ → **IDENTIFIED.** It is Google's Android Debug Bridge for ARM Linux, and no
+    active script starts it (PROCEDURE-DRAFT §4b). `/security/` says so.
+10c. ~~**ID7's SSH exposure is undocumented everywhere.**~~ → **PUBLISHED.** `/security/` says what ID7 leaves on the unit and
+    who could reach it, and gives both costs (ID7 and the mp3 method) without naming a winner. See PROCEDURE-DRAFT §4b.
 
 ## C. Documentation gaps to close by more research
 
@@ -139,8 +135,8 @@ tested on the car. Ordered by how much they block the project. Source ids → `S
     - 124spider.org threads 39292 ("Mazda made up a mess, FW 70.00.367"), 42352, 41206, and the 2022–2025
       hardware threads (43650 USB-C hub, 43766 wireless, 42115, 43933, 43852) — no captures
     - Scribd "EU N CMU HASH Value" doc 838112560 — likely holds the missing EU hashes
-12. **Mirror before it disappears:** the HiDrive `-CarPlay-AndroidAuto INSTALL` folder [E-42] holds Mazda's
-    own trim-removal PDFs and full-install videos — the only copy known.
+12. ~~**Mirror before it disappears:** the HiDrive `-CarPlay-AndroidAuto INSTALL` folder [E-42]~~ → **LOST.** The share is gone
+    (10e). Mazda's trim PDFs and the full-install videos went with it.
 13. **70.00.130 / 70.00.137 / 70.00.150** — no source we read says anything about their tweak status.
 14. **74.00.331** — barely documented; reportedly breaks wireless CarPlay if tweaked. Public release or
     dealer-only?
@@ -177,3 +173,15 @@ tested on the car. Ordered by how much they block the project. Source ids → `S
 - Whether the EU 70.00.100A files obtained (from wherever) flash cleanly (A1/A2)
 - Whether `MazdaToFiatV70AIO` restores nav on an **EU** car using the NA NNG folder (reported to work for
   EU and ADR, but by a handful of people)
+
+## F. Added by the review of December 2026
+
+- **Does staying powered and trying again rescue a reinstall that will not start?** The flash page advises it, as reasoning: at
+  least ten owners switched off in that state and ended with a black screen [F-19, F-22, F-23, F-37, F-40]. One owner of
+  another Mazda got the reinstall in later, without saying whether the unit had stayed powered [F-33]. If an owner ever
+  reports it, for better or worse, the page changes from reasoning to evidence.
+- **Does the selector of an automatic leave P once the battery is disconnected?** Step 4 has the reader select N first.
+- **Is DISPLAY TOGGLE on the diagnostic screen of every build?** It switches the display off, which looks like a dead unit
+  during the mp3 method.
+- **Who holds `trevelopment.win` and `mazdatweaks.win` now, and what do they serve?** On 2026-12-29 both showed a parking page.
+  MZD-AIO 2.8.6 downloads from the first. `bun run check:links` watches them.

@@ -49,7 +49,8 @@ that Mazda did.
 | `docs/` | The VitePress site that distils `research/` into reader-facing pages. |
 | `docs/.vitepress/data/` | Seven typed data modules (firmware, files, sources, parts, links, failures, glossary) the pages and components draw from. |
 | `tests/` | Vitest suite — data invariants, the resolver logic and the diagrams. |
-| `TODOs/` | The backlog, one file per phase; `TODOs/README.md` is its index and current-state summary. |
+| `design/` | What the project is for and why each part is built the way it is, decision by decision. |
+| `TODOs/`, `NOTES/` | What is left to do, and the journal of what was decided and why. |
 | `downloads/` | The collected binaries — git-ignored; only `CHECKSUMS.sha256` and its README are tracked. |
 
 ## Local development
@@ -69,6 +70,7 @@ The quality gate — run on every commit (husky) and in CI before anything is pu
 bun run lint         # ESLint (@byloth/eslint-config-nuxt)
 bun run typecheck    # vue-tsc
 bun run test         # Vitest
+bun run verify:data  # hashes, citations and counts
 bun run docs:build   # fails on dead links by design
 ```
 

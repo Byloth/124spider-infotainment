@@ -163,7 +163,7 @@ An earlier draft of this file overstated two of these. Corrected against `npm in
       layer; VitePress custom blocks cover the messaging) · **`@fortawesome/fontawesome-free`** (the theme
       already masks any `.vp-icon` with `background-color: currentColor`, so inline SVG matches natively
       and costs nothing).
-- [ ] **`@byloth/core`** — optional, only if a concrete need appears. ⚠️ Its `exports` map points `types`
+- [ ] ~~**`@byloth/core`**~~ — dropped, no need has appeared. It was optional, only if a concrete need appears. ⚠️ Its `exports` map points `types`
       at `./src/index.ts`, so the consumer compiles its TypeScript straight from `node_modules`; that can
       trip `vue-tsc` under `moduleResolution: Bundler`. Verify with a throwaway import first.
 
