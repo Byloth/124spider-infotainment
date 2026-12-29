@@ -14,142 +14,140 @@ const scannedClean = ARTIFACTS.filter((a) => a.scan === "clean").length;
 
 # What the tweaks leave on your car
 
-Nothing on this page says the tweak tools are malicious. They are not. They do exactly what they claim to
-do, they are the work of people who solved a real problem and gave the solution away, and every single
-route described anywhere on this site depends on them. Without `MazdaToFiatV70AIO` there would be no way
-to put a Fiat badge back on a car running Mazda firmware, and this project would have nothing to write
-about.
+The tweak tools are not malicious. They do what they claim, and every route on this site depends on them. This
+page is about something narrower, which no published guide answers: **what each route leaves behind on the car
+once it has done its job.** It comes from reading the scripts in the packages this project holds. Where a claim
+rests on someone else's report it carries a citation; where it comes from a script, it names the script.
 
-This page is about something narrower: **what each route leaves behind on the car once it has done its
-job.** That question is not answered by any published guide we found, and the answer turns out to differ
-enormously between routes that the guides treat as interchangeable.
+::: info In short
+- **The mp3 method** itself leaves nothing.
+- **ID7**, installed from USB or over serial, leaves three root accounts with published passwords, and the
+  network ports to use them.
+- **The rebranding tool**, which every route ends with, switches off the unit's watchdogs.
+:::
 
-It comes from reading the packages line by line — the files themselves, not what anyone says about them.
-Where a claim rests on someone else's report it carries a citation; where it comes from a file we hold, it
-says so.
+## How USB tweaks got in, before 59.00.502
 
-## Why there is anything to get past
-
-On early firmware the car would run a script from a USB stick without being asked twice. Firmware
-**59.00.502** closed that door<SourceCite ids="C2-10,B-05" />, and every technique since has been about
-getting back in. That is the whole story of ID7, of the serial console, and of the 2025 mp3 method: three
-different answers to the same question, invented years apart, with very different consequences.
-
-## How ID7 actually works
-
-This is the part no guide explains, and it is worth understanding before you decide whether to install it.
-
-ID7 is **not an exploit against Mazda's firmware**. Open the package<SourceCite ids="C2-25,B-05" /> and
-what you find is `cmu_dataretrieval.up` — a genuine Johnson Controls diagnostic data-retrieval package,
-dated 2014-11-20, carrying JCI's own `publisher_cert.pem` and `jci_subord_cert.pem` from 2013. It is real,
-it is signed, and its signature is valid.
-
-Beside it sits `dataRetrieval_config.txt`. Every actual diagnostic option in that file — `SCREENSHOT`,
-`MEMINFO`, `NVRAM_DATA`, `FLASHINFO` — is set to `no`. One line does all the work:
+On early firmware the unit accepts a small **signed diagnostic package** from a USB stick. The one used here is
+genuine: `cmu_dataretrieval.up`, Johnson Controls' own data-retrieval tool, dated 2014, with their
+certificates inside<SourceCite ids="C2-25,B-05" />. Beside it on the stick sits `dataRetrieval_config.txt`. Every
+real diagnostic option in that file (`SCREENSHOT`, `MEMINFO`, `NVRAM_DATA`, `FLASHINFO`) is set to `no`, and one
+line does the work:
 
 ```ini
 CMD_LINE=sh /mnt/sd*/tweaks.sh
 ```
 
-So ID7 is **command injection into Mazda's own signed diagnostic tool**, which the unit accepts precisely
-*because* the signature checks out. It is doing what it was built to do.
+The unit checks the signature, finds it good, and runs the named script as root. **Every USB tweak of that
+era got in this way**, not only ID7. Firmware **59.00.502** closed it<SourceCite ids="C2-10,B-05" />.
+
+## What ID7 adds {#how-id7-actually-works}
+
+ID7 is a set of scripts that a USB tweak leaves in `data_persist`, a part of the unit's storage that a firmware
+update does not erase. From then on the unit does not need Mazda's door, because it has its own:
 
 <Id7Mechanism />
 
-That single fact explains two things the guides state without explaining. It explains why ID7 kept working
-long after plain USB side-loading was removed — the signature was never the thing that broke. And it
-explains why Mazda needed three firmware releases and two purpose-built scripts (`neutralizeid7`,
-`passwdupdate`) to shut it down<SourceCite ids="B-06,F-53" />, rather than simply revoking a
-certificate.
+- A rule in the unit's device manager, `99-run-tweaks.rules`, notices every USB stick that is plugged in.
+- `run-tweak-from-usb.sh` reads the `CMD_LINE=` line from the stick **directly**. No signature is involved any
+  more. Any stick with that one line runs as root, unless the owner has tied ID7 to a single stick.
+- `autorun` starts again at every boot and puts back whatever a firmware update has replaced.
 
-::: tip The same file travels further than you might expect
-The identical `cmu_dataretrieval.up` and its config ship inside `MazdaToFiatV70AIO.zip`
-too<SourceCite ids="C1-13" /> — byte-identical, verified against the standalone package. If you have run
-the Fiat rebranding tool, you have run this mechanism, whether or not you thought of it as installing ID7.
+This is why the order matters. ID7 has to be installed **before** 59.00.502, while the first door is still open.
+And it is why Mazda answered with a script that deletes ID7's files and a forced change of the
+passwords<SourceCite ids="B-06,C2-14" />, both from 70.00.335 on, and not with another lock on the USB port.
+
+**ID7 v2** is the same set of scripts with one addition, in `44-recovery-recovery`: it writes ID7's start-up
+line back into the unit's own start-up scripts. That is what undoes the deletion, provided it is pasted in over
+a serial console before the first restart.
+
+## What ID7 installs {#what-id7-installs}
+
+Everything in this table is the same in v1 and v2, byte for byte.
+
+| What | The script | What it does |
+| --- | --- | --- |
+| Three root accounts | `passwd_update.autorun` | Replaces `/etc/passwd`. `cmu`, `jci` and `user` all have full rights, and their password hashes are in every copy of the package ever shared. Two of the three use a 1970s format that is trivial to break. |
+| Remote login settings | `update-sshd-config-if-needed.autorun` | Replaces the settings of the unit's **own** SSH service: root login, passwords and empty passwords allowed, on ports 22, 24000 and 36000. |
+| An open firewall | `jci-fw.sh` | Replaces the unit's firewall script. Those three ports are open on **every** network interface. The line that would have closed one of them on the wireless interface is there, commented out. |
+| USB scripts | `99-run-tweaks.rules` | Described above. |
+
+`start_fw_in_background` applies the new firewall once, 60 to 90 seconds after the first start that finds the old
+one in place, because the unit's own firewall is loaded first.
+
+::: warning Whether this can be reached depends on the car
+Something has to be on the same network as the unit. Mazda **switched off Wi-Fi on North American
+units**<SourceCite ids="B-03" />, but the MZD-AIO tweaks switch it back on, by the same account. In Europe it works.
+❓ For ADR cars no source this project has read says either way.
+
+The unit joins a Wi-Fi network that you choose; it does not broadcast one of its own, unless somebody uses the
+**WIFI AP TOGGLE** button on the diagnostic screen, which opens an access point **with no
+password**<SourceCite ids="B-26" />. While the unit is on a network, anyone else on that network can log in as root
+with a published password. Many owners have run ID7 for years without incident. It is your decision, and you can
+only make it if somebody tells you.
 :::
 
-## What ID7 installs
+## Removing it
 
-Both v1 and v2 install a **byte-identical `/etc/passwd`** containing three accounts with UID 0 — that is,
-three root accounts: `cmu`, `jci` and `user`. Their password hashes ship inside every copy of the package
-that has ever been distributed, so they are not secrets in any meaningful sense. The `jci` hash is
-traditional DES, a 1970s format that is trivially reversible on a modern machine.
+ID7's own installer has an **Uninstall** button. Reading its script (`tweaks.sh`):
 
-They then start a **second SSH daemon** — separate from anything Mazda ships — configured like this:
+- **It removes** ID7's files from `data_persist` and its lines from `autorun`, so sticks no longer run and nothing
+  is put back at the next start.
+- **It leaves** what had already been replaced on the system: the password file, the SSH settings, the firewall
+  script and the device rule. The three accounts still work after uninstalling.
 
-| Setting | Value |
-| --- | --- |
-| `PermitRootLogin` | `yes` |
-| `PasswordAuthentication` | `yes` |
-| `PermitEmptyPasswords` | **`yes`** |
-| `ListenAddress` | `0.0.0.0` |
-| `StrictModes` | `no` |
-| `UsePrivilegeSeparation` | `no` |
+Those four files belong to the operating system, which the reinstall package replaces. So uninstalling ID7 and
+**then** flashing should clear them ⚠️. That is this project's reading of the scripts. Nobody has reported checking
+it. After 70.00.100 is on and the rebranding is done, flashing again would mean rebranding again, without ID7.
 
-And they run a firewall script that opens the ports on **every network interface, `wlan0` included**. The
-rule that would have excluded the wireless interface is present in the script but commented out. The
-script deliberately runs a second time about ninety seconds after boot, because the unit's own firewall
-closes those ports when it starts — so the opening is not accidental, it is maintained.
+## What the rebranding tool leaves, on every route {#what-the-rebranding-tool-leaves}
 
-**ID7 v2 is broader than v1**: it listens on ports 22, 24000 *and* 36000, where v1 used only
-24000<SourceCite ids="C2-22,B-06" />.
+`MazdaToFiatV70AIO` changes two settings that none of its questions mention, as soon as you accept its first
+message. Both are in its `tweaks.sh`:
 
-None of this is removed when you are finished. It lives in `data_persist` and survives firmware updates
-**by design** — that is the entire point of the tool, and it is exactly why Mazda spent three releases
-trying to remove it. A tool whose purpose is "preserve your ability to tweak future firmware" cannot work
-any other way.
+- **The watchdogs are switched off.** They restart the interface when a program hangs. The script's own log line
+  says "Permanently Disabled!". The purpose is to avoid a restart loop if a tweak misbehaves. The cost is that a hang
+  no longer cures itself: hold **Nav + Mute** to restart.
+- **The interface browser may run local scripts and read local files.** The tweaks need it. It is not a way in from
+  outside by itself, but it removes a limit Mazda had set.
 
-::: warning Whether this is reachable depends on your market
-The unit's WiFi is **disabled on North American cars and enabled on European and Japanese
-ones**<SourceCite ids="B-05,C2-10" />. On a car where it is enabled, everything described above is a root
-login with published credentials, reachable over the car's own wireless interface, permanently.
-
-That is a statement of fact, not a recommendation. Plenty of owners have run ID7 for years without
-incident, and an attacker still has to be within wireless range of your car. But it is your decision to
-make, and you cannot make it if nobody tells you.
-:::
+It keeps a copy of both files as they were (`sm.conf.org`, `opera.ini.org`), and nothing in the package puts them
+back.
 
 ## What the mp3 method installs
 
-Nothing.
-
-The `mzd-connect-1-root` payload<SourceCite ids="C2-23,D-25" /> is four fake MP3 files, one HTML page,
-one CSS file and about five kilobytes of JavaScript. There is no `/etc/passwd`, no SSH daemon, no firewall
-script, no persistence of any kind. It opens a terminal for the length of one session, you run what you
-came to run, and when the unit restarts there is nothing left of it.
+Nothing. The `mzd-connect-1-root` payload<SourceCite ids="C2-23,D-25" /> is four fake MP3 files, one HTML page,
+one CSS file and about five kilobytes of JavaScript. It has no accounts, no SSH settings, no firewall script and
+nothing that starts by itself. It opens a terminal for one session, and after a restart there is nothing left of it.
+What you then run from that terminal, the rebranding tool included, leaves what it leaves.
 
 ## Choosing between them
 
-Read the two columns below together. Neither of them is the safe one.
+Read the two columns together. Neither of them is the safe one.
 
 | | ID7 | The mp3 method |
 | --- | --- | --- |
 | In use since | 2017–2019<SourceCite ids="B-05,B-06" /> | 2024–2025<SourceCite ids="B-04,F-56" /> |
 | Confirmed working on | every version where it can be installed at all | 70.00.100 and 74.00.324 / 74.00.311<SourceCite ids="A-13,B-04" /> |
 | Thin evidence | — | ⚠️ single reports on 59.00.563<SourceCite ids="F-11" /> and 70.00.367 |
-| Known failure | — | ⚠️ one 124 owner could not get it to run on 70.00.335 |
+| Open report | — | ⚠️ on 70.00.335 one 124 owner opened the terminal, but the unit did not see the stick<SourceCite ids="A-13" /> |
 | Needs | a USB stick, or a serial adapter and the dashboard apart | a USB stick and a USB keyboard |
-| Leaves behind | three root accounts, a second SSH daemon, an opened firewall — permanently | nothing |
+| Leaves behind | three root accounts, open SSH settings, an open firewall, until removed | nothing |
 
 <RouteComparison />
 
-The trade is real in both directions. ID7 has years of use behind it on thousands of cars and it works
-where it works; what it costs you is a permanent remote-access service you did not ask for. The mp3 method
-costs you nothing afterwards, but it is new, and outside 70.00.100 and the 74.x builds the evidence for it
-is one forum post deep — including one owner for whom it simply did not run<SourceCite ids="B-04" />.
+The trade is real in both directions. ID7 has years of use behind it, on many cars. What it costs is a way into
+the car that stays there. The mp3 method costs nothing afterwards, but it is newer, and outside 70.00.100 and the
+74.x builds it rests on single reports.
 
-This site does not choose for you. What it will not do is let you make that choice believing the two
-routes differ only in convenience, which is how every guide we found frames it.
+This site does not choose for you. What it will not do is let you choose believing that the two differ only in
+convenience, which is how every guide we found puts it.
 
-## One thing we could not explain
+## The file called adb
 
-ID7 v2 ships a 220 KB stripped ARM executable named `adb`, in `44-recovery-recovery/`, and installs it
-persistently<SourceCite ids="C2-22" />.
-
-We have not analysed it, and no source we captured mentions it at all. Its name suggests the Android Debug
-Bridge; what it is doing in this package, and whether it is that, we do not know. It is recorded here
-because "we did not look into this" is a more useful thing to publish than silence — see
-[open questions](/reference/open-questions).
+ID7 v2 ships a 220 KB program named `adb` and copies it onto the unit<SourceCite ids="C2-22" />. It is Google's
+Android Debug Bridge, built for this kind of processor: it says so in its own text. No script in the package
+starts it.
 
 ## What the antivirus pass actually proves
 
@@ -167,7 +165,7 @@ For those files the only evidence available is that their hashes match the ones 
 which tells you the file was not modified in transit. It does not tell you anything about what is inside.
 
 And a clean scan of a shell script means very little regardless. Antivirus engines are not looking for
-"opens an SSH server with empty passwords permitted" — that is not malware, it is a configuration choice,
+"allows SSH logins with empty passwords" — that is not malware, it is a configuration choice,
 and it is why the whole of this page exists. Reading the scripts is the control that actually matters
 here, and it is why we did.
 :::

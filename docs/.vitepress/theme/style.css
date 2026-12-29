@@ -152,19 +152,25 @@
  *  carries a full written equivalent rather than a caption.
  * -------------------------------------------------------------------------------------------------- */
 
-.diagram {
-    overflow-x: auto;
-}
+.diagram { margin: 24px 0; overflow-x: auto; }
 
-.diagram > svg {
-    min-width: 600px;
-}
+.diagram > svg { display: block; width: 100%; min-width: 600px; height: auto; }
 
-.diagram > figcaption {
+/* Drawn top to bottom on a narrow canvas, with type large enough at the width of a phone: never scrolls. */
+.diagram.narrow > svg { max-width: 460px; min-width: 0; margin: 0 auto; }
+
+.diagram > figcaption
+{
     position: sticky;
     left: 0;
     max-width: 100%;
+    margin-top: 12px;
+    color: var(--vp-c-text-2);
+    font-size: 14px;
+    line-height: 22px;
 }
+
+.vp-doc .diagram > figcaption p { margin: 8px 0; line-height: 22px; }
 
 /* -------------------------------------------------------------------------------------------------- *
  *  Navigation

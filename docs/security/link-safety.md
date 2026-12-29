@@ -54,9 +54,9 @@ and is a good argument for treating a lone detection as a reason to investigate 
 
 ## The register
 
-Every external link anywhere on this site resolves through one file, so a host cannot rot without the
-whole site noticing. This is that file, rendered whole:
-**{{ LINKS.length }} hosts, of which {{ UNSAFE_LINKS.length }} are dead or hostile.**
+These are the addresses that the guides in circulation send people to, with what is there now.
+**{{ LINKS.length }} addresses, of which {{ UNSAFE_LINKS.length }} are dead or hostile.** The
+[sources](/reference/sources) this site cites have their own status, on their own page.
 
 <LinkTable />
 

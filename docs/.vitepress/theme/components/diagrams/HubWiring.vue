@@ -154,10 +154,6 @@
 </template>
 
 <style lang="scss" scoped>
-.diagram { margin: 24px 0; }
-
-svg { display: block; width: 100%; height: auto; }
-
 .stage
 {
     fill: var(--vp-c-text-2);
@@ -249,13 +245,5 @@ svg { display: block; width: 100%; height: auto; }
     font-size: 13px;
     font-weight: 700;
     text-anchor: middle;
-}
-
-figcaption
-{
-    margin-top: 12px;
-    color: var(--vp-c-text-2);
-    font-size: 14px;
-    line-height: 22px;
 }
 </style>

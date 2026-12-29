@@ -180,7 +180,7 @@ export const ARTIFACTS: readonly Artifact[] = [
         provenance: "author",
         scan: "clean",
         sourceIds: ["B-05"],
-        notes: "ID7 v1. Installs three UID-0 accounts and an SSH daemon — see the security pages before using it."
+        notes: "ID7 v1. Leaves three root accounts and an open firewall: read the security page first."
     },
     {
         path: "firmware/NA/cmu150_NA_59.00.502A_failsafe.up",

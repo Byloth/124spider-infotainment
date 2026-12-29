@@ -1,100 +1,76 @@
 <script lang="ts" setup>
-// How ID7 actually gets in — the project's own finding, from reading the package.
-//
-// It is not an exploit against the firmware. It is a genuine Johnson Controls diagnostic package, signed
-// in 2013, whose configuration file has every real diagnostic option switched off and one line that runs
-// an arbitrary script. The unit executes it *because* the signature is valid.
+    // Two doors. The first is Mazda's and was closed in 59.00.502; the second is the one ID7 leaves behind it. Drawn
+    // together because every guide runs them into one, and then cannot say why ID7 must be installed first.
+
+    // A trailing space on every line but the last: tspans run together, and a screen reader would say "withthe".
+    const LANES = [
+        {
+            y: 44,
+            title: "Before 59.00.502: Mazda's own door",
+            closed: "closed by 59.00.502",
+            boxes: [
+                { name: "the stick", lines: ["a signed JCI package, and ", "CMD_LINE=sh …/tweaks.sh"] },
+                { name: "the unit", lines: ["checks the signature: good. ", "Reads the command"] },
+                { name: "as root", lines: ["tweaks.sh runs. ", "It can install ID7"] }
+            ]
+        },
+        {
+            y: 206,
+            title: "Afterwards: the door ID7 leaves behind",
+            closed: "deleted by 70.00.335",
+            boxes: [
+                { name: "the stick", lines: ["any stick with the line ", "CMD_LINE=…"] },
+                { name: "ID7's scripts", lines: ["notice the stick and read ", "the line. No signature"] },
+                { name: "as root", lines: ["the command runs"] }
+            ]
+        }
+    ];
 </script>
 
 <template>
     <figure class="diagram">
-        <svg viewBox="0 0 900 300"
+        <svg viewBox="0 0 900 340"
              role="img"
              aria-labelledby="id7-title id7-desc">
-            <title id="id7-title">How ID7 gets root: command injection into a signed diagnostic package</title>
+            <title id="id7-title">How a USB stick runs a script, before 59.00.502 and with ID7</title>
             <desc id="id7-desc">
-                A USB stick carries a genuine signed Johnson Controls diagnostic package and a
-                configuration file. The unit validates the signature, accepts the package, and runs the
-                command named in the configuration — which is an arbitrary shell script.
+                Before 59.00.502 the unit accepts a signed diagnostic package from the stick and runs the command
+                written beside it. That is how ID7 gets installed. Afterwards ID7's own scripts notice any stick, read
+                the command directly and run it, with no signature involved.
             </desc>
 
-            <!-- the stick -->
-            <rect x="24"
-                  y="60"
-                  width="210"
-                  height="150"
-                  rx="12"
-                  class="box" />
-            <text x="129"
-                  y="88"
-                  class="box-title">USB stick</text>
-            <text x="129"
-                  y="116"
-                  class="file">cmu_dataretrieval.up</text>
-            <text x="129"
-                  y="134"
-                  class="file-note">genuine JCI package</text>
-            <text x="129"
-                  y="150"
-                  class="file-note">signed 2013 · dated 2014</text>
-            <text x="129"
-                  y="178"
-                  class="file">dataRetrieval_config.txt</text>
-            <text x="129"
-                  y="196"
-                  class="file-note">every option set to “no”…</text>
+            <g v-for="lane in LANES" :key="lane.title">
+                <text x="24"
+                      :y="lane.y - 14"
+                      class="lane">{{ lane.title }}</text>
+                <text x="876"
+                      :y="lane.y - 14"
+                      class="closed">{{ lane.closed }}</text>
 
-            <!-- the injected line -->
-            <rect x="268"
-                  y="104"
-                  width="240"
-                  height="62"
-                  rx="8"
-                  class="inject" />
-            <text x="388"
-                  y="128"
-                  class="inject-label">…except one</text>
-            <text x="388"
-                  y="152"
-                  class="inject-code">CMD_LINE=sh /mnt/sd*/tweaks.sh</text>
-
-            <!-- the unit -->
-            <rect x="546"
-                  y="60"
-                  width="200"
-                  height="150"
-                  rx="12"
-                  class="box" />
-            <text x="646"
-                  y="88"
-                  class="box-title">the unit</text>
-            <text x="646"
-                  y="118"
-                  class="check ok">signature valid ✓</text>
-            <text x="646"
-                  y="142"
-                  class="file-note">so the package is accepted</text>
-            <text x="646"
-                  y="172"
-                  class="check bad">runs the command as root</text>
-
-            <path d="M 238 135 L 262 135"
-                  class="flow"
-                  marker-end="url(#id7-arrow)" />
-            <path d="M 512 135 L 540 135"
-                  class="flow"
-                  marker-end="url(#id7-arrow)" />
-
-            <text x="450"
-                  y="248"
-                  class="conclusion">
-                Not a flaw in the firmware — the firmware behaved exactly as designed.
-            </text>
-            <text x="450"
-                  y="272"
-                  class="conclusion-note">
-                Which is why Mazda needed three releases to close it, rather than revoking a key.
-            </text>
+                <g v-for="(b, i) in lane.boxes" :key="b.name">
+                    <rect :x="24 + i * 300"
+                          :y="lane.y"
+                          width="252"
+                          height="96"
+                          rx="12"
+                          :class="['box', { root: b.name === 'as root' }]" />
+                    <text :x="150 + i * 300"
+                          :y="lane.y + 30"
+                          class="name">{{ b.name }}</text>
+                    <text :x="150 + i * 300"
+                          :y="lane.y + 56"
+                          class="detail">
+                        <tspan v-for="(line, j) in b.lines"
+                               :key="line"
+                               :x="150 + i * 300"
+                               :dy="j === 0 ? 0 : 19">{{ line }}</tspan>
+                    </text>
+                    <path v-if="i < 2"
+                          :d="`M ${280 + i * 300} ${lane.y + 48} L ${318 + i * 300} ${lane.y + 48}`"
+                          class="flow"
+                          marker-end="url(#id7-arrow)" />
+                </g>
+            </g>
 
             <defs>
                 <marker id="id7-arrow"
@@ -111,111 +87,35 @@
 
         <figcaption>
             <p>
-                The package on the stick is not counterfeit: it is Johnson Controls' own diagnostic tool,
-                carrying their certificates. Beside it sits a configuration file in which every genuine
-                diagnostic option — screenshots, memory info, NVRAM dumps — is switched off, and a single
-                line names a shell script to run instead.
+                <strong>Before 59.00.502</strong> the unit accepts a genuine Johnson Controls diagnostic package from a
+                stick, because its signature is good, and runs the command written in the file beside it. That
+                command can install ID7.
             </p>
             <p>
-                The unit checks the signature, finds it valid, and does as it is told. That is why this
-                kept working after the ordinary USB path was closed, and why shutting it down took
-                <code>neutralizeid7</code> and a forced password change rather than a revoked key.
+                <strong>With ID7 installed</strong> the unit no longer has to accept anything. ID7's scripts notice
+                every
+                stick, read the command line themselves and run it. That works until 70.00.335 deletes them.
             </p>
         </figcaption>
     </figure>
 </template>
 
 <style lang="scss" scoped>
-.diagram { margin: 24px 0; }
-
-svg { display: block; width: 100%; height: auto; }
+.lane { fill: var(--vp-c-text-1); font-size: 16px; font-weight: 700; }
+.closed { fill: var(--vp-c-text-2); font-size: 14px; text-anchor: end; }
 
 .box
 {
     fill: var(--vp-c-bg-soft);
     stroke: var(--vp-c-divider);
     stroke-width: 1;
+
+    &.root { stroke: var(--vp-c-danger-1); }
 }
 
-.box-title
-{
-    fill: var(--vp-c-text-1);
-    font-size: 15px;
-    font-weight: 700;
-    text-anchor: middle;
-}
-
-.file
-{
-    fill: var(--vp-c-text-1);
-    font-family: var(--vp-font-family-mono);
-    font-size: 11px;
-    text-anchor: middle;
-}
-
-.file-note
-{
-    fill: var(--vp-c-text-2);
-    font-size: 11px;
-    text-anchor: middle;
-}
-
-.inject
-{
-    fill: var(--vp-c-danger-soft);
-    stroke: var(--vp-c-danger-1);
-    stroke-width: 1.5;
-}
-
-.inject-label
-{
-    fill: var(--vp-c-danger-1);
-    font-size: 12px;
-    font-weight: 700;
-    text-anchor: middle;
-}
-
-.inject-code
-{
-    fill: var(--vp-c-danger-1);
-    font-family: var(--vp-font-family-mono);
-    font-size: 12px;
-    text-anchor: middle;
-}
-
-.check
-{
-    font-size: 12px;
-    font-weight: 600;
-    text-anchor: middle;
-
-    &.ok { fill: var(--vp-c-text-2); }
-    &.bad { fill: var(--vp-c-danger-1); }
-}
+.name { fill: var(--vp-c-text-1); font-size: 15px; font-weight: 700; text-anchor: middle; }
+.detail { fill: var(--vp-c-text-2); font-size: 14px; text-anchor: middle; }
 
 .flow { stroke: var(--vp-c-text-3); stroke-width: 2; }
 .marker { fill: var(--vp-c-text-3); }
-
-.conclusion
-{
-    fill: var(--vp-c-text-1);
-    font-size: 14px;
-    font-weight: 600;
-    text-anchor: middle;
-}
-
-.conclusion-note
-{
-    fill: var(--vp-c-text-2);
-    font-size: 12px;
-    text-anchor: middle;
-}
-
-figcaption
-{
-    margin-top: 12px;
-    color: var(--vp-c-text-2);
-    font-size: 14px;
-    line-height: 22px;
-}
 </style>

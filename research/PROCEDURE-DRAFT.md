@@ -163,52 +163,58 @@ container format and its certificate chain, which is consistent with what follow
 injection reading). Nothing here says the tools are malicious: they do exactly what
 they claim. It is about what they *leave behind*.
 
-**How the ID7 install mechanism actually works** (not documented anywhere we found). The package ships
-`cmu_dataretrieval.up` — a **genuine Johnson Controls diagnostic data-retrieval package**, dated 2014-11-20
-and carrying JCI's own `publisher_cert.pem` and `jci_subord_cert.pem` (2013). Alongside it sits
-`dataRetrieval_config.txt`, in which every real diagnostic option (`SCREENSHOT`, `MEMINFO`, `NVRAM_DATA`,
-`FLASHINFO`, …) is set to `no`, and one line does the work:
+*Corrected 2026-12-29 after reading every script again. The first version of this section ran two mechanisms into
+one, called ID7 "command injection into a signed package", and said it started a second SSH daemon. It does not.*
+
+**How USB tweaks got in before 59.00.502.** The stick carries `cmu_dataretrieval.up`, a **genuine Johnson Controls
+diagnostic data-retrieval package** dated 2014-11-20, with JCI's own `publisher_cert.pem` and
+`jci_subord_cert.pem` (2013). Beside it, `dataRetrieval_config.txt` has every diagnostic option (`SCREENSHOT`,
+`MEMINFO`, `NVRAM_DATA`, `FLASHINFO`, …) set to `no` and one line that does the work:
 
 ```
 CMD_LINE=sh /mnt/sd*/tweaks.sh
 ```
 
-So ID7 is not an exploit against the firmware: it is **command injection into Mazda's own signed
-diagnostic tool**, which the CMU accepts precisely *because* the signature is valid. That explains two
-things the guides state without explaining: why it still works on firmware where plain USB autorun was
-removed, and why Mazda needed several firmware releases (`neutralizeid7`, `passwdupdate`) to shut it down
-rather than simply revoking a key. The identical `cmu_dataretrieval.up` and config ship inside
-`MazdaToFiatV70AIO.zip` too (byte-identical — verified). `jci-autoupdate` is a 1-byte marker file.
+The unit accepts the package because the signature is valid, and runs the line as root. That is ordinary USB
+side-loading, used by every tweak of that era, and 59.00.502 closed it [C2-10]. The identical files ship inside
+`MazdaToFiatV70AIO.zip` (byte-identical — verified). `jci-autoupdate` is a 1-byte marker file.
 
-**What ID7 (v1 and v2) actually installs.** Both versions install a **byte-identical `/etc/passwd`**
-containing three UID-0 (root) accounts — `cmu`, `jci` and `user` — whose password hashes are published in
-every copy of the package (the `jci` one is a 1970s-era DES hash, trivially reversible). They then start a
-**second SSH daemon** with:
+**What ID7 adds.** Installed through that door, it leaves scripts in `data_persist`, which firmware updates do not
+erase. `99-run-tweaks.rules` (udev) calls `run-tweak-from-usb.sh` for every stick, which reads `CMD_LINE=` from
+`dataRetrieval_config.txt` **directly**: no signed package, no signature. `watch-if-something-need-to-be-executed.sh`
+runs it. `autorun` starts at boot and re-applies everything a firmware update replaced. This is why ID7 has to be
+installed before 59.00.502, and why Mazda answered by deleting its files (`neutralizeid7`) and forcing the
+passwords (`passwdupdate`).
 
-- `PermitRootLogin yes`
-- `PasswordAuthentication yes`
-- **`PermitEmptyPasswords yes`**
-- `ListenAddress 0.0.0.0` · `StrictModes no` · `UsePrivilegeSeparation no`
+**What ID7 (v1 and v2) installs.** Byte-identical in both: `/etc/passwd` with three UID-0 accounts, `cmu`, `jci` and
+`user`, whose hashes are in every copy of the package (`jci` and `user` are DES crypt, trivially reversible); and
+`/etc/ssh/sshd_config` for the unit's **own** sshd, with `PermitRootLogin yes`, `PasswordAuthentication yes`,
+**`PermitEmptyPasswords yes`**, `ListenAddress 0.0.0.0`, `StrictModes no`, `UsePrivilegeSeparation no`, and ports 22,
+24000 **and** 36000. The line that would start another sshd (`# /usr/sbin/sshd -f …`) is commented out in
+`start_fw_in_background` of both packages held here; the 2017 originals did start one on port 24000 [C2-10].
 
-and run a firewall script that opens the ports on **every interface, wlan0 included** — the rule that
-would have blocked SSH over WiFi is present but commented out. The script deliberately re-opens the ports
-a second time 90 seconds later, because the CMU's own firewall closes them at boot.
+`jci-fw.sh`, also identical in both, replaces the unit's firewall script and accepts those three ports on every
+interface; the line that would have dropped one of them on `wlan0` is commented out. `start_fw_in_background` copies it
+and applies it once, after 90 s (v1) or 60 s (v2), and only if the installed script is not already the replaced one.
 
-ID7 **v2 is broader than v1**: it listens on ports **22, 24000 *and* 36000** (v1 used only 24000).
+**The difference in v2** is `44-recovery-recovery`: `watch-for-missing-recovery.sh` appends ID7's start-up line to
+`start_normal_mode.sh` and `emmc_mount_data_persist.sh`. The loop that would have watched for deletions is commented
+out. `adb` in that folder is Google's Android Debug Bridge for ARM Linux; no active script starts it.
 
-**Why this matters specifically for an EU car:** the CMU's WiFi is **disabled on NA units but enabled on
-EU/JP ones**. On an EU 124, ID7 therefore means a root-login SSH server with publicly-known credentials,
-reachable over the car's own wireless interface, permanently — it lives in `data_persist` and survives
-firmware updates by design. That is the entire point of the tool, and it is why Mazda spent three firmware
-releases trying to remove it.
+**Uninstalling.** The installer's own *Uninstall* deletes the `00-*` and `01-*` folders from `data_persist` and its block
+from `autorun`. It leaves `/etc/passwd`, `sshd_config`, `jci-fw.sh` and the udev rule as ID7 wrote them.
+
+**Wi-Fi.** Disabled by Mazda on NA units, re-enabled there by MZD-AIO, works on EU units [B-03]. ADR: no source found ❓. The
+unit joins a network; it broadcasts one only through the test screen's *WIFI AP TOGGLE*, without a password [B-26], or with
+ID7's optional `00-startwifiAP` part, which neither package held here contains.
+
+**What `MazdaToFiatV70AIO` leaves on every route.** As soon as its first message is accepted, `tweaks.sh` sets
+`watchdog_enable="false"` and `--noWatchdogs` in `/jci/sm/sm.conf` (its log says "Permanently Disabled!") and
+enables user JavaScript and local file access in `opera.ini`. Backups `*.org` stay on the unit; nothing restores them.
 
 **The mp3 method installs none of this.** The `mzd-connect-1-root` payload is four fake MP3 files, one
 HTML page, one CSS file and a 5 KB JavaScript — **no `/etc/passwd`, no sshd, no iptables, no persistence
 at all**. It opens a terminal for one session and leaves nothing behind.
-
-⚠️ **One unexplained artifact:** ID7 v2 ships a 220 KB stripped ARM binary named `adb` in
-`44-recovery-recovery/`, installed persistently. Nobody in any source we captured has analysed it. Its
-name suggests Android Debug Bridge, its purpose in this package is undocumented. Treat as unknown.
 
 **Practical consequence for route choice.** Where both work, the mp3 method is the *less* invasive option,
 not merely the more convenient one — which inverts the usual framing ("ID7 is the easy way, mp3 is the

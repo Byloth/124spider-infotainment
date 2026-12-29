@@ -125,10 +125,6 @@
 </template>
 
 <style lang="scss" scoped>
-.diagram { margin: 24px 0; }
-
-svg { display: block; width: 100%; height: auto; }
-
 .heading
 {
     fill: var(--vp-c-text-2);
@@ -185,13 +181,5 @@ svg { display: block; width: 100%; height: auto; }
     fill: var(--vp-c-text-2);
     font-size: 12px;
     text-anchor: middle;
-}
-
-figcaption
-{
-    margin-top: 12px;
-    color: var(--vp-c-text-2);
-    font-size: 14px;
-    line-height: 22px;
 }
 </style>

@@ -268,8 +268,7 @@ Read `research/` before doing anything; the headlines:
 - 2026-08-23: repo bootstrapped; **research phase complete** — five consolidated docs in `research/`,
   ~430 archived pages, ~11 GB of binaries collected and hashed.
 - 2026-08-23: **EU and ADR firmware acquired and hash-checked** (the long-standing blocker); tweak scripts
-  reviewed by hand (see `research/PROCEDURE-DRAFT.md` §4b — ID7 is command injection into Mazda's own
-  signed diagnostic package and leaves a permanent root SSH service); a document previously recorded as
+  reviewed by hand (see `research/PROCEDURE-DRAFT.md` §4b — corrected 2026-12-29); a document previously recorded as
   lost was recovered; ND workshop-manual trim sections mirrored (HiDrive confirmed dead).
 - 2026-08-23: **VitePress scaffold in place** — structure, navigation, 27 stub pages. No content ported.
 - 2026-08-24: **the substrate is complete** — toolchain (bun, TS 6, ESLint 10, husky), theme foundation,

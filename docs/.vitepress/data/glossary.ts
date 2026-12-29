@@ -33,7 +33,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
         aliases: ["Johnson Controls"],
         definition: "Johnson Controls, who built the unit. Their name appears throughout the system's " +
             "internals — the diagnostic screens, the file paths, and the signed diagnostic package that " +
-            "the ID7 tweak turns to its own ends."
+            "USB tweaks used to get in before 59.00.502."
     },
     {
         term: "failsafe package",
@@ -57,10 +57,10 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     },
     {
         term: "ID7",
-        definition: "A small package that keeps the USB tweak installer working after Mazda closed it in " +
-            "firmware 59.00.502. It works by command injection into Mazda's own signed diagnostic tool, " +
-            "and it leaves three root accounts and an SSH server permanently on the car. Named after " +
-            "the forum user who wrote it."
+        definition: "A set of scripts that keeps USB tweaks working after Mazda closed the way in with " +
+            "firmware 59.00.502, so it has to be installed before that version. It stays on the car, with three root " +
+            "accounts whose passwords are public and a firewall opened for them. Named after the forum user who " +
+            "wrote it."
     },
     {
         term: "ID7 v2",

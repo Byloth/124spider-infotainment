@@ -173,15 +173,6 @@
 </template>
 
 <style lang="scss" scoped>
-.diagram { margin: 24px 0; }
-
-svg
-{
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
 .band
 {
     fill: var(--vp-c-bg-soft);
@@ -241,13 +232,5 @@ svg
     fill: var(--vp-c-text-2);
     font-size: 13px;
     text-anchor: middle;
-}
-
-figcaption
-{
-    margin-top: 12px;
-    color: var(--vp-c-text-2);
-    font-size: 14px;
-    line-height: 22px;
 }
 </style>

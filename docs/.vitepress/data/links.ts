@@ -155,7 +155,7 @@ export const LINKS: readonly ExternalLink[] = [
         status: "alive",
         lastChecked: CHECKED,
         warning: "No README. Four fake MP3 files, a page of JavaScript, and nothing else — no " +
-            "credentials, no SSH daemon, no persistence."
+            "credentials, no SSH settings, no persistence."
     },
     {
         url: "https://www.hexorcism.com/16ND/",
