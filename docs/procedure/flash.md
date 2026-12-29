@@ -37,6 +37,7 @@ these first. Several of them cannot be put right once the flash has started.
   step 4, and Mazda's own instructions say the software cannot be updated through it<SourceCite ids="E-08,E-21" />.
 - The stick is FAT32, formatted on Windows, has passed H2testw, and holds **only** the firmware files for
   your market. Every file has matched its hash.
+- A **second stick**, prepared and checked in the same way, is in the car.
 - Every phone is un-paired, in the car and on the phone. The navigation SD card and every other USB and
   AUX device are out.
 - Existing tweaks are uninstalled, **except ID7**, and stored fault codes are cleared.
@@ -188,6 +189,7 @@ owners report the same button combination on their commander<SourceCite ids="A-0
 
 <StepChecklist id="procedure-flash" :items="[
   'Original USB hub fitted; SD card, phones and other devices out',
+  'Second stick with the same checked files within reach',
   'ACC with one press of START, no pedal; AM or FM radio selected',
   'Fault codes cleared (3 ENTER CLEAR, 2 ENTER CLEAR EXIT)',
   'Car locked, keys 5 m away, 3 minutes of sleep',
@@ -221,8 +223,50 @@ firmware without Fiat's branding:
 
 ## If the flash fails
 
-Mazda's recovery, word for word, for when *"updating process will not finish
-successfully"*<SourceCite ids="F-49,F-50" />:
+**Look at the screen first. Has the update's progress bar appeared?** What saves the unit in one case can
+kill it in the other.
+
+### The bar has not appeared: stay powered {#before-the-bar}
+
+::: danger Do not switch off, do not press START, do not pull a fuse
+You are here if the failsafe is in and the reinstall will not start: a certificate error, "update package
+is missing", no package listed, or "Connecting to firmware" and nothing more. You are also here if the
+**failsafe itself** reported an error, or if a **single-file update** was started and shows no bar.
+
+Switching off is the step that turns this into a [black screen](/recovery/brick).
+
+1. **Press and release the clutch or brake now.** Restart your 20-minute timer and keep to it. Leave the
+   charger connected.
+2. If the screen says "Preparing to update", or is simply black or white, **wait**. Mazda's document lists
+   those three screens before the bar, and says they take several minutes<SourceCite ids="F-49" />. Never
+   pull the stick while one of them, or the bar, is showing.
+3. If instead there is an error, or nothing was found, swap in the **second stick** you prepared in
+   [step 1](/procedure/prepare#a-second-stick).
+4. Open the Diagnostic Test screen (**Music + Favorites + Mute**), enter **99**, ENTER, then **Search**.
+   Select the package that failed and **Install**.
+5. If that fails too, **stay powered**. One person keeps pressing the pedal while another downloads the file
+   again and prepares another stick.
+
+**If you have already switched off and the screen still comes up**, you are still in this state. It can go
+black at the next start. Do not switch off again: go through the list above now.
+:::
+
+⚠️ **How sure this is.** It is reasoning, not a tested fix. At least ten owners switched off or lost power
+in this state, and every one of them ended with a black screen<SourceCite ids="F-19,F-22,F-23,F-37,F-40" />.
+For some, the unit started normally once more before that. One owner of another Mazda did get the reinstall
+in, after downloading the file again. The post does not say whether the unit stayed powered in
+between<SourceCite ids="F-33" />. No 124 owner has reported a way out. For "Connecting to firmware" in
+particular, no source shows how to get back to the Search screen.
+
+If nothing on the list is possible any more, Mazda's recovery below is what is left. Treat it as the last
+resort here: its first step is the switch-off that came before every one of those black screens. One owner
+pulled the ROOM fuse after the screen had already gone black, and it did nothing<SourceCite ids="F-37" />.
+
+### The bar appeared, then the screen froze or went white {#after-the-bar}
+
+This is the case Mazda's recovery is written for: *"After the task bar is shown, if the screen turns to
+white or freezes without showing a completion screen"*<SourceCite ids="F-50" />. The bar can also pause for
+several minutes, which is normal. Mazda's text, word for word<SourceCite ids="F-49,F-50" />:
 
 > a. Turn the ignition switch OFF. (Do not start the engine.)\
 > b. Wait until the screen turns to black.\
@@ -241,18 +285,18 @@ No source this project has found says which fuse carries that name on a 124, and
 the forum got no answer<SourceCite ids="A-01" />. Check the fuse chart in your owner's manual or on the
 fuse-box lid.
 
-What the reports say about the usual failures:
+### What the reports say about each message
 
 | What you see | What it has meant | What has fixed it |
 | --- | --- | --- |
 | "Install not successful: System failure", looping at about 2 % | The reinstall was chosen before the failsafe; or a corrupt file or a bad stick | Mazda's recovery above, then the failsafe first. Recheck the hashes and try another stick<SourceCite ids="F-23,F-47,F-57,F-30" /> |
-| "Failed to validate package certificate" | A file altered after download (an antivirus has done it), the wrong file, or the new hub fitted too early | Re-download, recheck the hash, refit the original hub<SourceCite ids="F-47,F-26,F-24" /> |
+| "Failed to validate package certificate" | The file or the stick: an altered download (an antivirus has done it), the wrong file, a failing stick, or the new hub fitted too early | **If the failsafe is already in, do not switch off:** [stay powered](#before-the-bar). If nothing is installed yet: download again, check the hash of the copy on the stick, refit the original hub<SourceCite ids="F-47,F-26,F-24,A-12" /> |
 | Stuck at 19–21 %, radio frozen | An unreliable stick | Another stick; a branded one worked<SourceCite ids="F-36" /> |
 | The stick is not seen, or no packages are listed | Wrong format, a Mac-formatted or oversized stick, or files older than your firmware allows | [Step 1](/procedure/prepare#the-usb-stick); [points of no return](/firmware/points-of-no-return)<SourceCite ids="F-24,F-31" /> |
-| Reinstall sits at "Connecting to firmware" for over 20 minutes | Unknown | **Do not switch off.** One owner did, and found a black screen the next morning. Use Mazda's recovery above instead<SourceCite ids="F-22" /> |
+| Reinstall sits at "Connecting to firmware" for over 20 minutes | Unknown | **Do not switch off:** [stay powered](#before-the-bar). One owner switched off, saw the unit start normally, and found a black screen the next day<SourceCite ids="F-22" /> |
 | Black screen, radio still playing, controls dead | Power lost after the failsafe | Not fixable from the driver's seat. See [recovering a bricked unit](/recovery/brick)<SourceCite ids="F-19,F-37" /> |
 
-Anything the ROOM-fuse retry does not fix belongs on [troubleshooting](/recovery/).
+Anything else belongs on [troubleshooting](/recovery/).
 
 ## What your route changes {#what-your-route-changes}
 

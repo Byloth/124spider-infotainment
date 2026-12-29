@@ -77,6 +77,27 @@ describe("sources", () =>
     });
 });
 
+describe("failure instructions", () =>
+{
+    it("never offers the ROOM fuse next to \"do not switch off\" without saying how it starts", () =>
+    {
+        // Mazda's recovery begins by switching the ignition off, which is what blacks the unit out when the
+        // failsafe is in and the reinstall has not started. An entry that says both contradicts itself in the
+        // one minute that matters.
+        const contradictory = FAILURES
+            .filter((f) =>
+            {
+                const text = f.fixes.join(" ");
+
+                return (/do not switch/i).test(text) && (/ROOM/).test(text) &&
+                    !(/first step is the ignition off/i).test(text);
+            })
+            .map((f) => f.id);
+
+        expect(contradictory).toEqual([]);
+    });
+});
+
 describe("source references resolve", () =>
 {
     const referenced = [

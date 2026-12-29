@@ -393,8 +393,9 @@ Read `research/` before doing anything; the headlines:
   `firmware.ts` as `DOWNGRADE_PATHS`, each with `sourceIds` (it cited nothing), plus a same-version-reinstall row.
   **Found:** the diagram named the v74 wall `74.00.311A` (the row's `id`) while every source and page says
   74.00.310 — `logic/bands.ts` now has `floorName()` (lowest build in the row's `label`), tested. 118 tests.
-- **Next:** (1) continue porting the research into the pages — `10` recovery (`brick`), then `11` reference — written generically for all markets and all starting versions;
-  (2) decide where/whether to publish the binaries (proprietary — takedown risk killed every past mirror).
+- **Next:** [`TODOs/13-review.md`](TODOs/13-review.md), the remediation plan of the December 2026 review. Its milestones set the
+  order of everything left, including `10` (`brick`), `11` and `12`.
+- **Not decided:** where/whether to publish the binaries (proprietary — takedown risk killed every past mirror).
 - **Deferred to a separate task, after the site is complete:** anything specific to the maintainer's own
   car (reading its version string, choosing its route, an actual attempt).
   Whatever *is* recorded about it goes in `research/MAINTAINER-CAR.md` (started 2026-08-28: the "P3" clone hub

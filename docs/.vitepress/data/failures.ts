@@ -82,13 +82,18 @@ export const FAILURES: readonly Failure[] = [
             "The new CarPlay hub was fitted before the firmware update"
         ],
         fixes: [
-            "Re-download with the antivirus disabled and verify the hash",
+            "If the failsafe is already installed, do not switch the car off. Press the pedal, leave the charger " +
+            "on, swap in a second checked stick and search again. Step 2 has the full list",
+            "If nothing is installed yet, download the file again with the antivirus disabled, and check the hash of " +
+            "the copy on the stick",
             "Refit the original hub, update, then fit the new one",
-            "Clear diagnostic trouble codes before retrying"
+            "Clear diagnostic trouble codes before the next attempt"
         ],
         phase: "during-flash",
         severity: "serious",
-        sourceIds: ["F-19", "F-47", "F-26", "F-24"]
+        sourceIds: ["F-19", "F-47", "F-26", "F-24", "F-33", "A-12"],
+        caveat: "⚠️ Staying powered is reasoning from the reports of units that went black, not a tested fix. One " +
+            "124 owner got this error with files whose hashes matched."
     },
     {
         id: "stuck-19-21-percent",
@@ -126,23 +131,32 @@ export const FAILURES: readonly Failure[] = [
             "minutes.",
         causes: ["Not established — the stick or the file"],
         fixes: [
-            "Do not switch the car off. One owner did and woke to a black screen the next day",
-            "Use the ROOM-fuse retry instead"
+            "Do not switch the car off. One owner did, saw the unit start normally, and had a black screen the " +
+            "next day",
+            "Press the pedal, leave the charger on, and try a second checked stick. Step 2 has the full list",
+            "Do not start with Mazda's ROOM-fuse recovery: its first step is the ignition off"
         ],
         phase: "during-flash",
         severity: "serious",
-        sourceIds: ["F-22"]
+        sourceIds: ["F-22", "F-37", "F-50"],
+        caveat: "⚠️ No source shows a way back from this screen to the package list, or a confirmed fix."
     },
     {
         id: "failsafe-install-failed",
         symptom: "\"Failsafe file installation failed\", and the About screen loses its Fail-Safe version.",
         causes: ["Tweaks still installed", "A bad checksum", "A two-file set from an unreliable source"],
-        fixes: ["Remove all tweaks before updating", "Verify hashes", "Or use a single-file update package"],
+        fixes: [
+            "Do not switch the car off. Owners who did after this error ended with a black screen. Press the pedal, " +
+            "leave the charger on, and retry with a second checked stick. Step 2 has the full list",
+            "Remove all tweaks before updating",
+            "Verify hashes",
+            "Or use a single-file update package"
+        ],
         phase: "during-flash",
         severity: "serious",
         sourceIds: ["F-26", "F-19", "F-53"],
-        caveat: "❓ The AIO FAQ says updating with tweaks installed is safe; two failed updates were nevertheless " +
-            "attributed to leftover tweaks — failed updates, not bricks, and removing the tweaks fixed one. The " +
+        caveat: "❓ The AIO FAQ says updating with tweaks installed is safe; several failed updates were nevertheless " +
+            "attributed to leftover tweaks. Removing them fixed one; two others ended with a black screen. The " +
             "cautious reading wins here."
     },
     {

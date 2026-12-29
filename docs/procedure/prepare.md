@@ -61,9 +61,10 @@ Two things about the downloads themselves:
 
 - **Download each `.up` file on its own.** Some file hosts offer a "download all" button that zips the
   whole folder first, and that zip has corrupted the update files<SourceCite ids="A-01" />.
-- **Check the hash of every file before copying it to the stick**, not after. An antivirus program that
-  quietly modifies a download gives you a corrupt file with the right name. The unit then rejects it with
-  a certificate or validation error, halfway through the process<SourceCite ids="F-47,F-24" />.
+- **Check the hash of every file before copying it to the stick, and again on the stick.** An antivirus
+  program that quietly modifies a download gives you a corrupt file with the right name, and a bad stick
+  does the same during the copy. The unit then rejects it with a certificate or validation error, halfway
+  through the process<SourceCite ids="F-47,F-24" />.
 
 ## The USB stick
 
@@ -91,6 +92,15 @@ What owners have reported, for what it is worth. These are individual reports, n
 Before any firmware goes on it, **test the stick with H2testw**: write it full and confirm that every
 byte reads back. A fake-capacity or failing stick passes a quick look and corrupts the image during the
 write. The details are on [obtaining and verifying the files](/firmware/obtaining#two-things-a-hash-cannot-tell-you).
+
+### A second stick {#a-second-stick}
+
+**Prepare two sticks, not one.** The second should be a different make or model, holding the same files,
+formatted and tested the same way, with the hashes checked on the stick itself. Have it in the car.
+
+If the first stick fails after the failsafe is in, you cannot walk back to the computer: switching the car
+off at that point is what kills units. [Step 2](/procedure/flash#before-the-bar) explains what to do then,
+and it needs this stick within reach.
 
 ## Before you flash
 
@@ -129,6 +139,7 @@ danger.
   'Hash of every file checked before copying',
   'USB stick: FAT32, 4-16 GB, formatted on Windows',
   'USB stick tested with H2testw',
+  'Second stick, a different model: same files, tested, hashes checked on the stick',
   'Mazda update procedure printed',
   'Settings, presets and personalisation photographed',
   'Every phone un-paired, in the car and on the phone',
@@ -232,8 +243,8 @@ covers build by build. ⚠️ Whether the original hub's ports drive the keyboar
 
 ## Before you move on
 
-Everything on the checklist is done, every file has matched its hash, and the stick has passed H2testw
-and holds only the two `.up` files for your market. If you are on the ID7 route, it is installed.
+Everything on the checklist is done, every file has matched its hash, and both sticks have passed H2testw
+and hold only the two `.up` files for your market. If you are on the ID7 route, it is installed.
 
 **[2 · Flash the firmware →](/procedure/flash)**
 

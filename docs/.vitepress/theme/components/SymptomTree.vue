@@ -81,7 +81,7 @@
                 </ul>
 
                 <p class="label">
-                    What worked
+                    What to do
                 </p>
                 <ul>
                     <li v-for="(x, i) in f.fixes" :key="i">

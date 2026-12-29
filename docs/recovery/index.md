@@ -69,25 +69,28 @@ take the navigation SD card out<SourceCite ids="F-30" />.
 
 ### "Failed to validate package certificate"
 
-Also seen as *"Verification not successful. Certificate validation failed"*. Something has changed the
-file: an antivirus program has done it during the download. Otherwise the file is partial or for the wrong
-region, or the stick is failing<SourceCite ids="F-19,F-47,F-26,F-24" />.
+Also seen as *"Verification not successful. Certificate validation failed"*. Usually it is the file or the
+stick: an antivirus program altered the download, the file is partial or for the wrong region, or the
+stick is failing<SourceCite ids="F-19,F-47,F-26,F-24" />. ⚠️ A matching hash does not rule it out. One 124
+owner reports this error with files whose hashes matched<SourceCite ids="A-12" />. Check the hash of the
+copy **on the stick**, not only of the download.
 
 One cause is easy to miss: **the new CarPlay hub was fitted before the update.** Mazda's order is firmware
 first, with the original hub in place, and hardware last. Refit the old hub, update, then fit the new
 one<SourceCite ids="F-26,F-24" />. See [the procedure's order of operations](/procedure/).
 → [catalogue entry](#certificate-validation-failed)
 
-::: danger Do not switch off after a certificate failure on the reinstall
-If the failsafe has already installed and the **reinstall** then fails its certificate check, the unit is
-one step from the brick. Owners who simply switched off at that point found the black
-screen<SourceCite ids="F-19" />.
+::: danger If the failsafe is already in and the reinstall will not start, do not switch off
+The same goes for a reinstall that sits on "Connecting to firmware", and for a failsafe that reported an
+error. The unit is one step from the brick. At least ten owners switched off or lost power at that point,
+and every one of them ended with a black screen<SourceCite ids="F-19,F-22,F-23,F-37,F-40" />.
 
-⚠️ No source this project has found describes a tested way out of this exact state. Mazda's own recovery
-on [step 2](/procedure/flash#if-the-flash-fails) is the closest documented route, and it is what the
-sources advise for the related "Connecting to firmware" hang<SourceCite ids="F-22,F-49" />. But it begins
-with the ignition off, so treat it as the best available option, not a confirmed one. Have a second stick
-with a hash-checked reinstall file ready before you start it.
+**Press the pedal, leave the charger on, and follow
+[the bar has not appeared: stay powered](/procedure/flash#before-the-bar).** Do not start with Mazda's
+ROOM-fuse recovery. Its first step is switching off, and Mazda gives it for an update whose progress bar
+has already appeared<SourceCite ids="F-50" />.
+
+⚠️ No source describes a tested way out of this exact state. That advice is reasoning from the failures.
 :::
 
 ### Stuck at 19–21 %
