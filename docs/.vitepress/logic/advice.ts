@@ -108,6 +108,14 @@ const DOWN_THEN_MP3 = (market: Market): WayForward => ({
     files: [...targetPair(market), PAYLOAD(), REBRAND()]
 });
 
+const ID7_AT_TARGET = (market: Market): WayForward => ({
+    title: `Downgrade to ${TARGET.id} with a serial console attached, and paste ID7 before the first restart`,
+    evidence: "One experienced owner of another Mazda says that it works. One 124 owner planned it, and later " +
+        "reported success without describing the steps. It takes the dashboard apart.",
+    flash: "two-file",
+    files: [...targetPair(market), REBRAND()]
+});
+
 const mp3Here = (row: FirmwareVersion): WayForward =>
 {
     const entry = row.otherRoutes.find((r) => r.method === "mp3");
@@ -158,8 +166,10 @@ const waysFor = (route: Route, row: FirmwareVersion, n: number, market: Market, 
     }
 
     // From here on the least invasive way comes first. No order of merit: `evidence` says how each one stands.
-    if (route === "id7v2-serial") { return [mp3Here(row), DOWN_THEN_MP3(market), SERIAL_FLASH(market)]; }
-    if (n === V70_367) { return [mp3Here(row), DOWN_THEN_MP3(market), SERIAL_FLASH(market)]; }
+    if (route === "id7v2-serial" || n === V70_367)
+    {
+        return [mp3Here(row), DOWN_THEN_MP3(market), SERIAL_FLASH(market), ID7_AT_TARGET(market)];
+    }
 
     return [mp3Here(row)];
 };
@@ -181,7 +191,7 @@ const warningsFor = (profile: Profile, route: Route, row: FirmwareVersion, n: nu
     if (n === V70_367)
     {
         out.push("Serial login is gone on this build. Two things still work: the mp3 method, on a single report, and " +
-            "a downgrade to 70.00.352 or 335, which reopens the serial route.");
+            "a downgrade to 70.00.352 or 335, or to 70.00.100, during which a serial console can put ID7 back.");
     }
     if (n >= V74_310)
     {

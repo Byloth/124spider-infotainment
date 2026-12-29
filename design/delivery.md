@@ -36,7 +36,8 @@ check passes. A pull request runs the same checks and publishes nothing. Only th
 **[Decided]** **A finished page is published the same day** (DEL-7). A correction that waits on `master` leaves the wrong
 instruction online.
 
-**[Decided]** **Every page names its edition** (DEL-8): when it changed, the date of the site and its commit.
+**[Decided]** **Every page names its edition** (DEL-8): when it changed, the date of the site and its commit. An edition worth
+going back to gets a tag, `edition-<date>`.
 
 ## 4. The published site
 

@@ -22,7 +22,17 @@ owners whose second file would not start not to switch off, and then sent them t
 **If you use MZD-AIO, [read this](/security/link-safety#mzd-aio).** The address it downloads from lapsed, and was
 registered again in September 2026 by somebody unknown.
 
+**If your update is looping with "System failure"**, two ways out over a serial console were missing.
+[Troubleshooting](/recovery/#system-failure-loop) has them now.
+
 Also corrected:
+
+- On 74.00.311 the mp3 method was called confirmed. It rests on one report. [Build by
+  build](/firmware/points-of-no-return)
+- Going down to 70.00.100 with a serial console attached can bring ID7 back, by one report. The site said that it could not.
+  [The serial console](/procedure/serial#at-70-00-100)
+- The site now says [where to get the tools](/firmware/obtaining#the-tools), and which file goes first when going down to
+  70.00.100.
 
 - Two files have to be listed before the first is installed, and the pedal has to be pressed before the first **Install**,
   not only after the failsafe. [Step 2](/procedure/flash)

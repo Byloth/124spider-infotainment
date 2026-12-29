@@ -30,8 +30,8 @@ stick<SourceCite ids="C2-10,C2-16" />. After it, a plain tweak stick does nothin
 ID7 (installed earlier, on 56.x), a serial console, or the mp3 method to get a payload to run.
 
 It is also a **downgrade floor**: once the car has been on any 59.00.5xx or later, USB cannot take it
-below 59.00.502. *"If your car was born with any 59.00.xxxx or above, do not try to roll back below it"* —
-the only way under this line is an SPI-NOR programmer on the bench. **What reopens it:** nothing, in
+below 59.00.502. The advice on mazda3revolution, for a car that "was born with ANY 59.00.xxxx or above", is "DO NOT roll
+back"<SourceCite ids="F-33" />: the only way under this line is an SPI-NOR programmer on the bench. **What reopens it:** nothing, in
 software.
 
 ### 2 · 70.00.335 — ID7 and the serial credentials are deleted {#pnr-2}
@@ -42,9 +42,10 @@ credentials**<SourceCite ids="C2-11,C2-14" />. This is the first single-file `up
 
 After it, the only classic way to run tweaks is to attach a serial console *during the flash* and paste
 the ID7 v2 commands before the first reboot — and to repeat that after every subsequent flash, because
-each one neutralises it again. **What reopens it:** downgrading to 70.00.100 does **not** restore
-tweaking — the credentials are already gone<SourceCite ids="A-03" />. Only re-installing at 352/335 with a
-serial console attached brings ID7 v2 back.
+each one neutralises it again. **What reopens it:** downgrading to 70.00.100 does **not** by itself restore
+tweaking — the credentials are already gone<SourceCite ids="A-03" />. A serial console attached during a flash does: to
+352 or 335, as documented, or to 70.00.100, on [one report](/procedure/serial#at-70-00-100)
+⚠️<SourceCite ids="C2-11" />.
 
 ### 3 · 70.00.367 — serial login itself dies {#pnr-3}
 
@@ -83,7 +84,8 @@ The honest state of the evidence, version by version:
 | Build | mp3 method | Confidence |
 | --- | --- | --- |
 | 70.00.100 | works | ✅ confirmed by several 124 owners |
-| 74.00.324 / 74.00.311 | works | ✅ confirmed (needs a few script line-edits) |
+| 74.00.324 | works | ✅ confirmed by 124 owners (needs a few script line-edits) |
+| 74.00.311 | the method worked on another Mazda, European; nobody reports the rebranding tool there | ⚠️ single report<SourceCite ids="F-19" /> |
 | 59.00.563 | works on factory Fiat 59, tweaks included | two owners<SourceCite ids="F-11,B-04" />; the other v59 builds have no report |
 | 70.00.367 | reported tweaks applied, April 2026 | ⚠️ single report |
 | 70.00.335 | the terminal opened, but the unit did not see the USB stick | ❓ one owner; the saved thread ends there<SourceCite ids="A-13" /> |

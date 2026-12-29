@@ -33,6 +33,7 @@ Lint, typecheck (pages included), tests, `verify:data`, and the build with every
 - [x] Every citation resolves. Every file named on a page is in the inventory, or listed there as not held.
 - [x] The "not tested on a car" box is on every page of the procedure and of recovery.
 - [x] No page tailors its advice to one market or one starting version.
-- [ ] **Ten doubts, picked at random** (⚠️ or ❓ in `research/`), are still doubts on the pages.
+- [x] **Ten doubts, picked at random** (⚠️ or ❓ in `research/`), are still doubts on the pages. Checked by a reader who had not
+      seen the work, who also followed the route of four different cars.
 - [ ] **Somebody who has never seen the repository** goes from `/guide/` to a finished installation on paper, and reports where
       they had to guess.

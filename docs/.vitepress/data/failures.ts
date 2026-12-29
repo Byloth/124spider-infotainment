@@ -69,12 +69,14 @@ export const FAILURES: readonly Failure[] = [
             "If the reinstall was chosen first: one owner is reported to have got out by repeating Mazda's recovery " +
             "(ignition off, stick out, ROOM fuse F26 out for one minute and back, ACC, stick in). Others found no " +
             "way out from the seat",
+            "With a serial console attached, two more things are reported, one owner each: emptying a full log " +
+            "folder, and a fix for units on v59 or older. The section above has both",
             "If the diagnostic screen opens again, install the failsafe first. If it does not, this is bench work"
         ],
         phase: "during-flash",
         severity: "serious",
         bench: true,
-        sourceIds: ["F-23", "F-47", "F-19", "F-63", "F-31", "F-30", "F-57", "F-49"],
+        sourceIds: ["F-23", "F-47", "F-19", "F-63", "F-31", "F-30", "F-57", "F-49", "F-54b"],
         caveat: "⚠️ The one report of Mazda's recovery helping was read only as a search snippet. An owner who chose " +
             "the reinstall first tried more than a hundred times without success."
     },

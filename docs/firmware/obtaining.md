@@ -63,6 +63,34 @@ verify a copy no matter which short-lived link you got it from.
 
 <DownloadSources />
 
+### 70.00.335C and 352B {#335-and-352}
+
+Only the serial route uses these, and one of the two ways down from 70.00.367. This project holds neither.
+
+- **North America:** Mazda's server, as above: `cmu150_NA_70.00.335C_update.up` and
+  `cmu150_NA_70.00.352B_update.up`<SourceCite ids="D-01" />. No published hash was found for either; the source is the
+  manufacturer.
+- **Europe:** 335C has been seen at a reseller, and has a published MD5,
+  `4980D1E107A37209F4D7FE42803EFB3E`<SourceCite ids="D-26" />. No free source is known for either build.
+- **ADR:** nothing is known, not even whether the 352B file has the name one would expect.
+
+If you cannot get them, there is a [variant of the serial route that ends on 70.00.100](/procedure/serial#at-70-00-100) ⚠️, and
+the [mp3 method](/procedure/rebrand#id7-v2), which needs neither.
+
+## Where the tools come from {#the-tools}
+
+Take them from the place their author put them, and [check them](#check-a-file-in-your-own-browser) all the same.
+
+| File | Who needs it | From |
+| --- | --- | --- |
+| `MazdaToFiatV70AIO.zip` | Every route | [Ameridan's MediaFire](http://www.mediafire.com/file/zj0cp690a7x5rq1/MazdaToFiatV70AIO.zip/file)<SourceCite ids="B-01" /> |
+| `autorun_copy_to_usb.zip` (ID7) | Install ID7 from USB, then flash | [Ameridan's MediaFire](http://www.mediafire.com/file/0r6pzhongok9h0u/autorun_copy_to_usb.zip)<SourceCite ids="C2-25" /> |
+| `mzd-connect-1-root-main.zip` | The mp3 method | [Its GitHub page](https://github.com/mzd-evo/mzd-connect-1-root): *Code*, then *Download ZIP*<SourceCite ids="B-04" /> |
+| `ID7_Recovery_XX.zip` (ID7 v2) | The serial console, on 70.00.335 or 352 | [`XX.zip` on GitHub](https://github.com/Trevelopment/cmu-autorun/releases/download/1/XX.zip)<SourceCite ids="C2-22" />, the same file under another name |
+
+The first two reach MediaFire's page, where the real button is the one with the file's name and size. Anything else it
+offers is an advertisement.
+
 ## The hashes to check against
 
 Below are the checksums for **70.00.100A**, the [community target](/firmware/#v70-00-100a), one small

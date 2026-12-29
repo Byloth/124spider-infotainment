@@ -30,14 +30,11 @@ tested on the car. Ordered by how much they block the project. Source ids → `S
    on thinner evidence than another, say so on the page rather than quietly preferring the well-trodden
    one.
 
-4. **Can you flash 70.00.100 over Fiat 59.00.562/563 at all?**
-   Everyone assumes yes, but **no explicit first-hand success report was found** in anything we captured.
-   Bob T's replacement CMU on 59.00.563 was described as "not upgradable, as I understand it"; the 68wooley
-   guide only warns that the newer Fiat firmware "breaks CarPlay/AA compatibility" without saying whether
-   it blocks the flash or just the tweaks. Needs a confirmed report before the guide promises it.
+4. **Can you flash 70.00.100 over Fiat 59.00.562/563 at all?** ⚠️ Probably. There are five partial reports, and none names both
+   ends of the step. All five are on `/guide/eligibility`.
 
 5. ~~**Integrity check**~~ → **DONE 2026-08-24.**
-   - ✅ **Tweak scripts read by hand** — findings in PROCEDURE-DRAFT §4b and items 10b/10c. For
+   - ✅ **Tweak scripts read by hand** — findings in PROCEDURE-DRAFT §4b and items 10f/10g. For
      shell-script payloads this is the control that actually matters.
    - ✅ **VirusTotal hash lookup on all 28 files** (`research/VT-RESULTS-hashes.tsv`) and **upload +
      full analysis of the 13 that VT had never seen and that fit its size limits**
@@ -67,10 +64,9 @@ tested on the car. Ordered by how much they block the project. Source ids → `S
 ## B. High value — would materially change the guide
 
 6. **How far does the mp3 method really reach?**
-   Confirmed on 70.00.100 and 74.00.324/311. ⚠️ Single reports on 59.00.563 and 70.00.367. ⚠️ One 124 owner
-   **failed on 70.00.335** (unclear whether the payload didn't launch or the `tweaks.sh` version gate
-   stopped it). This determines whether the "point of no return" disclaimer stays absolute or becomes
-   conditional. The 59.x case is the one most needing a first-hand report.
+   Confirmed on 70.00.100 and 74.00.324. ⚠️ Two owners on Fiat v59 [F-11, B-04]; one each on 74.00.311 [F-19] and 70.00.367
+   [B-04]. ❓ On 70.00.335 one 124 owner opened the terminal, but the unit did not see the stick, and the saved thread ends
+   there [A-13]. No report on 352, 74.00.230 or the other v59 builds.
 
 7. **Does the mp3 method need the new hub for the USB keyboard?**
    madfiat used the new hub; whether the old hub's ports enumerate a keyboard is unknown; one owner with
@@ -91,9 +87,8 @@ tested on the car. Ordered by how much they block the project. Source ids → `S
    `passwd`, and `MazdaToFiatV70AIO/tweaks.sh`) is **byte-identical** to Ameridan's MediaFire originals,
    as is the 68wooley guide PDF (SHA256 `56a1ee28…`). The zips are a convenience bundle, unmodified.
 
-10a. ❓ **Serial pin polarity.** [F-51]/[E] say 2S = RX, 2T = TX; silverchris [F-62] says 2S = UART TX,
-    2T = UART RX. Almost certainly a CMU-side vs adapter-side naming difference, but the procedure must
-    say "if no output, swap" until someone checks on hardware.
+10a. ~~❓ **Serial pin polarity.**~~ → **ANSWERED.** Both sources agree. [F-51] names the pins from the adapter's side (RX to
+    2S, TX to 2T) and says in the text that the CMU transmits on 2S; [F-62] names them from the CMU's side (2S = TX).
 
 10b. **Build dates / SWI part numbers** are known for five NA builds only [F-62] (FIRMWARE-MATRIX §1a).
     The EU/ADR equivalents should be readable from `versions.ini.gz` inside the EU/ADR `.up` files held
@@ -110,9 +105,9 @@ tested on the car. Ordered by how much they block the project. Source ids → `S
 
 ## B-bis. Findings from the 2026-08-23 script review (new)
 
-10b. ~~**The unidentified `adb` binary in ID7 v2.**~~ → **IDENTIFIED.** It is Google's Android Debug Bridge for ARM Linux, and no
+10f. ~~**The unidentified `adb` binary in ID7 v2.**~~ → **IDENTIFIED.** It is Google's Android Debug Bridge for ARM Linux, and no
     active script starts it (PROCEDURE-DRAFT §4b). `/security/` says so.
-10c. ~~**ID7's SSH exposure is undocumented everywhere.**~~ → **PUBLISHED.** `/security/` says what ID7 leaves on the unit and
+10g. ~~**ID7's SSH exposure is undocumented everywhere.**~~ → **PUBLISHED.** `/security/` says what ID7 leaves on the unit and
     who could reach it, and gives both costs (ID7 and the mp3 method) without naming a winner. See PROCEDURE-DRAFT §4b.
 
 ## C. Documentation gaps to close by more research

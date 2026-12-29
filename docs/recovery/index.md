@@ -82,6 +82,28 @@ snippet<SourceCite ids="F-57" />. Another owner tried more than a hundred times 
 success<SourceCite ids="F-19" />, and a 124 owner with a correct checksum, sticks from 2 to 64 GB and a serial console gave
 up and bought another unit<SourceCite ids="F-63" />. **If the diagnostic screen opens again**, install the failsafe first. If it
 does not, this is [bench work](/recovery/brick).
+
+**If you have a [serial console](/procedure/serial#wire-it) attached**, two more things have worked, for one person each ⚠️.
+Neither was a 124:
+
+- **The log folder was full.** On the way from 70.00.367 to 352 one owner's update failed at 99 %, again and again. The
+  console said "No space left on device". Emptying one folder let the update finish<SourceCite ids="F-54b" />. The
+  command, as the post gives it:
+
+  ```sh
+  rm -rf ./tmp/mnt/data_persist/log/dumps/*
+  ```
+
+- **The two halves were from different versions**, on units up to v59, which still accept the login `root` with the
+  password `jci`. Somebody who repairs these units has "used this fix multiple times"<SourceCite ids="F-19" />. It leaves
+  a file on the unit, and an empty file called `jci-looptestin` on the stick, before the update is tried again:
+
+  ```sh
+  cd /mnt/data_persist/
+  touch checksum_result.txt
+  echo "C1" >> checksum_result.txt
+  ```
+
 → [catalogue entry](#system-failure-loop)
 
 ### "Failed to validate package certificate"

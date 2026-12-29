@@ -29,7 +29,7 @@ you start.
 ## Before you start
 
 **[Step 1](/procedure/prepare) must be finished.** Go through [its checklist](/procedure/prepare#before-you-flash) again in the
-car. Three things on it cannot be put right once the flash has started: the **original USB hub** is fitted, a **second
+car. Three things on it cannot be put right once the flash has started: the **original USB hub** is fitted, a **spare
 stick** with the same checked files is within reach, and the **battery charger** is connected. Have a phone or kitchen
 timer that is not this web page.
 
@@ -41,10 +41,11 @@ Most routes flash the same thing: the two-file [70.00.100A](/firmware/#v70-00-10
 | --- | --- | --- |
 | **Install ID7 from USB, then flash** | `…_70.00.100A_failsafe.up` + `…_70.00.100A_reinstall.up` | The two-file flash below |
 | **Flash first, then the mp3 method (or serial)** | The same two files | The two-file flash below |
-| **Serial console during the flash** | One `…_update.up` (70.00.335 or 352) + the `XX` folder | A single-file flash with a serial console attached, and one command pasted at the end |
-| **The mp3 method only** | Depends on the exact build | A downgrade on 70.00.367, possibly nothing at all on 74.x |
+| **Serial console during the flash** | One `…_update.up` (70.00.335 or 352) + the `XX` folder. If you chose to go down to 70.00.100: the two files above | A single-file flash with a serial console attached, and one command pasted at the end. Going down: the two-file flash below |
+| **The mp3 method only** | Depends on the exact build | On 70.00.367 a downgrade, if you choose one. On 74.x nothing |
 
-If yours is one of the last two, read [its block](#what-your-route-changes) now. If your car **already reads 70.00.100**,
+If yours is one of the last two, read [its block](#what-your-route-changes) now. Going **down** to 70.00.100 uses the same two
+files in the same order; [how sure that is](/recovery/downgrade#which-file-first). If your car **already reads 70.00.100**,
 there is nothing to flash: go on to [step 3](/procedure/rebrand).
 
 The files must match your car's market: `NA`, `EU` or `ADR` in the filename. An ADR car shows `4A` on its screen
@@ -89,8 +90,10 @@ remembers. If anything goes wrong from step 12 on, go straight to **[If the flas
 2. Press START **once, without touching either pedal**. That puts the car in ACC without starting the
    engine. Wait for the unit to boot *(2)*.
 3. Select **AM or FM radio** *(3)*.
-4. Hold **Music + Favorites + Mute** together for 2–5 seconds. The Diagnostic Test screen opens *(4)*.
-5. Enter **3**, then ENTER and CLEAR. Enter **2**, then ENTER, CLEAR and EXIT *(5–6)*. If you did this in
+4. Hold **Music + Favorites + Mute** together for 2–5 seconds. The Diagnostic Test screen opens *(4)*. All three are
+   on the console between the seats: the two buttons beside the big knob (the *commander*), and the small volume knob,
+   which mutes when pressed.
+5. Type with the touchscreen, or with the big knob. Enter **3**, then ENTER and CLEAR. Enter **2**, then ENTER, CLEAR and EXIT *(5–6)*. If you did this in
    step 1, it does no harm to do it again.
 
 ### Let the unit sleep
@@ -105,9 +108,8 @@ remembers. If anything goes wrong from step 12 on, go straight to **[If the flas
 ### Start the update
 
 8. Plug the stick into **one** USB port. Leave the other port and the SD slot empty *(9)*.
-9. A message briefly confirms that the stick has been recognised *(10)*. One 124 owner never saw it and
-   the update still found the stick<SourceCite ids="A-01" />. If the next steps show no packages, go back
-   and replug it.
+9. A message briefly confirms that the stick has been recognised *(10)*. It may not look like the picture in Mazda's
+   document<SourceCite ids="A-01" />. If the next steps show no packages, go back and replug it.
 10. Open the Diagnostic Test screen again (**Music + Favorites + Mute**), enter **99**, then ENTER
     *(11–12)*.
 11. Select **Search** *(13)*. **Do not go on unless both packages are listed**: *Fail Safe Package* and
@@ -196,9 +198,11 @@ Switching off is the step that turns this into a [black screen](/recovery/brick)
 1. **Press and release the clutch or brake now.** Restart your 20-minute timer and keep to it. Leave the
    charger connected.
 2. If the screen says "Preparing to update", or is simply black or white, **wait**. Mazda's document lists
-   those three screens before the bar, and says they take several minutes<SourceCite ids="F-49" />. Never
-   pull the stick while one of them, or the bar, is showing.
-3. If instead there is an error, or nothing was found, swap in the **second stick** you prepared in
+   those three screens before the bar, and says they take several minutes<SourceCite ids="F-49" />; an earlier
+   bulletin says about 2<SourceCite ids="F-50" />. Never pull the stick while one of them, or the bar, is showing.
+   No source says when to stop waiting. This site would give it one full turn of the timer, 20 minutes, and then try
+   the Diagnostic Test screen (point 4) **before** touching the stick ⚠️.
+3. If instead there is an error, or nothing was found, swap in the **spare stick** you prepared in
    [step 1](/procedure/prepare#a-second-stick).
 4. Open the Diagnostic Test screen (**Music + Favorites + Mute**), enter **99**, ENTER, then **Search**.
    Select the package that failed and **Install**.
@@ -330,11 +334,12 @@ this.
 
 What you flash, if anything, depends on the exact build<SourceCite ids="C2-17,F-19" />:
 
-- **70.00.367:** you can downgrade by USB to **70.00.352 or 335**, a single `update.up` for your market.
-  That puts you on the serial-console route, and the flash itself is the one in the
-  [serial route's sequence](/procedure/serial#on-70-00-335-or-352), with the console attached. If you would rather
-  use the mp3 method, it has one report of working on 70.00.367 itself<SourceCite ids="B-01" /> ⚠️. In
-  that case there is nothing to flash.
+- **70.00.367:** nothing to flash, if you try the mp3 method where you are: one report says that it
+  works<SourceCite ids="B-01" /> ⚠️. Or you can downgrade by USB:
+  - to **70.00.100**, with the two-file flash above, for the mp3 method there ⚠️ (or with a console attached, for
+    [ID7 at the end of that flash](/procedure/serial#at-70-00-100) ⚠️);
+  - to **70.00.352 or 335**, a single `update.up` for your market, with a console attached: the
+    [serial route's sequence](/procedure/serial#on-70-00-335-or-352).
 - **74.00.230:** a downgrade to v70 by USB has been done, but only on a unit out of the
   car<SourceCite ids="F-13,F-19" /> ⚠️. This site does not give a procedure for it.
 - **74.00.310 and later:** there is **no USB road back to v70**. The unit hides every lower version from

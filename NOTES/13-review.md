@@ -66,3 +66,14 @@ Journal of the decisions behind `TODOs/13-review.md` and its area files. Append 
 - **Now:** the date the page changed, the date of the edition and its commit, in the page itself.
 - **Considered:** replacing VitePress's own "Last updated" component through an alias. A layout slot does the same without
   depending on the name of an internal file.
+
+## 2026-12-29 — A reader without context went through the whole site
+
+- **Found, and corrected against the original posts:** two reported ways out of the "System failure" loop that the pages did not
+  have [F-54b, F-19]; the mp3 method called confirmed on 74.00.311, where the source cited only announced a try [C2-17] and
+  the one real report is on another Mazda [F-19]; the statement that 70.00.100 cannot be given ID7 again, against a post in
+  a thread the site cites [C2-11]; no page that said where the tools are; "second stick" with two meanings.
+- **Decided: failsafe first when going down to 70.00.100.** The sources disagree, and four places on the site gave four
+  answers. It is Mazda's order for these files, it has worked on the way down, and the other order has a known failure on the
+  way up. Labelled as a choice.
+- **Learned:** the gate was green throughout. It proves that a citation exists, not that it supports its sentence.

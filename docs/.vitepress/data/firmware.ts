@@ -360,7 +360,7 @@ export const FIRMWARE: readonly FirmwareVersion[] = [
                 method: "mp3",
                 available: "unknown",
                 confidence: "unknown",
-                note: "Confirmed on 74.00.311 and 324. Nobody names 230 itself."
+                note: "Confirmed on 74.00.324, and by one owner on 311. Nobody names 230 itself."
             }
         ],
         packaging: "single-file",
@@ -375,13 +375,20 @@ export const FIRMWARE: readonly FirmwareVersion[] = [
         carplay: YES,
         usbTweaksOutOfTheBox: NO,
         id7v1Survives: NO,
-        otherRoutes: [{ method: "mp3", available: true, confidence: "confirmed" }],
+        otherRoutes: [
+            {
+                method: "mp3",
+                available: true,
+                confidence: "single-report",
+                note: "One owner of another Mazda, on the European build. Nobody reports the rebranding tool there."
+            }
+        ],
         packaging: "single-file",
         pointOfNoReturn: 4,
         downgradeFloor: true,
         notes: "The downgrade floor rises here: from 74.00.310 upwards, USB cannot reach anything below " +
             "74.00.310.",
-        sourceIds: ["C2-17"]
+        sourceIds: ["C2-17", "F-19"]
     },
     {
         id: "74.00.324A",
@@ -463,7 +470,7 @@ export const DOWNGRADE_PATHS: readonly DowngradePath[] = [
         from: "70.00.335 / 352 / 367",
         to: "70.00.100 or 59.00.502+",
         method: "USB",
-        caveat: "Coming back down does NOT restore tweak access — the credentials are already gone.",
+        caveat: "Coming back down does NOT by itself restore tweak access: the credentials are already gone.",
         sourceIds: ["A-03", "F-54b", "F-21"]
     },
     {

@@ -13,7 +13,7 @@ import "./style.css";
 // which is chained (the default theme's runs first, then ours).
 //
 // Defining a `Layout` REPLACES the default one, so it only ever wraps it and fills a
-// slot. Slot names are listed in CLAUDE.md.
+// slot. Slot names are in VitePress's documentation.
 //
 export default {
     extends: DefaultTheme,

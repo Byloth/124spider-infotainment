@@ -77,7 +77,8 @@ lose, but do not do it to a working one.
 - **Screwdrivers**: a 10 mm socket, a Phillips, and a T20 Torx for the unit's case<SourceCite ids="F-03,F-19" />.
 - **A computer** with the programmer's software (version 1.18 is the one the write-ups use) and a hex editor.
 - **A USB stick** prepared as in [step 1](/procedure/prepare#the-usb-stick), with **only the reinstall file that matches the
-  failsafe you installed**. The updater takes the first reinstall file it finds, even if it is the wrong
+  failsafe you installed**. If your unit died during a single-file update (70.00.335 or later), no source settles which file
+  it needs ❓: one owner whose 335C update had failed got nowhere with three different images<SourceCite ids="F-19" />. The updater takes the first reinstall file it finds, even if it is the wrong
   version<SourceCite ids="F-19,F-27" />.
 
 ### Take the unit out

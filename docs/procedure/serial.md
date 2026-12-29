@@ -15,7 +15,7 @@ import TickSteps from "@theme/components/TickSteps.vue";
 
 This page is for two kinds of car. Every other reader can skip it.
 
-- **70.00.335 or 352:** ID7 can only be put back over a serial console, at the end of a flash. The whole sequence is
+- **70.00.335 or 352, or 367 going down:** ID7 can only be put back over a serial console, at the end of a flash. The whole sequence is
   [below](#on-70-00-335-or-352), in one piece.
 - **59.00.502 to 70.00.100, without ID7:** the serial console is the older way in. It still works<SourceCite ids="C2-08,C2-10" />,
   but it is much more work than the [mp3 method](/procedure/rebrand#mp3-method). Treat it as the
@@ -60,8 +60,9 @@ and check the connections with a multimeter before you power anything.
    **TX to pin 2T**, and **ground** to the unit's metal case, for example wedged under a slightly
    loosened case screw. Each wire goes about an inch into the connector<SourceCite ids="F-51" />.
 3. **Open the console**: the adapter's COM port, **115200 baud**, 8 data bits, no parity, 1 stop bit. Text
-   should scroll even with the car off. ❓ Two sources label the two pins the opposite way
-   round<SourceCite ids="F-51,F-62" />: if the console stays silent, swap RX and TX.
+   should scroll even with the car off. If the console stays silent, check
+   that RX and TX are not swapped: 2S is the pin the **unit** sends on, so it goes to the adapter's
+   RX<SourceCite ids="F-51,F-62" />.
 4. **Test the other direction.** Press Enter. The unit must answer with a **login prompt**. Text scrolling by only proves
    that the unit can talk to you. The prompt proves that it hears you, and everything below depends on
    that<SourceCite ids="C2-18" />.
@@ -72,13 +73,13 @@ and check the connections with a multimeter before you power anything.
 
 These builds have deleted ID7 and the serial passwords. The only window in which ID7 v2 can be put back is **the end of
 a flash, before the first restart**<SourceCite ids="C2-11,C2-14" />. So you re-flash 70.00.335 or 352 for your market, a
-single file, with the console attached. Going down to 70.00.100 does not reopen this door: the credentials are gone
-there too<SourceCite ids="A-03" />.
+single file, with the console attached. A flash to 70.00.100 has [the same window](#at-70-00-100), on less evidence.
 
 [Step 3](/procedure/rebrand#id7-v2) lists two lighter things to try first.
 
 **On the stick**, side by side at its root: `cmu150_<MARKET>_70.00.352B_update.up` (or `…_70.00.335C_update.up`) and the
-`XX` folder from `ID7_Recovery_XX.zip`<SourceCite ids="C2-09" />. **On a second stick**: the contents of
+`XX` folder from `ID7_Recovery_XX.zip`<SourceCite ids="C2-09" />. **On a spare stick**: exactly the
+same, because [step 2](/procedure/flash#before-the-bar) may need it. **On a third, the tool stick**: the contents of
 `MazdaToFiatV70AIO.zip`, for the test at the end.
 
 <TickSteps id="serial-v2">
@@ -100,7 +101,7 @@ there too<SourceCite ids="A-03" />.
 
 7. Error messages are expected<SourceCite ids="C2-09" />. After a minute, turn ACC off and on again, then finish the flash
    from [Finish](/procedure/flash#finish).
-8. **Test it before you close the dash.** Plug in the second stick, in ACC with the audio source on FM. The rebranding tool
+8. **Test it before you close the dash.** Plug in the tool stick, in ACC with the audio source on FM. The rebranding tool
    refuses your build without [its edit](/procedure/rebrand#id7-v2), but any dialog at all proves that ID7 runs.
 9. **If nothing appears**, keep the console open, try to log in as `cmu` with the password `jci`, and
    run<SourceCite ids="C2-09" />:
@@ -114,6 +115,25 @@ there too<SourceCite ids="A-03" />.
 </TickSteps>
 
 This has to be repeated after **every** later flash, because each one deletes ID7 v2 again<SourceCite ids="C2-11" />.
+
+### The same window at 70.00.100 ⚠️ {#at-70-00-100}
+
+Flashing down to 70.00.100 over USB does not bring the tweaks back by itself<SourceCite ids="A-03" />, and the ordinary
+serial login no longer works there either. But one experienced owner of another Mazda reports that **pasting the ID7
+command right after the 70.00.100 reinstall has finished, before the restart, "works and you can install tweaks
+afterwards"**<SourceCite ids="C2-11" />. One 124 owner whose car had been taken to 70.00.367 planned exactly this, and wrote
+later that the car was on 70.00.100 with the Fiat branding and USB access back<SourceCite ids="A-03" />. That post does not
+describe the steps.
+
+What speaks for it: this project holds the [70.00.100A files](/firmware/obtaining) for every market, with published hashes,
+while for 335 and 352 it holds none; and the rebranding tool runs there without an edit. What speaks against it: it is
+the [two-file flash](/procedure/flash#the-two-file-flash), with its dangerous stretch in the middle, and nobody has
+written it down step by step.
+
+The differences from the sequence above: the two 70.00.100A files instead of the `update.up`, with the `XX` folder beside
+them, installed
+[failsafe first](/recovery/downgrade#which-file-first), and the paste at the end of the **second** file. The report says "with
+the old ID7 files", which should be the ones described [below](#on-59-00-502-to-70-00-100), not the `ID7_Recovery_XX` pack.
 
 ## On 59.00.502 to 70.00.100: install ID7 {#on-59-00-502-to-70-00-100}
 
@@ -136,7 +156,8 @@ ticked<SourceCite ids="F-51" />. Use MZD-AIO with the computer offline: it often
    cp -r /mnt/sd*/XX/* /mnt/data_persist/dev/bin/; chmod +x /mnt/data_persist/dev/bin/autorun; /mnt/data_persist/dev/bin/autorun
    ```
 
-5. Remove the stick and switch off. **ID7 is now installed.** From here the rebranding tool runs from a plain USB stick,
+5. Remove the stick and switch off. Close the doors, lock the car, and leave it for a few minutes. One 124 owner's unit ignored
+   every stick until the car had been shut down like this<SourceCite ids="A-01" />. **ID7 is now installed.** From here the rebranding tool runs from a plain USB stick,
    as in [step 3](/procedure/rebrand#with-id7).
 6. When the tool has run, disconnect the three wires, slide the unit back, and refit the bolt and trim.
 

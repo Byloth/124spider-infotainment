@@ -41,7 +41,8 @@ Check these with the navigation SD card in, and your phone un-paired from any ea
    procedure adds that a fresh GPS fix may need a short drive of about 50 m at 15 km/h or
    more<SourceCite ids="F-49" />.
 6. **The Bluetooth name** your phone sees is **"124 Spider"**<SourceCite ids="A-01,B-01" />. Pair the
-   phone again.
+   phone again. ⚠️ Some owners still see an old "Mazda" entry beside it. It
+   is a leftover, and harmless.
 7. **CarPlay or Android Auto** starts when the phone is plugged into the hub's port with the **phone
    icon**<SourceCite ids="A-01" />, and appears under Applications.
 

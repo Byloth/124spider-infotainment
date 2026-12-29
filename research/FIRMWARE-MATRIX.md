@@ -50,23 +50,23 @@ working · **other route** = what is left if you have neither.
 | **56.00.521 / 56.00.530** | NA/EU/4A (+JP) | no | ✅ **yes** | n/a — **install ID7 v1 here** | — | **Factory firmware of MY2017 & early-2018 124/Abarth.** 530 = Abarth-branded boot animation. [B-01] |
 | 56.00.511/513 (Mazda) | all | no | ✅ yes | n/a | — | Mazda base of Fiat 56.00.521 |
 | 59.00.441–59.00.449 (Mazda) | all | no | ✅ yes | n/a | — | Last USB-tweakable Mazda builds [B-01, C2-10] |
-| **59.00.502** (Mazda, Jun-2017) | all | no | ❌ **no** | ✅ yes | serial ✅; mp3 ⚠️ | **★ POINT OF NO RETURN #1.** Patches the USB-autorun hole → side-loading dead. **Downgrade floor: nothing below this via USB.** [C2-10, C2-16] |
+| **59.00.502** (Mazda, Jun-2017) | all | no | ❌ **no** | ✅ yes | serial ✅; mp3: no report | **★ POINT OF NO RETURN #1.** Patches the USB-autorun hole → side-loading dead. **Downgrade floor: nothing below this via USB.** [C2-10, C2-16] |
 | 59.00.504/540/545/546 (Mazda) | NA/EU/4A | no | ❌ no | ✅ yes | serial ✅ | 545 is the target if you want the old AIO Android-Auto tweak |
-| **59.00.524** (**124-only**) | NA/EU/4A | no | ❌ no | ✅ (only if car was on 56 with ID7) | serial ✅; mp3 ⚠️ | Fiat equivalent of Mazda 59.00.502; on 124s built from ~Nov-2017 [B-01] |
-| **59.00.562 / 59.00.563** (**124-only**) | NA/EU/4A | no | ❌ no | ✅ (rare) | serial ✅ (assumed); **mp3 ⚠️ 1 report** on .563 | **Factory firmware of MY2019–2020 124s.** The "latest Fiat firmware" trap: no CarPlay, tweak-locked. Also arrives on replacement CMUs. [B-01, A-01] |
+| **59.00.524** (**124-only**) | NA/EU/4A | no | ❌ no | ✅ (only if car was on 56 with ID7) | serial ✅; mp3: no report | Fiat equivalent of Mazda 59.00.502; on 124s built from ~Nov-2017 [B-01] |
+| **59.00.562 / 59.00.563** (**124-only**) | NA/EU/4A | no | ❌ no | ✅ (rare) | serial ✅ (assumed); **mp3 ⚠️ 2 owners** on factory v59 [F-11, B-04] | **Factory firmware of MY2019–2020 124s.** The "latest Fiat firmware" trap: no CarPlay, tweak-locked. Also arrives on replacement CMUs. [B-01, A-01] |
 | 70.00.000A | EU beta | yes | — | — | — | First build with CP/AA code; never distributed |
 | **70.00.021A/B** | NA=**B**, EU/4A=**A** | ✅ **yes** (first public) | ❌ no | ✅ yes | serial ✅ | Hub is recognised from here up. Two-file. Reported buggiest v70. [E-06] |
 | **70.00.100A** | NA/EU/4A | ✅ yes | ❌ no | ✅ **yes** | serial ✅; **mp3 ✅** | **★ THE COMMUNITY TARGET.** Last v70 where ID7 v1 works and where `MazdaToFiatV70AIO` installs **unmodified** (its script accepts only `70.00.xxx` with ext ≤100). Last two-file build for the 124 path. [B-01, A-01, A-02] |
 | 70.00.110 | JP | yes | — | — | — | JP only (Matsukone) |
 | 70.00.120 | NA | yes | — | — | — | Echo fix; via Mazda repair contractor only, never released |
 | 70.00.130 / 137 / 150A | NA/EU/4A | yes | ❌ no | ❓ unknown | — | Interim builds; **no data in any source about tweak status** ❓ |
-| **70.00.335C** | NA/EU/4A | yes | ❌ no | ❌ **NO** | **ID7v2-at-install** ✅ (serial during the flash); mp3 ⚠️ (one 124 owner failed) | **★★ POINT OF NO RETURN #2.** Runs `neutralizeid7` + forced `passwdupdate`: deletes ID7 v1 *and* any pre-installed "v2", removes the serial credentials. First **single-file** `update.up`. Fixes BT echo. [C2-11, C2-14] |
-| 70.00.352B | NA/EU/4A | yes | ❌ no | ❌ no | **ID7v2-at-install ✅** (last version where it works); mp3 ⚠️ | Same neutralize as 335. MazdaToFiat needs the `_VER_EXT -le 360` edit [A-08]. |
+| **70.00.335C** | NA/EU/4A | yes | ❌ no | ❌ **NO** | **ID7v2-at-install** ✅ (serial during the flash); mp3 ❓ (one 124 owner opened the terminal, the unit did not see the stick) [A-13] | **★★ POINT OF NO RETURN #2.** Runs `neutralizeid7` + forced `passwdupdate`: deletes ID7 v1 *and* any pre-installed "v2", removes the serial credentials. First **single-file** `update.up`. Fixes BT echo. [C2-11, C2-14] |
+| 70.00.352B | NA/EU/4A | yes | ❌ no | ❌ no | **ID7v2-at-install ✅** (last version where it works); mp3: no report | Same neutralize as 335. MazdaToFiat needs the `_VER_EXT -le 360` edit [A-08]. |
 | **70.00.367A** | NA/EU/4A | yes | ❌ no | ❌ no | **serial ✗, ID7v2 ✗**; escape = downgrade to 352/335 ✅; mp3 ⚠️ 1 report (2026-04) | **★★★ POINT OF NO RETURN #3.** Serial login credentials gone entirely; updates are **signed** so repacking is infeasible [C2-14]; the container format and cert chain are documented in [F-62] — all `.up` files were signed from the start, what .367 removed is the credentials, and no signed package that re-adds them exists. Last v70. |
-| 74.00.230A | NA/EU/4A | yes | ❌ no | ❌ no | ID7v2 ✗; **mp3 ✅** | First v74. Downgradable to v70 by USB (bench-tested) [F-19] |
-| 74.00.311A / 74.00.310 | NA/EU/4A | yes | ❌ no | ❌ no | mp3 ✅ | **★ Downgrade floor rises: from ≥74.00.310 USB cannot go below 74.00.310** [C2-17] |
+| 74.00.230A | NA/EU/4A | yes | ❌ no | ❌ no | ID7v2 ✗; mp3: no report on this build | First v74. Downgradable to v70 by USB (bench-tested) [F-19] |
+| 74.00.311A / 74.00.310 | NA/EU/4A | yes | ❌ no | ❌ no | mp3 ⚠️ 1 report, 311A EU on another Mazda [F-19] | **★ Downgrade floor rises: from ≥74.00.310 USB cannot go below 74.00.310** [C2-17] |
 | **74.00.324A** | NA/EU/4A | yes | ❌ no | ❌ no | **mp3 ✅** (confirmed on 124s) | **The final MZD-Connect-1 firmware** (2022-11). ~50 fixes over v70. MazdaToFiat needs 3 line edits + AIO `run.sh` edit [B-01, C2-17] |
-| 74.00.331 | NA/EU/4A | yes | ❌ no | ❌ no | mp3 ✅ but **may disable wireless CarPlay** | "AIO tweaks only recommended for 74.00.324 and lower" [B-01] |
+| 74.00.331 | NA/EU/4A | yes | ❌ no | ❌ no | mp3 ⚠️ but **may disable wireless CarPlay** | "AIO tweaks only recommended for 74.00.324 and lower" [B-01] |
 
 **No Fiat firmware above 59 exists.** FCA never released a v70+ or any CarPlay build for the 124;
 the only Fiat move was a NA 59.00.5xx update. There is therefore **no "back to stock Fiat" path**. [B-01]
@@ -110,7 +110,7 @@ inside the `.up` files held locally — see OPEN-QUESTIONS).
 | From | To | Method | Caveats |
 |---|---|---|---|
 | 70.00.021/100 | 59.00.545 / 59.00.502 | USB, same procedure | ❓ file order disputed: some did failsafe-first (upgrade order) successfully; an old guide says reinstall-first for downgrades. One owner ended with **OS 59.00.502 + Fail-Safe 70.00.100A** — it ran, but it is an undefined state. |
-| 70.00.335/352/367 | 70.00.100 / 59.00.502+ | USB | **Being back on 70.00.100 does NOT restore USB tweaking** — the credentials are gone. [A-03] |
+| 70.00.335/352/367 | 70.00.100 / 59.00.502+ | USB | **Being back on 70.00.100 does NOT restore USB tweaking** — the credentials are gone. [A-03] ⚠️ Pasting ID7 over serial at the end of that flash does, by one report [C2-11 p17] |
 | 70.00.367 | 70.00.352 | USB | The documented escape for 367; 352 can then take ID7v2-at-install. |
 | 74.00.230 | 70.x / 59.00.502+ | USB | bench-tested [F-19] |
 | 74.00.310/311/324 | anything < 74.00.310 | **NOT by USB** | Only by SPI-NOR surgery (write a 70.00.100 failsafe dump + boot-select 0x00). [F-19] The failsafe is a self-contained kernel + initramfs in SPI-NOR `mtd7` @0x0E0000; the bootstrap loads IBC2 (`mtd3` @0x040000) and runs it when the first byte of boot-select (`mtd1` @0x010000) is `0x00`. [F-62] |
@@ -125,7 +125,7 @@ band, up and down by USB; across a wall, only with an SPI flash programmer.
 1. **59.00.502 / any Fiat 59.00.5xx** — USB side-loading is gone. If ID7 was never installed while the car
    was on 56.x, you need the serial console or (since 2025) the mp3 method to ever run a tweak stick again.
    **You cannot go back below this version.**
-2. **70.00.335 / 352** — the update actively deletes ID7 and the serial credentials. Only route: serial
+2. **70.00.335 / 352** — the update actively deletes ID7 and the serial credentials. The classic route: serial
    console attached *during* the flash, ID7v2 commands pasted before the first reboot — and repeated after
    *every* subsequent flash.
 3. **70.00.367** — serial login itself is dead; ID7/ID7v2 impossible. Escape = downgrade to 352/335 and do
@@ -143,8 +143,9 @@ terminal, driven with a USB keyboard) runs `tweaks.sh` / `run.sh` **without ID7 
 Evidence status:
 
 - **70.00.100** ✅ confirmed by several 124 owners
-- **74.00.324 / 74.00.311** ✅ confirmed (needs 3 `tweaks.sh` line edits + 1 `run.sh` edit)
-- **59.00.563** ⚠️ one report that it opens the shell on factory Fiat 59
+- **74.00.324** ✅ confirmed by 124 owners (needs 3 `tweaks.sh` line edits + 1 `run.sh` edit)
+- **74.00.311** ⚠️ one owner of another Mazda, European build [F-19 p9]. The post in [C2-17] only announces a try
+- **Fiat v59** ⚠️ two owners [F-11, B-04]
 - **70.00.367** ⚠️ one report (2026-04) of tweaks applied
 - **70.00.335** ⚠️ one 124 owner **could not** get it to run (cause not isolated: `tweaks.sh` version gate vs
   the payload itself)
@@ -165,7 +166,7 @@ guidance must state both the classic rule and this nuance, with the confidence l
 | Personal settings, favourites, sound settings | ❌ (re-enter) | Record them first; any re-flash resets to factory |
 | Android Auto "Exit" icon still Mazda | ❌ | AA package is signed; "hasn't been figured out" |
 | Touchscreen inside official Android Auto | ❌ | Disabled by Mazda design (CarPlay touch works when stationary) |
-| Wireless CarPlay | ❌ | Needs ≥74.00.200 **and** different CMU hardware — not achievable on this unit |
+| Wireless CarPlay | ❓ | Not from Mazda. Clone hubs offer it; which firmware they need is disputed ([B-16] against [E-45], [E-48]) |
 
 All the ✅ rows require tweak access (ID7 beforehand, serial, or the mp3 method). Gracenote also resets to
 v8 after the v70 flash and can be re-applied.

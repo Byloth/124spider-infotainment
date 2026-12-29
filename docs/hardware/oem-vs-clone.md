@@ -78,7 +78,7 @@ enough<SourceCite ids="E-45,E-48" />. Nobody has settled it on a 124.
 
 If a hub does need 74.x, that is a real cost for a 124. From 74.00.310 there is no USB road back to v70,
 and the Fiat rebranding tool needs script edits to run there. Since 2025 the mp3 method has reopened
-tweak access on 74.00.324 and 311, where owners have confirmed it. [Points of no return](/firmware/points-of-no-return#pnr-4)
+tweak access on 74.00.324, where owners have confirmed it. [Points of no return](/firmware/points-of-no-return#pnr-4)
 has the details. The v70 route this site describes is built around 70.00.100A.
 
 ## What this site recommends

@@ -164,7 +164,8 @@ describe("the summaries to take to the car", () =>
             const label = ROUTE_LABELS[route as keyof typeof ROUTE_LABELS];
             const block = page.split("```").find((b) => b.trim().startsWith(`Route: ${label}`));
             const advice = adviceFor(car({ version: version, market: "NA" })) as RouteAdvice;
-            const way = advice.ways.at(-1)!;
+            // The block describes the documented way; where that is not the only one, it is the single-file flash.
+            const way = advice.ways.find((w) => w.flash === "single-file") ?? advice.ways.at(-1)!;
 
             expect(block, label).toBeDefined();
             for (const { filename } of way.files)

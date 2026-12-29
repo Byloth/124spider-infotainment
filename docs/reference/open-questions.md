@@ -29,7 +29,8 @@ unit<SourceCite ids="A-12" />. The stick is the usual suspect, and it was new. N
 ### Is there a way out of the 2 % loop? ❓
 
 One 124 owner tried every size of stick and a serial console, and bought another unit<SourceCite ids="F-63" />. One
-second-hand report says that Mazda's recovery worked for somebody<SourceCite ids="F-57" />.
+second-hand report says that Mazda's recovery worked for somebody<SourceCite ids="F-57" />. Two people got out over a serial
+console, on other Mazdas, each in a different way<SourceCite ids="F-54b,F-19" />.
 [What is known](/recovery/#system-failure-loop)
 
 ### Can 70.00.100 be flashed straight over Fiat 59.00.562 or 563? ⚠️
@@ -39,8 +40,8 @@ Probably. There are five partial reports, and none names both ends of the step.
 
 ### How far does the mp3 method reach? ❓
 
-It is confirmed on 70.00.100, 74.00.311 and 324, and two owners have used it on factory v59. There is one report on
-70.00.367 and an unfinished one on 70.00.335. Nobody has written about 352, 74.00.230 or the other v59 builds.
+It is confirmed on 70.00.100 and 74.00.324, and two owners have used it on factory v59. There is one report on
+74.00.311, one on 70.00.367, and an unfinished one on 70.00.335. Nobody has written about 352, 74.00.230 or the other v59 builds.
 [Build by build](/firmware/points-of-no-return#what-2025-changed-—-and-what-it-did-not)
 
 ### Does the original USB hub drive a keyboard? ⚠️
@@ -50,7 +51,7 @@ Two owners used the method before fitting the new hub, going by their own wordin
 
 ### Which file goes first when going back a version? ❓
 
-Both orders have worked. [What is known](/recovery/downgrade#❓-which-file-first-unresolved)
+Both orders have worked. This site uses failsafe first, by reasoning. [What is known](/recovery/downgrade#which-file-first)
 
 ### Which firmware do wireless hubs need? ❓
 
@@ -59,8 +60,6 @@ One experienced author says 74.00.200 or later; sellers and some owners say any 
 
 ## Smaller ones
 
-- **Serial wiring:** two sources name the two pins the opposite way round. Almost certainly one names them from the unit's
-  side and one from the adapter's. The page says to swap them if nothing appears.
 - **70.00.110 to 150:** no source says how tweaks behave on these builds.
 - **An automatic's selector:** nobody says whether it leaves P once the battery is disconnected. The page has you select N
   first.

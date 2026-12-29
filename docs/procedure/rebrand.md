@@ -29,8 +29,8 @@ One package does the whole job: **`MazdaToFiatV70AIO.zip`**, by the 124 owners 6
 is a single-purpose build of the MZD-AIO tweak installer with the Fiat and Abarth material added:
 animations, interface wording, the CarPlay icon, the Bluetooth name, and the North American Fiat
 navigation folder<SourceCite ids="B-01" />. The upstream MZD-AIO project has none of that, and it is not
-a substitute. Where to get the package and its hash is on
-[obtaining and verifying the files](/firmware/obtaining).
+a substitute. Where to get the package is on
+[obtaining and verifying the files](/firmware/obtaining#the-tools).
 
 Navigation is broken because Mazda's firmware checks the car's VIN before it loads the map data, and a
 124's VIN does not pass. The package replaces Mazda's navigation engine folder with Fiat's<SourceCite ids="B-01" />.
@@ -105,7 +105,10 @@ itself<SourceCite ids="B-01,B-05" />.
    questions above.
 6. When it says *"YOU CAN REMOVE THE USB DRIVE NOW"*, remove the stick.
 
-**If nothing appears**, ID7 did not survive or never took. That is the failure step 1 warned about.
+**If nothing appears**, do three things before you give up on ID7. Check that the stick is in the upper port. Try another
+stick. Then switch off, close the doors, lock the car, leave it for a few minutes and start again: that alone made ID7 run
+for one 124 owner<SourceCite ids="A-01" />. If it still does nothing, ID7 did not survive or never took. That is the
+failure step 1 warned about.
 Owners in that position have used the serial console<SourceCite ids="A-01,B-05" />. Since 2025 the mp3
 method is the lighter alternative (the next block describes both).
 
@@ -124,7 +127,9 @@ The method needs a USB keyboard in the second port. ⚠️ Owners have used it w
 by their own wording<SourceCite ids="A-13,B-04" />, but nobody says so outright. The owner who wrote it up had the
 **new** hub. If you have not done it yet, [test the keyboard](/procedure/prepare#test-the-keyboard) first.
 
-If the keyboard does nothing, you may have to fit the new hub (step 4) before this step. That does not
+If the keyboard does nothing, fitting the new hub (step 4) before this step may help ⚠️. It is no guarantee: on one 124
+with the new hub, on 74.00.324, the entries USB 1 and USB 2 were greyed out and the method could not
+start<SourceCite ids="B-04" />. Fitting it early does not
 break Mazda's order of operations, because this step does not update the firmware. But any *future*
 firmware update needs the original hub back in first.
 :::
@@ -203,7 +208,9 @@ anyway. It worked for the owner who reported it. Nobody has tested it more widel
    there<SourceCite ids="A-13" />. On 352 nobody has reported trying. The script needs the edit above.
 2. **Downgrade to 70.00.100 by USB, then the mp3 method there**, with the script as it is. ⚠️ Each half has been done.
    Nobody reports both on one car.
-3. **The [serial console](/procedure/serial#on-70-00-335-or-352).** It is the documented way, and the most invasive.
+3. **The [serial console](/procedure/serial#on-70-00-335-or-352).** It is the documented way, and the most invasive. With the
+   console attached there is also a [variant that ends on 70.00.100](/procedure/serial#at-70-00-100) ⚠️, for which this
+   project holds the files.
 
 ID7 v2 is wiped by every later flash, so after any future update the serial console and step 2's paste
 come back. If the dialogs never appear, the paste did not take. [The serial page](/procedure/serial#on-70-00-335-or-352)

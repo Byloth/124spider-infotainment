@@ -99,7 +99,7 @@ The details, with sources, are in `research/FIRMWARE-MATRIX.md`.
   market's files are a brick risk.
 - **The failsafe goes first, then the reinstall.** Losing power between the two is how units die.
 - **From 70.00.335 on, ID7 is deleted and the serial passwords with it.** From 70.00.367 the serial console is closed for good.
-  The *mp3 method* of 2025 runs the tweaks with neither: confirmed on 70.00.100 and on 74.00.311 and 324, thin elsewhere.
+  The *mp3 method* of 2025 runs the tweaks with neither: confirmed on 70.00.100 and 74.00.324, thin elsewhere.
   Always state both, with how sure each is.
 - **"The latest Fiat firmware" is a trap**: 59.00.562 and 563 are reported to break the compatibility.
 - **Mazda's server still gives out the North American files** (`s3.amazonaws.com/tsd.mazdausa.com/MAZDA_CONNECT/<file>`), and

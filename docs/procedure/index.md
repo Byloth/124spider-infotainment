@@ -30,8 +30,8 @@ Version information**). If you do not know your version yet, or are not sure whe
 
 | Route | Your car is on | Where tweak access comes from | What is different about it |
 | --- | --- | --- | --- |
-| **Install ID7 from USB, then flash** | 56.00.521 / 530 (any build below 59.00.502) — or up to 70.00.130 with ID7 *genuinely* installed | ID7, installed from a USB stick *before* the flash | The simplest path, and only open at the very start |
-| **Flash first, then the mp3 method (or serial)** | 59.00.502–70.00.130 without ID7 — including Fiat's 59.00.524 / 562 / 563 | The mp3 method after the flash; or a serial console | Side-loading is already closed; you regain access once on 70.00.100A |
+| **Install ID7 from USB, then flash** | 56.00.521 / 530 (any build below 59.00.502) — or up to 70.00.150 with ID7 *genuinely* installed | ID7, installed from a USB stick *before* the flash | The simplest path, and only open at the very start |
+| **Flash first, then the mp3 method (or serial)** | 59.00.502–70.00.150 without ID7 — including Fiat's 59.00.524 / 562 / 563 | The mp3 method after the flash; or a serial console | Side-loading is already closed; you regain access once on 70.00.100A |
 | **Serial console during the flash** | 70.00.335 / 352 | ID7 v2, pasted over a serial console before the first reboot | Needs a serial adapter and the dashboard apart, and has to be repeated after every flash |
 | **The mp3 method only** | 70.00.367 / 74.x | The mp3 method: on 74.x the only reported way in; on 367 a downgrade reopens serial too | The evidence is thin outside a couple of builds |
 
@@ -65,7 +65,7 @@ factory 59.00.563 with the new hub still to come<SourceCite ids="B-04" />. Neith
 ## Your route through the five steps
 
 Each block below is one route, laid out step by step. If you used the [route wizard](/guide/route), your
-route is marked and the others are dimmed — but every block stays fully readable, so you can see what the
+route is marked and every other block stays fully readable, so you can see what the
 other routes do and why yours is different.
 
 <RouteBranch :routes="['id7-from-usb']">
@@ -80,7 +80,7 @@ other routes do and why yours is different.
 4. **[Install the hardware](/procedure/hardware).**
 5. **[Verify](/procedure/verify).**
 
-If you are on a build from 59.00.502 up to 70.00.130 and are *certain* ID7 is already installed, skip the
+If you are on a build from 59.00.502 up to 70.00.150 and are *certain* ID7 is already installed, skip the
 install in step 1 — the rest is the same. If you are not certain, you are on the next route instead:
 assuming ID7 is there when it is not only shows up *after* the flash, when the branding and navigation are
 already gone.
@@ -125,16 +125,16 @@ the mp3 method there ⚠️. [Step 3](/procedure/rebrand#id7-v2) sets out how mu
 1. **[Prepare](/procedure/prepare)** — plus the mp3-method payload and a USB keyboard.
 2. **[Flash](/procedure/flash)** — on this route, whether you flash at all, and to what, depends on your
    exact build:
-   - **70.00.367:** a USB downgrade to 70.00.352 or 335 is documented, after which the serial route's
-     ID7 v2 at install becomes possible again ([points of no return #3](/firmware/points-of-no-return#pnr-3)).
+   - **70.00.367:** a USB downgrade to 70.00.100, or to 352 or 335, is documented. The serial route's
+     ID7 at the end of a flash then becomes possible again ([points of no return #3](/firmware/points-of-no-return#pnr-3)).
    - **74.00.230:** a downgrade to v70 by USB has been done, but only on a unit out of the
      car<SourceCite ids="F-13,F-19" /> ⚠️.
    - **74.00.310 and later:** there is **no USB road back to v70**<SourceCite ids="C2-17,F-19" />
      ([points of no return #4](/firmware/points-of-no-return#pnr-4)). You stay where you are, and on
      74.00.324 the rebranding tool needs a few script edits, which step 3 explains.
 3. **[Restore branding and navigation](/procedure/rebrand)** using the **mp3 method**. Serial login is gone from
-   these builds. The method is confirmed on 74.00.324 / 311; on 70.00.367 it rests on a single
-   report ⚠️<SourceCite ids="C2-17,B-01" />, and the downgrade above is the alternative.
+   these builds. The method is confirmed on 74.00.324; on 74.00.311 and on 70.00.367 it rests on a single
+   report each ⚠️<SourceCite ids="C2-17,B-01" />, and the downgrade above is the alternative.
 4. **[Install the hardware](/procedure/hardware).**
 5. **[Verify](/procedure/verify).**
 
@@ -150,9 +150,9 @@ worth knowing before you pick between two options that both work.
 <RouteComparison />
 
 Where both are open to you, the trade runs in both directions. ID7 has years of use behind
-it<SourceCite ids="B-05,B-06" /> and works where it works; what it costs is a permanent remote-access
-service. The mp3 method costs nothing afterwards, but it is new: confirmed on 70.00.100 and 74.00.324 /
-311<SourceCite ids="A-13,B-04" />, and thinly documented elsewhere.
+it<SourceCite ids="B-05,B-06" /> and works where it works; what it costs is a way into the car that
+stays there. The mp3 method costs nothing afterwards, but it is new: confirmed on 70.00.100 and
+74.00.324<SourceCite ids="A-13,B-04" />, and thinly documented elsewhere.
 This site does not choose for you — [the security section](/security/) sets out both columns in full.
 
 ::: danger Do not let a dealer touch the CMU

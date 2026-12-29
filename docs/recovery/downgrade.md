@@ -13,14 +13,14 @@ import DowngradeWalls from "@theme/components/diagrams/DowngradeWalls.vue";
 
 ::: danger Coming back down does not give back what you lost
 Flashing an older version moves the firmware. It does **not** restore tweak access. Once a unit has been
-on 70.00.335 or later, the ID7 files and the serial credentials are gone, and going back to 70.00.100
+on 70.00.335 or later, the ID7 files and the serial credentials are gone, and going back to 70.00.100 by USB alone
 leaves them gone. A 124 owner whose dealer had flashed 70.00.367 downgraded to 70.00.100 and still could
 not run a tweak stick<SourceCite ids="A-03,F-21" />.
 
 Being on 70.00.100 again is not the same as never having left it. **There is a way through, though.** Seventeen days later
 the same owner wrote: *"Finally I solved the problem, I have firmware 70.00.100 and all the Fiat rebrabding, plus USB
-access for tweaks."*<SourceCite ids="A-03" /> The post does not say how. Going by the plan agreed in the thread, it was ID7 over
-a serial console ⚠️. It is the only full recovery of a 124 from a dealer-flashed 367 this project has found.
+access for tweaks."*<SourceCite ids="A-03" /> The post does not say how. Going by the plan the owner had agreed on, it was ID7 over
+a serial console, pasted [at the end of the flash to 70.00.100](/procedure/serial#at-70-00-100) ⚠️<SourceCite ids="C2-11" />. It is the only full recovery of a 124 from a dealer-flashed 367 this project has found.
 :::
 
 ::: warning Nothing here has been tested on a car by this project
@@ -30,9 +30,9 @@ where the sources disagree it says that instead of picking a side.
 
 ## What a downgrade is
 
-A downgrade is the same USB flash as an upgrade, with an older package on the stick. Mazda's procedure, the
-order of the two files for a two-file version and the pedal rule all apply unchanged, so follow
-[step 2](/procedure/flash) with the older files<SourceCite ids="F-20,F-24" />. The region rule applies
+A downgrade is the same USB flash as an upgrade, with an older package on the stick. Mazda's procedure and the pedal rule
+apply unchanged, so follow [step 2](/procedure/flash) with the older files<SourceCite ids="F-20,F-24" />. For a two-file
+version the order of the files is [disputed](#which-file-first); this site keeps step 2's. The region rule applies
 too: the files must match your market.
 
 What it does **not** need is serial access. That only matters for tweaking afterwards. In Tristan-cx5's
@@ -77,15 +77,18 @@ the one nobody has reported doing:
 
 This is the most common reason. Mazda's dealer system holds only the newest firmware<SourceCite ids="A-03,F-13" />,
 and 70.00.367 is the build where [serial login stops working altogether](/firmware/points-of-no-return#pnr-3).
-There are three ways out, and they cost different things:
+There are four ways out, and they cost different things:
 
 - **Down to 70.00.352 by USB, then ID7 v2 over serial during that flash.** This is the documented
   pre-2025 escape<SourceCite ids="F-21,F-54b" />. It needs the unit out of the dash and a serial adapter
-  wired to it. [Step 3 has the procedure](/procedure/rebrand#id7-v2).
+  wired to it. [The serial page has the procedure](/procedure/serial#on-70-00-335-or-352).
 - **Stay on 70.00.367 and use the mp3 method.** No downgrade and no serial. ⚠️ On 367 this rests on a
   single report, from April 2026<SourceCite ids="B-04" />. [Step 3](/procedure/rebrand#mp3-only).
 - **Down to 70.00.100 by USB, then the mp3 method there.** The mp3 method is confirmed on 70.00.100, and
   the downgrade is documented. ⚠️ No report found combines the two on one car.
+- **Down to 70.00.100 with the console attached, and ID7 pasted at the end of that flash.** ⚠️ One experienced owner of
+  another Mazda says it works<SourceCite ids="C2-11" />, and it is probably how the 124 above was recovered.
+  [The serial page](/procedure/serial#at-70-00-100) has what is known.
 
 The sources do not support declaring one of these the right choice. The first is the oldest and best
 documented, and the most invasive. The second is the least work and the least evidenced.
@@ -93,8 +96,9 @@ documented, and the most invasive. The second is the least work and the least ev
 ### Your car is on 74.00.310 or later
 
 Before 2025 the only way to get the branding and navigation back meant getting back to v70, and from
-74.00.310 that needs a programmer. The mp3 method now runs `MazdaToFiatV70AIO` on 74.00.324 and 74.00.311
-with a few script edits<SourceCite ids="B-04" />, so the trip back is no longer needed for that.
+74.00.310 that needs a programmer. The mp3 method now runs `MazdaToFiatV70AIO` on 74.00.324
+with a few script edits<SourceCite ids="B-04" />, so the trip back is no longer needed for that. ⚠️ On 74.00.311 one owner
+of another Mazda reports the method working<SourceCite ids="F-19" />; nobody has reported the rebranding tool there.
 [Step 3](/procedure/rebrand#mp3-only) has the edits.
 
 ### For touchscreen Android Auto
@@ -104,7 +108,7 @@ On v70, Android Auto has no touchscreen, by Mazda's design. One 124 owner went b
 trade gives up official CarPlay and Android Auto through the hub, and 59.00.502 is itself a point of no
 return for USB tweaking.
 
-## ❓ Which file first: unresolved
+## ❓ Which file first: unresolved {#which-file-first}
 
 The question only arises when the target is a two-file version, 70.00.100 or older. From 70.00.335
 there is a single update package, with no failsafe file<SourceCite ids="F-49,F-24" />, so 367 → 352 has
@@ -125,8 +129,10 @@ only its own, so the two can end up from different versions. One owner, trying t
 downgrade, was stuck for a while with **OS 59.00.502 and failsafe 70.00.100A**. The unit ran, but that is a
 combination nobody designed or tested<SourceCite ids="A-05,F-27" />.
 
-Both orders have worked, and neither has a controlled comparison behind it. This site does not recommend
-one. Whichever you use, check afterwards that both versions on the About screen match, as
+Both orders have worked, and neither has a controlled comparison behind it. **For 70.00.100 this site uses failsafe first**,
+as in step 2, on the wizard and on the card. That is a choice, not a finding ⚠️. It is the order Mazda prescribes for
+these two files, it has worked on the way down, and the other order has a known way to fail on the way up: the
+[loop at about 2 %](/recovery/#system-failure-loop). Whichever you use, check afterwards that both versions on the About screen match, as
 [step 5](/procedure/verify) describes.
 
 ## ⚠️ The CarPlay hub and older firmware

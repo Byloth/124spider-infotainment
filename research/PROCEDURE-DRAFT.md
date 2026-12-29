@@ -105,8 +105,11 @@ gloss on it.
 8. Verify: ABOUT → VERSION should read `70.00.100 EU N` (or your region). The boot animation is now Mazda,
    the Bluetooth name is "Mazda", and **navigation shows only a compass** — all expected at this stage.
 
-**If it fails** (Mazda's own recovery): IG OFF → wait for black screen → remove stick → pull the **ROOM
-fuse for 1 minute** → refit → ACC → the update screen reappears → re-insert the stick. [F-49]
+**If it fails**, look at the screen first. **No progress bar yet** (certificate error, no package listed): do **not** switch
+off. Pedal, spare stick, try again; at least ten owners switched off in this state and ended with a black screen [F-19, F-22,
+F-23, F-37, F-40]. **The bar had appeared**, then the screen froze or went white: Mazda's recovery, which Mazda limits to this
+case [F-50]: IG OFF → wait for black screen → remove stick → pull the **ROOM fuse for 1 minute** → refit → ACC → the update
+screen reappears → re-insert the stick [F-49]. The flash page has the full text.
 
 ---
 
@@ -275,7 +278,7 @@ minutes (the CMU sleep cycle); flaky CP/AA is usually the cable.
 | Symptom | Cause | Fix |
 |---|---|---|
 | **Black screen, radio still plays, knob/touch dead** (after the failsafe) | Power lost between failsafe and reinstall | The classic brick. Not recoverable from the seat: SPI-NOR programmer (CH341A + SOIC16 clip, **3.3 V**, or RPi + flashrom), write `0x00` at offset `0x010000` (boot-select, `mtd1`) → the bootstrap runs IBC2 and boots the failsafe image from `mtd7` @0x0E0000 [F-62] → feed it the reinstall `.up`. Kit < €50. Dealers only replace the CMU (~€1000–1500 new, €190–600 used). |
-| "Install Not Successful: System Failure" loop at ~2 % | Reinstall attempted before the failsafe; or corrupt file; or bad stick; or tweaks still installed | ROOM-fuse retry (§3); another/smaller/older stick; verify hashes; remove the nav SD |
+| "Install Not Successful: System Failure" loop at ~2 % | Reinstall attempted before the failsafe; or corrupt file; or bad stick; or tweaks still installed | another/smaller/older stick; Mazda's ROOM-fuse recovery only if the bar had appeared (§3); over a serial console, emptying `data_persist/log/dumps` [F-54b]; verify hashes; remove the nav SD |
 | "Failed to validate package certificate" | Antivirus altered the download, partial file, bad stick, or **the new hub fitted before the update** | Re-download with AV off, verify hash, refit the old hub |
 | Stuck at 19–21 % | Unreliable stick | Branded FAT32 stick |
 | Stick not listed / not recognised | exFAT/NTFS/Mac format, USB 3.0, >16 GB, faulty car USB port — or you are ≥59.00.502 looking for older versions (hidden by design) | Re-format on Windows; try an old 2 GB USB 2.0 |

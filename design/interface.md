@@ -57,7 +57,7 @@ The brand red is for links, buttons and danger. Good news is green. No meaning i
 - `.tag` (`good`, `warn`, `danger`) is the one small label. Do not name a class `warning` or `danger` on its own: the
   theme's blocks use those names.
 
-**[Decided]** **No decorative motion** (INT-9). Three short transitions exist. Reduced motion is respected.
+**[Decided]** **No decorative motion** (INT-9). Only colours and borders change, in a quarter of a second. Reduced motion is respected.
 
 ## 5. Writing a component
 

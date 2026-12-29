@@ -129,8 +129,8 @@ Read the two columns together. Neither of them is the safe one.
 | | ID7 | The mp3 method |
 | --- | --- | --- |
 | In use since | 2017–2019<SourceCite ids="B-05,B-06" /> | 2024–2025<SourceCite ids="B-04,F-56" /> |
-| Confirmed working on | every version where it can be installed at all | 70.00.100 and 74.00.324 / 74.00.311<SourceCite ids="A-13,B-04" /> |
-| Thin evidence | — | ⚠️ single reports on 59.00.563<SourceCite ids="F-11" /> and 70.00.367 |
+| Confirmed working on | every version where it can be installed at all | 70.00.100 and 74.00.324<SourceCite ids="A-13,B-04" /> |
+| Thin evidence | — | ⚠️ two owners on Fiat v59<SourceCite ids="F-11,B-04" />, one each on 74.00.311<SourceCite ids="F-19" /> and 70.00.367 |
 | Open report | — | ⚠️ on 70.00.335 one 124 owner opened the terminal, but the unit did not see the stick<SourceCite ids="A-13" /> |
 | Needs | a USB stick, or a serial adapter and the dashboard apart | a USB stick and a USB keyboard |
 | Leaves behind | three root accounts, open SSH settings, an open firewall, until removed | nothing |
@@ -138,8 +138,8 @@ Read the two columns together. Neither of them is the safe one.
 <RouteComparison />
 
 The trade is real in both directions. ID7 has years of use behind it, on many cars. What it costs is a way into
-the car that stays there. The mp3 method costs nothing afterwards, but it is newer, and outside 70.00.100 and the
-74.x builds it rests on single reports.
+the car that stays there. The mp3 method costs nothing afterwards, but it is newer, and outside 70.00.100 and
+74.00.324 it rests on one or two reports each.
 
 This site does not choose for you. What it will not do is let you choose believing that the two differ only in
 convenience, which is how every guide we found puts it.
@@ -159,7 +159,7 @@ There is one detection, on the PDF guide by 68wooley, by one scanner out of 65. 
 active. [What it led to](/reference/changelog#august-2026) was worse than a false alarm.
 
 ::: danger What a clean scan does not mean
-**{{ UNSCANNABLE.length }} of the firmware images cannot be scanned by anyone, ever.** They run from
+**{{ UNSCANNABLE.length }} of the files, firmware images and bundles of them, cannot be scanned by anyone, ever.** They run from
 883 MB to 2.3 GB, and VirusTotal's analysis cap is around 650 MB — by hash, by upload and by URL alike.
 For those files the only evidence available is that their hashes match the ones the community published,
 which tells you the file was not modified in transit. It does not tell you anything about what is inside.

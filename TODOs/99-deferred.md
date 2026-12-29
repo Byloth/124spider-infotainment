@@ -28,8 +28,8 @@ not one for now.
 
 ## Hosting the firmware
 
-- [ ] The site hosts nothing. Mazda's server covers North America. For Europe and ADR, every public folder this community had is
-      dead or empty, and transfer limits on 2.3 GB files stop readers before a takedown does. If this is ever reopened, a
+- [ ] The site hosts nothing. Mazda's server covers North America. For Europe and ADR the one source still alive is a pair of
+      Google Drive bundles shared on 124spider.org; every other public folder is dead or empty, and transfer limits on 2.3 GB files stop readers before a takedown does. If this is ever reopened, a
       torrent is the one kind of mirror that does not depend on a host. Whatever is chosen is one row in `links.ts`.
 
 ## Smaller things

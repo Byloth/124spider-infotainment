@@ -2,6 +2,10 @@
 
 > **Parked.** Not to be started before the site is finished and the task about the maintainer's car has begun
 > ([`TODOs/99-deferred.md`](../TODOs/99-deferred.md)). The six points of section 11 are to be settled before any code.
+>
+> **Section 2.1 is out of date.** It describes ID7 as it was understood in August 2026. The corrected reading of the scripts is in
+> `research/PROCEDURE-DRAFT.md` §4b: no command injection into a signed tool, no second `sshd` started, no
+> self-reinstalling watchdog in what runs, and `adb` identified. Reread §4b before using anything in section 2.
 
 **Status: design document. No code exists yet.** Written 2026-08-25, from the repository's own research
 and a line-by-line read of the two held payloads (`downloads/tweaks/ID7_Recovery_XX.zip`,
@@ -100,7 +104,7 @@ Verified by reading the held payload (`mzd-connect-1-root-main.zip`, SHA256 `956
 
 Evidence status (FIRMWARE-MATRIX §4 nuance — keep the confidence markers intact):
 
-- **70.00.100** ✅ confirmed by several 124 owners · **74.00.324 / 311 / 230** ✅ confirmed (124s included)
+- **70.00.100** ✅ confirmed by several 124 owners · **74.00.324** ✅ confirmed (124s included) · **74.00.311** ⚠️ one report
 - **59.00.563** ⚠️ one report · **70.00.367** ⚠️ one report (2026-04) · **70.00.335** ⚠️ one failure
 - **74.00.331** ⚠️ mp3 works but tweaking may break wireless CarPlay; AIO recommended only ≤ 74.00.324
 

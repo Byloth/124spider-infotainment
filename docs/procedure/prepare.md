@@ -43,8 +43,8 @@ What you need depends on your route:
 | --- | --- | --- |
 | **Install ID7 from USB, then flash** | `cmu150_<REGION>_70.00.100A_failsafe.up` and `…_70.00.100A_reinstall.up` | `autorun_copy_to_usb.zip` (ID7, installed [on this page](#install-id7-now)) and `MazdaToFiatV70AIO.zip` |
 | **Flash first, then the mp3 method (or serial)** | The same two files | The `mzd-connect-1-root` payload, or ID7's recovery scripts for serial, and `MazdaToFiatV70AIO.zip` |
-| **Serial console during the flash** | **One** file: `cmu150_<REGION>_70.00.352B_update.up` or `…_70.00.335C_update.up` | `ID7_Recovery_XX.zip` (ID7 v2) and `MazdaToFiatV70AIO.zip` |
-| **The mp3 method only** | None, unless you downgrade from 70.00.367. Then the same single file as the row above | The `mzd-connect-1-root` payload and `MazdaToFiatV70AIO.zip` |
+| **Serial console during the flash** | **One** file: `cmu150_<REGION>_70.00.352B_update.up` or `…_70.00.335C_update.up`. For the two ways that go down to 70.00.100 instead: the 70.00.100A pair | `ID7_Recovery_XX.zip` (ID7 v2) and `MazdaToFiatV70AIO.zip` |
+| **The mp3 method only** | None, unless you downgrade from 70.00.367: the single file of the row above, or the 70.00.100A pair | The `mzd-connect-1-root` payload and `MazdaToFiatV70AIO.zip` |
 
 `MazdaToFiatV70AIO.zip` is what puts the Fiat or Abarth branding and the navigation back in step 3. Every
 route needs it.
@@ -52,7 +52,7 @@ route needs it.
 ⚠️ **This project holds no copy and no SHA-256 of 70.00.335C or 70.00.352B.** What is known: Mazda's own server
 still offers both for North America. For Europe, 335C has a published
 MD5, `4980D1E107A37209F4D7FE42803EFB3E`<SourceCite ids="D-26" />. For ADR nothing has been verified, not even
-the name of the 352B file. See [obtaining the files](/firmware/obtaining).
+the name of the 352B file. See [obtaining the files](/firmware/obtaining#335-and-352).
 
 `<REGION>` must match your car's market: `NA`, `EU` or `ADR`. An ADR car shows `4A` on its screen, but the
 files say `ADR`. [Regions and file naming](/firmware/regions) explains it. No source documents this upgrade for
@@ -112,7 +112,7 @@ write. The details are on [obtaining and verifying the files](/firmware/obtainin
 
 ### A second stick {#a-second-stick}
 
-**Prepare two sticks, not one.** The second should be a different make or model, holding the same files,
+**Prepare two sticks, not one.** The second, the **spare**, should be a different make or model, holding the same files,
 formatted and tested the same way, with the hashes checked on the stick itself. Have it in the car.
 
 If the first stick fails after the failsafe is in, you cannot walk back to the computer: switching the car
@@ -142,7 +142,7 @@ itself is the exception.** If you are on the ID7 route, do not uninstall it: it 
 procedure depends on<SourceCite ids="B-05" />.
 
 **Clear the stored fault codes.** Open the diagnostic screen (hold **Music + Mute + Favorites**), then
-**3** → ENTER / CLEAR, and **2** → ENTER. Mazda's procedure does this before updating<SourceCite ids="F-49,F-47" />.
+**3** → ENTER, CLEAR, and **2** → ENTER, CLEAR, EXIT. Mazda's procedure does this before updating<SourceCite ids="F-49,F-47" />.
 
 **Connect the battery charger, and switch off every electrical load.** Mazda's bulletin names the
 blower, the rear defogger and the interior lamps, and asks for the charger to "stabilize voltage
@@ -205,7 +205,8 @@ with published passwords, which stay on the unit.
 2. Switch Bluetooth off on every paired phone, unplug any USB cables and remove the navigation SD card.
    If a phone is still connected the unit keeps looking for it, which delayed one install by several
    minutes<SourceCite ids="A-01" />.
-3. Plug in the stick. Press START **once, without touching the pedals**, to reach accessory mode (ACC).
+3. Plug the stick into the **upper** USB port: one owner's ID7 stick was not read in the lower
+   one<SourceCite ids="A-01" />. Press START **once, without touching the pedals**, to reach accessory mode (ACC).
 4. Set the audio source to **FM**<SourceCite ids="A-01" />.
 5. Wait. After a few minutes (up to 5–10) a dialog titled **"Tweaks Selection for AUTORUN"** appears,
    reading "Choose Installation Method", with **Install / Uninstall / Skip**. Choose **Install**.
@@ -228,7 +229,7 @@ doubt. The installer is written to handle a second run (that is the "update" dia
 costs a few minutes.
 :::
 
-If you are on a build between 59.00.502 and 70.00.130 and are *certain* ID7 is already on the unit, there
+If you are on a build between 59.00.502 and 70.00.150 and are *certain* ID7 is already on the unit, there
 is nothing to install. If you are not certain, you are on the next route.
 
 </RouteBranch>
@@ -246,8 +247,9 @@ menus**<SourceCite ids="C2-17" />. If they do, you know the hub drives it.
 
 If nothing moves, that proves little: the test comes from an owner on v74, and your firmware may behave
 differently. ⚠️ Owners have used the method before fitting the new hub, going by their own
-wording<SourceCite ids="A-13,B-04" />. If the keyboard stays dead in step 3 too, the way round it is to fit the new hub
-first ([step 4](/procedure/hardware)) and come back.
+wording<SourceCite ids="A-13,B-04" />. If the keyboard stays dead in step 3 too, fitting the new hub first
+([step 4](/procedure/hardware)) and coming back may get round it. It is not certain ❓: on one 124 with the **new** hub, on
+74.00.324, the entries USB 1 and USB 2 were greyed out and the method could not start<SourceCite ids="B-04" />.
 
 If you plan to use the serial console instead, you also need a USB-to-serial adapter and
 access to the unit's serial pins, which means taking the dashboard apart.

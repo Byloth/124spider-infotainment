@@ -43,10 +43,11 @@ different number in each market, but reports say any of them fits any car<Source
 
 | Market | Hub | Cable set |
 | --- | --- | --- |
-| **North America** | `TK78-66-9U0C` (now `-9U0E`) | `C922-V6-605A`, or both together as kit `0000-8F-Z34` |
-| **Europe and UK** | `TK78-66-9U0C` (now `-9U0E`) | `C830-V6-60Z` |
-| **ADR** | `TK78-66-9U0C` (now `-9U0E`) | `C924-V6-605` |
+| **North America** | `TK78-66-9U0C` (now `-9U0E` ❓) | `C922-V6-605A`, or both together as kit `0000-8F-Z34` |
+| **Europe and UK** | `TK78-66-9U0C` (now `-9U0E` ❓) | `C830-V6-60Z` |
+| **ADR** | `TK78-66-9U0C` (now `-9U0E` ❓) | `C924-V6-605` |
 
+❓ Mazda's catalogues give `-9U0E` as the replacement; nobody has reported fitting one to a 124.
 [Part numbers](/hardware/part-numbers) has the sources, the prices seen and where to buy.
 
 The **3-inch display** of the base Classica is not compatible. The kit needs the 7-inch screen<SourceCite ids="A-01,B-01" />.

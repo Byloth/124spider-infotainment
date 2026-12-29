@@ -27,7 +27,7 @@ The card leaves out the reasons, the sources and the doubtful cases. Do not use 
 
 <p class="fill">Market: NA / EU / ADR <span>Version before:</span> <span>Date:</span></p>
 
-**Before.** ☐ charger on, bonnet open ☐ **original** USB hub fitted ☐ stick 1 and stick 2, hashes checked on both
+**Before.** ☐ charger on, bonnet open ☐ **original** USB hub fitted ☐ the stick and the spare, hashes checked on both
 ☐ phones un-paired, SD card out, nothing plugged in ☐ ROOM fuse found: **F26**, engine compartment ☐ a timer that is not
 this phone ☐ an hour with nobody needing the car
 
@@ -55,7 +55,7 @@ this phone ☐ an hour with nobody needing the car
 <div class="stop">
 
 **It stops, and no bar has appeared: DO NOT SWITCH OFF.** Pedal now, then every 20 minutes. Black or white screen, or
-"Preparing to update": wait, stick in. Error, or no package listed: **stick 2**, Music + Favorites + Mute, 99, Search, the
+"Preparing to update": wait up to 20 minutes, stick in, then try 99 again. Error, or no package listed: **the spare stick**, Music + Favorites + Mute, 99, Search, the
 same package, Install. Still no: stay powered while somebody else prepares another stick.
 
 **The bar appeared, then froze or went white.** A pause of several minutes is normal. After that, Mazda's recovery: ignition
@@ -75,20 +75,20 @@ starts again.
 
 <p class="fill">Market: NA / EU / ADR <span>Version before:</span> <span>Date:</span></p>
 
-**Before.** ☐ everything on the other card's list ☐ stick 1: the `update.up` **and** the `XX` folder ☐ stick 2: the same,
-checked ☐ stick 3: the rebranding tool ☐ console wired; **Enter brings up a login prompt** ☐ the command below is ready to
+**Before.** ☐ everything on the other card's list ☐ the stick: `update.up` **and** the `XX` folder ☐ the spare: the same,
+checked ☐ the tool stick ☐ console wired; **Enter brings up a login prompt** ☐ the command below is ready to
 paste
 
 | Step | Do |
 | --- | --- |
 | 3 | START once, **no pedal**. Radio on AM or FM. Hold **Music + Favorites + Mute**. 3, ENTER, CLEAR. 2, ENTER, CLEAR, EXIT |
 | | Ignition off: START twice, no pedal. Doors shut, lock, keys 5 m away, 3 minutes. Unlock, START once, no pedal |
-| | Stick 1 in. Music + Favorites + Mute. **99**, ENTER, **Search**. *Update Package* listed? If not, switch off: nothing has changed yet |
+| | Stick in. Music + Favorites + Mute. **99**, ENTER, **Search**. *Update Package* listed? If not, switch off: nothing has changed yet |
 | 4 | **PEDAL.** *Update Package*, Update. From here, **do not switch off** |
 | 5 | **PEDAL every 20 minutes** until the update is complete and the console stops |
 | 6 | Enter in the console. **Before any restart**, paste the command. Errors are expected. Wait 1 minute |
-| 7 | ACC off and on. Then stick out, lock, keys 5 m away, 3 minutes. Unlock, START once |
-| 8 | Stick 3 in, radio on FM. **Any dialog at all means ID7 is in** |
+| 7 | ACC off and on. Ignition off, stick out. Lock, keys 5 m away, 3 minutes. Unlock, START once. About shows 70.00.**335** or **352** |
+| 8 | Tool stick in, radio on FM. **Any dialog at all means ID7 is in** |
 | 9 | No dialog: in the console, log in as `cmu`, password `jci`, and run `sh /mnt/data_persist/dev/bin/autorun` |
 | 10 | Only when a dialog has appeared: disconnect the wires, refit the unit |
 
@@ -105,7 +105,7 @@ cp -r /mnt/sd*/XX/* /mnt/data_persist/dev/bin/; chmod +x /mnt/data_persist/dev/b
 <div class="stop">
 
 **It stops, and no bar has appeared: DO NOT SWITCH OFF.** Pedal now, then every 20 minutes. Black or white screen, or
-"Preparing to update": wait, stick in. Error, or no package listed: **stick 2**, Music + Favorites + Mute, 99, Search,
+"Preparing to update": wait up to 20 minutes, stick in, then try 99 again. Error, or no package listed: **the spare stick**, Music + Favorites + Mute, 99, Search,
 Update. Still no: stay powered while somebody else prepares another stick.
 
 **The bar appeared, then froze or went white.** A pause of several minutes is normal. After that, Mazda's recovery: ignition

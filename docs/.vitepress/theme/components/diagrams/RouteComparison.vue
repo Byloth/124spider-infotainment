@@ -19,7 +19,7 @@
         },
         {
             name: "The mp3 method",
-            when: "Confirmed on 70.00.100, 74.00.311 and 324",
+            when: "Confirmed on 70.00.100 and 74.00.324",
             leaves: ["Nothing. One session only"],
             stays: false
         }
