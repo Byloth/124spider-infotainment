@@ -155,7 +155,7 @@ svg
 
 .dot
 {
-    fill: var(--vp-c-text-3);
+    fill: var(--vp-c-text-2);
 
     &.wall { fill: var(--vp-c-danger-1); }
     &.target { fill: var(--vp-c-brand-1); }

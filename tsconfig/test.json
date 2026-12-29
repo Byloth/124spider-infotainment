@@ -28,6 +28,7 @@
     // declaration emit, and `_base.json` sets `noEmit`).
     "../docs/.vitepress/data/**/*",
     "../docs/.vitepress/logic/**/*",
+    "../docs/.vitepress/build/**/*",
 
     // `tests/diagrams.test.ts` and `tests/components.test.ts` render components to check they follow
     // the data, so the whole component tree has to be visible to this project.

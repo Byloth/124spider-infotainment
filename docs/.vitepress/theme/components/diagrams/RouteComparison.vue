@@ -150,7 +150,7 @@ svg
 
 .leaves-label
 {
-    fill: var(--vp-c-text-3);
+    fill: var(--vp-c-text-2);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: .06em;

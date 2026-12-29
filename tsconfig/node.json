@@ -5,5 +5,11 @@
     "tsBuildInfoFile": "../node_modules/.tmp/tsconfig.node.tsbuildinfo",
     "types": ["node"]
   },
-  "include": ["../docs/.vitepress/config.mts"]
+  "include": [
+    "../docs/.vitepress/config.mts",
+
+    // What the configuration runs at build time, and the data it reads. Neither touches the browser.
+    "../docs/.vitepress/build/**/*",
+    "../docs/.vitepress/data/**/*"
+  ]
 }

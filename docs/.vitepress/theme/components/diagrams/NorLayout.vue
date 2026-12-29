@@ -162,7 +162,7 @@ svg { display: block; width: 100%; height: auto; }
 
 .part-offset
 {
-    fill: var(--vp-c-text-3);
+    fill: var(--vp-c-text-2);
     font-family: var(--vp-font-family-mono);
     font-size: 10px;
     text-anchor: middle;

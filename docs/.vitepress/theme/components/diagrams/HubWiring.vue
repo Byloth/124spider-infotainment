@@ -160,7 +160,7 @@ svg { display: block; width: 100%; height: auto; }
 
 .stage
 {
-    fill: var(--vp-c-text-3);
+    fill: var(--vp-c-text-2);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: .08em;

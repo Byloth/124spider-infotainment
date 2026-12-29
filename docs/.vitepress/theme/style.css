@@ -55,11 +55,12 @@
     --vp-c-brand-3: #b3150a;
     --vp-c-brand-soft: rgba(140, 16, 7, 0.14);
 
-    /* The stock theme aliases "tip" to the brand colour; keep that relationship. */
-    --vp-c-tip-1: var(--vp-c-brand-1);
-    --vp-c-tip-2: var(--vp-c-brand-2);
-    --vp-c-tip-3: var(--vp-c-brand-3);
-    --vp-c-tip-soft: var(--vp-c-brand-soft);
+    /* The stock theme aliases "tip" to the brand colour. Here the brand is red, and red is what a danger box
+       looks like: a verified file must not appear in one. Good news is green. */
+    --vp-c-tip-1: var(--vp-c-green-1);
+    --vp-c-tip-2: var(--vp-c-green-2);
+    --vp-c-tip-3: var(--vp-c-green-3);
+    --vp-c-tip-soft: var(--vp-c-green-soft);
 }
 
 .dark
@@ -100,12 +101,14 @@
        echo the mark itself — the scorpion red and the connectivity cyan. */
     --logo-glow-1: #d11a1f;
     --logo-glow-2: #0fbfd6;
+    /* The logo's cyan reads at 2.2:1 as text on white. This is the same hue, dark enough to read. */
+    --logo-text-2: #0a7a8a;
 
     --vp-home-hero-name-color: transparent;
     --vp-home-hero-name-background: -webkit-linear-gradient(
         120deg,
         var(--logo-glow-1) 55%,
-        var(--logo-glow-2) 75%
+        var(--logo-text-2) 75%
     );
 
     --vp-home-hero-image-background-image: linear-gradient(
@@ -115,6 +118,8 @@
     );
     --vp-home-hero-image-filter: blur(44px);
 }
+
+.dark { --logo-text-2: var(--logo-glow-2); }
 
 @media (min-width: 640px)
 {
@@ -159,4 +164,211 @@
     position: sticky;
     left: 0;
     max-width: 100%;
+}
+
+/* -------------------------------------------------------------------------------------------------- *
+ *  Navigation
+ *
+ *  Seven sections and the search need 1136px. The stock theme shows the full bar from 768px, so on a
+ *  tablet, or on a phone held sideways, the page scrolled and the last items could not be reached. Below
+ *  1152px the menu button stays.
+ * -------------------------------------------------------------------------------------------------- */
+
+@media (min-width: 768px) and (max-width: 1151px)
+{
+    .VPNav .VPNavBar .VPNavBarMenu,
+    .VPNav .VPNavBar .VPNavBarExtra { display: none; }
+    .VPNav .VPNavBar .VPNavBarHamburger { display: flex; }
+    .VPNav .VPNavScreen { display: block; }
+}
+
+/* -------------------------------------------------------------------------------------------------- *
+ *  Form controls
+ * -------------------------------------------------------------------------------------------------- */
+
+.vp-doc { accent-color: var(--vp-c-brand-3); }
+
+.vp-doc :is(input, select, button, summary):focus-visible
+{
+    outline: 2px solid var(--vp-c-brand-1);
+    outline-offset: 2px;
+}
+
+.vp-doc :is(input, select, button):disabled { cursor: not-allowed; opacity: .6; }
+
+.visually-hidden
+{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* -------------------------------------------------------------------------------------------------- *
+ *  Tables
+ *
+ *  `.data-table` is the look shared by the tables that components render; the ones written in Markdown
+ *  already have the theme's. `.stack` is the behaviour shared by all of them: on a phone each row becomes a
+ *  card, and each cell is preceded by the name of its column, taken from `data-label`. Scrolling sideways
+ *  hid the last column, which is usually the one with the answer, with nothing to show that it was there.
+ *
+ *  Markdown tables get the class, the labels and the ARIA roles from `build/markdown-tables.ts`. The roles
+ *  matter: a table laid out as blocks is no longer a table to a screen reader unless it says so.
+ * -------------------------------------------------------------------------------------------------- */
+
+.vp-doc .data-table
+{
+    display: table;
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.vp-doc .data-table :is(tr, th, td) { border: 0; background-color: transparent; }
+
+.vp-doc .data-table :is(th, td)
+{
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--vp-c-divider);
+    text-align: left;
+    vertical-align: top;
+}
+
+.vp-doc .data-table th { background-color: var(--vp-c-bg-soft); color: var(--vp-c-text-1); font-weight: 600; }
+
+@media (max-width: 639px)
+{
+    .vp-doc table.stack,
+    .vp-doc table.stack :is(tbody, tr, td) { display: block; width: auto; }
+
+    .vp-doc table.stack { overflow: visible; }
+
+    .vp-doc table.stack thead
+    {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .vp-doc table.stack tr
+    {
+        padding: 12px 0;
+        border: 0;
+        border-top: 1px solid var(--vp-c-divider);
+        background-color: transparent;
+    }
+
+    /* The second row of a version or a part belongs to the first. */
+    .vp-doc table.stack tr + tr:has(> [colspan]) { padding-top: 0; border-top: 0; }
+
+    .vp-doc table.stack td { min-width: 0; padding: 2px 0; border: 0; overflow-wrap: anywhere; }
+    .vp-doc table.stack td:first-child { font-weight: 600; }
+    .vp-doc table.stack td[colspan] { font-weight: 400; }
+
+    .vp-doc table.stack td[data-label]::before
+    {
+        content: attr(data-label) ": ";
+        color: var(--vp-c-text-2);
+        font-weight: 600;
+    }
+}
+
+/* A 32-character hash is wider than its column by a few pixels: let it break rather than push the table out. */
+.vp-doc td code { overflow-wrap: anywhere; }
+
+.table-controls
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.table-controls > label { font-size: 14px; font-weight: 600; }
+
+.table-controls :is(input[type="search"], select)
+{
+    padding: 6px 10px;
+
+    border: 1px solid var(--vp-c-border);
+    border-radius: 8px;
+
+    background-color: var(--vp-c-bg);
+    color: var(--vp-c-text-1);
+    /* Below 16px, iOS zooms the page when the field is touched. */
+    font-size: 16px;
+}
+
+.table-controls .count { margin-left: auto; color: var(--vp-c-text-2); font-size: 14px; }
+
+.vp-doc .table-note { margin: 12px 0 0; color: var(--vp-c-text-2); font-size: 14px; line-height: 22px; }
+
+/* A status in words. The colour only repeats what the word says. */
+.vp-doc .tag
+{
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 8px;
+    border-radius: 12px;
+
+    background-color: var(--vp-c-default-soft);
+    color: var(--vp-c-text-2);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+    white-space: nowrap;
+}
+
+.vp-doc .tag.good { background-color: var(--vp-c-tip-soft); color: var(--vp-c-tip-1); }
+.vp-doc .tag.warn { background-color: var(--vp-c-warning-soft); color: var(--vp-c-warning-1); }
+.vp-doc .tag.danger { background-color: var(--vp-c-danger-soft); color: var(--vp-c-danger-1); }
+
+/* -------------------------------------------------------------------------------------------------- *
+ *  Citations inside coloured boxes: the grey that reads on the page does not read on yellow or pink.
+ * -------------------------------------------------------------------------------------------------- */
+
+.vp-doc .custom-block .cite :is(a, .sep) { color: var(--vp-c-text-1); }
+
+/* -------------------------------------------------------------------------------------------------- *
+ *  Paper
+ *
+ *  The procedure tells owners to have it printed in the car. What only works on a screen goes; what warns
+ *  keeps its box; nothing that belongs together is split; long commands wrap instead of being cut.
+ *  `theme/index.ts` opens every closed entry before printing.
+ * -------------------------------------------------------------------------------------------------- */
+
+@media print
+{
+    .VPNav, .VPLocalNav, .VPSidebar, .VPDocAside, .VPDocFooter .prev-next, .VPFooter,
+    .flash-timer, .route-wizard, .hash-verifier, .version-decoder, .table-controls,
+    .vp-doc button, .vp-doc .header-anchor { display: none !important; }
+
+    .VPContent, .VPDoc, .VPDoc .container, .VPDoc .content, .VPDoc .content-container
+    {
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .vp-doc { font-size: 11pt; }
+    .vp-doc :is(p, li) { line-height: 1.45; orphans: 3; widows: 3; }
+
+    .vp-doc .custom-block { border: 1.5pt solid #000 !important; background: none !important; }
+    .vp-doc .custom-block.danger { border-width: 3pt !important; }
+
+    .vp-doc :is(li, tr, .custom-block, figure, .route-branch, .failure, pre) { break-inside: avoid; }
+    .vp-doc :is(h1, h2, h3, h4) { break-after: avoid; }
+
+    .vp-doc :is(pre, code) { overflow: visible !important; white-space: pre-wrap !important; overflow-wrap: anywhere; }
+
+    /* An address nobody can click has to be readable. */
+    .vp-doc a[href^="http"]::after { content: " <" attr(href) ">"; font-size: 9pt; overflow-wrap: anywhere; }
 }

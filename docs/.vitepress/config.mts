@@ -1,5 +1,7 @@
 import { defineConfig } from "vitepress";
 
+import { stackTables } from "./build/markdown-tables";
+
 // Deployed to GitHub Pages as a project site at https://byloth.github.io/124spider-infotainment/,
 // published by .github/workflows/publish.yml on every push to master. As a project site it lives under
 // a sub-path, so `base` is '/124spider-infotainment/' — VitePress rewrites every markdown link with it;
@@ -38,6 +40,8 @@ export default defineConfig({
         ["meta", { name: "theme-color", content: "#8c1007" }],
         ["meta", { name: "author", content: "Matteo Bilotta" }]
     ],
+
+    markdown: { config: stackTables },
 
     themeConfig: {
         search: {

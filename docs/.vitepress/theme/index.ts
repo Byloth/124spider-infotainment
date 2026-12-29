@@ -18,6 +18,24 @@ export default {
     extends: DefaultTheme,
     // Pages import the components they use from their own `<script lang="ts" setup>` block, even the ones
     // that are everywhere: it keeps each page's bundle to what it shows.
-    Layout: () => h(DefaultTheme.Layout, null, { "layout-bottom": () => h(PedalBar) })
+    Layout: () => h(DefaultTheme.Layout, null, { "layout-bottom": () => h(PedalBar) }),
+
+    enhanceApp: () =>
+    {
+        if (typeof window === "undefined") { return; }
+
+        // A closed entry prints as its title only, which for the failure catalogue means a list of faults without a
+        // single fix. The ones opened here are closed again afterwards.
+        let opened: HTMLDetailsElement[] = [];
+        window.addEventListener("beforeprint", () =>
+        {
+            opened = [...document.querySelectorAll<HTMLDetailsElement>(".vp-doc details:not([open])")];
+            for (const entry of opened) { entry.open = true; }
+        });
+        window.addEventListener("afterprint", () =>
+        {
+            for (const entry of opened) { entry.open = false; }
+        });
+    }
 
 } satisfies Theme;
