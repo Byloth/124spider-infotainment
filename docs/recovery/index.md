@@ -78,7 +78,8 @@ old, small or USB 2.0 one<SourceCite ids="F-31" />. Recheck the hashes on
 got through by repeating **Mazda's own recovery**, which uses the ROOM fuse (F26 on a 124) and is quoted in
 full on [step 2](/procedure/flash#after-the-bar). ⚠️ This project has read that report only as a search
 snippet<SourceCite ids="F-57" />. Another owner tried more than a hundred times without
-success<SourceCite ids="F-19" />. **If the diagnostic screen opens again**, install the failsafe first. If it
+success<SourceCite ids="F-19" />, and a 124 owner with a correct checksum, sticks from 2 to 64 GB and a serial console gave
+up and bought another unit<SourceCite ids="F-63" />. **If the diagnostic screen opens again**, install the failsafe first. If it
 does not, this is [bench work](/recovery/brick).
 → [catalogue entry](#system-failure-loop)
 

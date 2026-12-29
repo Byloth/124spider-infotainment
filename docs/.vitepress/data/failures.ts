@@ -74,7 +74,7 @@ export const FAILURES: readonly Failure[] = [
         phase: "during-flash",
         severity: "serious",
         bench: true,
-        sourceIds: ["F-23", "F-47", "F-19", "F-31", "F-30", "F-57", "F-49"],
+        sourceIds: ["F-23", "F-47", "F-19", "F-63", "F-31", "F-30", "F-57", "F-49"],
         caveat: "⚠️ The one report of Mazda's recovery helping was read only as a search snippet. An owner who chose " +
             "the reinstall first tried more than a hundred times without success."
     },

@@ -733,6 +733,19 @@ export const SOURCES: readonly Source[] = [
         archive: "wb-m3r-checksum-eu-335C-248962.html",
         summary: "MD5 and SHA-1 of cmu150_EU_70.00.335C_update.up"
     },
+    {
+        id: "F-63",
+        title: "Stuck in an installation loop from V.59 to V.70 (242133)",
+        url: "https://www.mazda3revolution.com/threads/stuck-in-an-installation-loop-from-v-59-to-v-70.242133/",
+        author: "desertsoldier22 / Tristan-cx5",
+        dates: "2020-12 → 2024-07",
+        category: "forum-mazda3revolution",
+        status: "bot-blocked",
+        trust: "B",
+        archive: "F-rollback/wb-m3r-242133-p1/p2.html",
+        summary: "A 124 whose reinstall stopped at 2 % and restarted for ever, with a correct checksum and many " +
+            "sticks. Serial did not help; the owner bought another unit"
+    },
     // Split from raw A-32, which bundled several pages under one id; each page is its own source.
     {
         id: "A-32a",

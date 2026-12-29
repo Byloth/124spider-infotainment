@@ -144,14 +144,20 @@ loop<SourceCite ids="F-03" /> ⚠️.
 | It was the **failsafe** that was interrupted, not the reinstall | The chip itself may be half written, and one byte is not enough. It then needs a complete image of the same version. Owners share such files; **this project holds none and has verified none**. They also overwrite your unit's own settings<SourceCite ids="F-19" /> ⚠️ |
 | Still black, or restarting every 45 seconds | It does not always work: at least three owners did not get their unit back<SourceCite ids="F-03,F-19,F-34" />. A unit that shows no sign of life over a serial console either has probably failed as hardware |
 
+**A unit that restarts for ever at 2 %** is a related case. One 124 owner got nowhere with other sticks or a serial
+console, and was told that only the chip was left<SourceCite ids="F-63" />. The owner bought another unit instead, so
+whether this method cures it is not known ❓.
+
 The same method has also cured a unit stuck in a **boot loop after tweaks**, on a 124<SourceCite ids="F-03" />. There it is the
 last thing to try before a replacement.
 
 ## With another unit
 
-Any Mazda unit of this generation is plug-and-play in a 124: a Mazda3 one with part number `BJS7669C0K` is documented
+Units from other Mazda models work in a 124: a Mazda3 one with part number `BJS7669C0K` is documented
 working<SourceCite ids="A-24" />. Before you buy:
 
+- **The part number.** Reports disagree ❓: one experienced owner first advised matching it, last letter aside, and after
+  many tests wrote that a unit from any model works<SourceCite ids="F-63,F-23" />. A match is the cautious choice.
 - **Ask which firmware is on it.** A unit still on 56.x is the best find: it takes the [easy route](/procedure/). If you
   have already fitted the CarPlay hub, the unit must be on **70.00.021 or later** to drive it<SourceCite ids="F-23" />.
 - **The navigation SD card** is tied to the car and the unit it was first used with<SourceCite ids="F-33" />. ❓ No source says

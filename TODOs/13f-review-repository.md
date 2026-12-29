@@ -5,7 +5,7 @@ plan files need. Milestones are in [13-review.md](13-review.md).
 
 ---
 
-- [~] **#1** Complete the plan for `/recovery/brick` (R2 · S)
+- [x] **#1** Complete the plan for `/recovery/brick` (R2 · S)
   - The core of the plan in `10` is right: `0x00` at `0x010000`, the chip types, 3.3 V, a backup first. It lacks the checks that decided success or failure in the threads. Add them to `10` as tasks:
 
     | Add | Source |
@@ -24,8 +24,8 @@ plan files need. Milestones are in [13-review.md](13-review.md).
     | The person who found the byte begins with "Do not attempt this" | `F-38b` |
     | A replacement unit must already be on 70.00.021 or later if the new hub is fitted | `F-23` |
 
-  - [ ] Put the warning and the "delivered with 74.x" exclusion **before** the steps.
-  - [ ] Read thread 242133 on mazda3revolution ("Stuck in an installation loop from V.59 to V.70"), linked from `F-19` p. 4 and not in the archive. It is the most likely place for a real way out of the loop in `13a #2`.
+  - [x] Put the warning and the "delivered with 74.x" exclusion **before** the steps.
+  - [x] Read thread 242133 on mazda3revolution ("Stuck in an installation loop from V.59 to V.70"), linked from `F-19` p. 4 and not in the archive. It is the most likely place for a real way out of the loop in `13a #2`.
 
 - [ ] **#2** One licence, stated once (R5 · S) — needs Q2
   - The footer (`config.mts:146`) says CC BY-SA 4.0 and MIT. `LICENSE`, `package.json` and `README.md` say Apache-2.0.

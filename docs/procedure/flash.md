@@ -90,9 +90,10 @@ has the costs.
 **Treat the order as a one-way choice.** Choosing the reinstall before the failsafe gives an "Install not
 successful: System failure" loop at about 2 %<SourceCite ids="F-23,F-47,F-19" />. One owner is reported to
 have got out by repeating Mazda's recovery, but this project has read that report only as a search
-snippet<SourceCite ids="F-57" /> ⚠️. Others found no way out: one "tried more then 100
-times"<SourceCite ids="F-19" />, and one 124 that ended in a reboot loop had been updated "without running
-fail-safe"<SourceCite ids="F-03" />.
+snippet<SourceCite ids="F-57" /> ⚠️. Others found no way out. One "tried more then 100
+times"<SourceCite ids="F-19" />. One 124 that ended in a reboot loop had been updated "without running
+fail-safe"<SourceCite ids="F-03" />. Another 124 stayed in the 2 % loop with a correct checksum, every size of stick and a
+serial console, until its owner bought another unit<SourceCite ids="F-63" />.
 
 ## The pedal rule
 

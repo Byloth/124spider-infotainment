@@ -8,8 +8,8 @@ appears under several ids. This is the lookup table the other research docs (`IN
 
 **Date of registry:** 2026-08-23 (all link-status checks were done on that date).
 
-**Total sources registered:** 259 — A-01…A-34 (35), B-01…B-29 (32), C1-01…C1-15 (15),
-C2-01…C2-26 (26), D-01…D-26 (31), E-01…E-48 (55), F-01…F-62 (65).
+**Total sources registered:** 260 — A-01…A-34 (35), B-01…B-29 (32), C1-01…C1-15 (15),
+C2-01…C2-26 (26), D-01…D-26 (31), E-01…E-48 (55), F-01…F-63 (66).
 
 **Split ids (2026-09-23).** Twelve raw ids bundled several distinct pages under one URL cell. Each
 page is now its own source with a letter suffix — raw `F-54` became `F-54a` (issue #47) and `F-54b`
@@ -256,6 +256,7 @@ wrapper. URLs abbreviated to `m3r.com/threads/…<id>`.
 | D-07 | NEW 74 Mazda CONNECT MZD Firmware, CP/AA, WCP, Help (236775) | ASH8 | bot-blocked; Wayback | `wb-m3r-new-74-firmware-236775.html`, `wb-m3r-236775-p13.html` | B | Current distribution hub; files only by PM to @ASH8 (MEGA link) | see A-§3 (post-2520624) |
 | C2-17 | MZD-AIO tweak on FW 74+ (252435) | aeromiata 2024-11 → 2025-03 | bot-blocked; local Wayback | `wb-m3r-aio-tweak-on-fw74-252435.html` | B | mp3-hack on 74.00.324A EU; run.sh `-eq 70`→`-eq 74`; 74.00.331 wireless-CP warning; downgrade floors | — |
 | D-26 | Checksum for EU 70.00.335C firmware (248962) | Tristan-cx5, 2023-09-22 | bot-blocked; local Wayback | `wb-m3r-checksum-eu-335C-248962.html` | B | MD5 `4980D1E1…` and SHA-1 of `cmu150_EU_70.00.335C_update.up` | — |
+| F-63 | Stuck in an installation loop from V.59 to V.70 (242133) | desertsoldier22 / Tristan-cx5, 2020-12 → 2024-07 | bot-blocked; Wayback 2026-01 | `F-rollback/wb-m3r-242133-p1/p2.html` | B | A **124** whose reinstall stopped at 2 % and restarted for ever: checksum right, every stick size tried, serial console useless → bought another unit. Also: 70.00.100**C/D** exist | — |
 | C2-18 | AIO tweaks in 59 and 70 version (240484) | 2020-04 → 08 | Wayback | `wb-m3r-aio-tweaks-in-59-and-70-240484.html` | B | Tristan-cx5: serial for 59.00.504/70.00.100; ID7v2 for .335/.352; "do not update to .367 NA" | — |
 | C2-20 | old 70.00.367A (240820) / update 367 to last (246357) | Albuyeh 2020-06 → | local Wayback | `wb-m3r-old-70.00.367A-240820.html`, `wb-m3r-old-367A-p2.html`, `wb-m3r-update-367-to-last-246357.html` | B | 367 has same neutralize_ID7.sh as 335C; "367 WILL BREAK YOUR SERIAL"; 74.00.324A released | — |
 | E-07 | GENUINE CarPlay + Android Auto ALL HERE NOW (230249) | ASH8 et al., 2018–2020, 183+ pp | bot-blocked; Wayback last page | `hardware/wb-m3r-230249-p183-2018.html` | B | Same retrofit material as E-06 at scale; "0000-8F-Z34 on eBay for some time (US)" | see D-09/E-06 |
