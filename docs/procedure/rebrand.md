@@ -1,5 +1,6 @@
 ---
 title: 3 · Restore Fiat branding and navigation
+description: Put the Fiat or Abarth logo and the factory navigation back after Mazda firmware 70, with ID7, the mp3 method or a serial console.
 ---
 
 <script lang="ts" setup>
@@ -61,7 +62,8 @@ First it checks the firmware version. On a build it accepts, it shows *"Detected
 and asks you to continue: choose **YES**. On any other build it shows *"PLEASE UPDATE YOUR CMU FW TO
 VERSION 70 BEFORE APPLYING THESE UPDATES"*, **renames its own `tweaks.sh` to `_tweaks.sh` on the stick**
 and reboots. If that happens, the script needs the edits for your build (see your route's block), and the
-file has to be renamed back to `tweaks.sh` before it will run again.
+file has to be renamed back to `tweaks.sh` before it will run again. One of its messages asks you to e-mail an
+address at `mazdatweaks.com`. Do not: [that domain has changed hands](/security/link-safety).
 
 | # | Dialog title | What it asks | What it does |
 | --- | --- | --- | --- |

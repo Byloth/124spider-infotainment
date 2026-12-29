@@ -187,6 +187,8 @@ describe("sources and links agree", () =>
     {
         expect(isHostile("https://mazdatweaks.com/anything")).toBe(true);
         expect(isHostile("https://www.mazdatweaks.com/")).toBe(true);
+        expect(isHostile("http://id7.mazdatweaks.win")).toBe(true);
+        expect(isHostile("http://aio.trevelopment.win/mazdatweaks")).toBe(true);
         expect(isHostile("https://notmazdatweaks.com/")).toBe(false);
         expect(isHostile("https://github.com/Trevelopment/mazdatweaks")).toBe(false);
     });

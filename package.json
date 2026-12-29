@@ -44,6 +44,7 @@
     "lint:fix": "eslint . --fix",
     "test": "vitest run",
     "test:watch": "vitest",
+    "check:links": "bun tools/check-links.mjs",
     "verify:data": "node tools/verify-data.mjs",
     "archive:manifest": "node tools/archive-manifest.mjs",
     "archive:check": "node tools/archive-manifest.mjs --check",

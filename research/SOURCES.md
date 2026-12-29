@@ -96,7 +96,9 @@ needs to know before trying to re-fetch anything.
   (dead since ~2025-08); `/serial/` still returns 200 in some checks but the site is compromised —
   treat every `mazdatweaks.com/serial` or `/id7` link in any guide as **dead**. The surviving copy
   of that material is the GitHub mirror **`Trevelopment/mazdatweaks`** (AIO-FAQ.md, id7.md).
-- **`trevelopment.win/xx` is dead** (DNS fails); `dl.mazdatweaks.win` still 200. The ID7-Recovery-XX
+- **`trevelopment.win` and `mazdatweaks.win` changed hands** (2026-12-29). In August the first did not resolve and the
+  second answered 200. The first was registered again on 2026-09-04; both now use the name servers of a parking service
+  (RDAP and pages archived in `parked-domains-2026-12-29/`). The ID7-Recovery-XX
   pack survives on GitHub (`Trevelopment/cmu-autorun` release "1").
 - **MediaFire links are alive.** All of Ameridan's tweak zips and 68wooley's guide zip downloaded
   successfully on 2026-08-23 (hashes in `downloads/CHECKSUMS.sha256`).
@@ -311,7 +313,7 @@ wrapper. URLs abbreviated to `m3r.com/threads/…<id>`.
 | C1-01 | Trevelopment/MZD-AIO (main app) | https://github.com/Trevelopment/MZD-AIO | GitHub repo | Trevelopment (Trevor G. Martin) | live (200) | `mzd-aio-readme.md` | B | THE AIO installer GUI; Electron+AngularJS; GPL v3; 684★; last release v2.8.6 (2020-04-08) | — |
 | C1-02 | Trevelopment/MZD-AIO-TI (original repo) | https://github.com/Trevelopment/MZD-AIO-TI | GitHub repo | Trevelopment | dead (451 DMCA) | — | B | Original name; DMCA-blocked since 2017-03-06 (NNG takedown) → app renamed to MZD-AIO | — |
 | C1-03 | Trevelopment/MZD-AIO-UI | https://github.com/Trevelopment/MZD-AIO-UI | GitHub repo | — | dead (404) | — | C | Does not exist | — |
-| C1-04 | GitHub REST API (Trevelopment repos) | https://api.github.com/repos/Trevelopment/... | API | GitHub | live (200, authed) | — | A | Source of repo/release metadata | — |
+| C1-04 | GitHub REST API (Trevelopment repos) | https://api.github.com/users/Trevelopment/repos | API | GitHub | live (200, authed) | — | A | Source of repo/release metadata | — |
 | C1-05 | MZD-AIO releases API dump | (saved) | JSON dump | — | — | `mzd-aio-releases.json` | A | 14 releases, full JSON (tags/dates/assets/sizes/URLs) | — |
 | C1-06 | MZD-AIO releases text summary | (saved) | text | — | — | `mzd-aio-releases.txt` | A | tag/date/asset/size/URL summary | — |
 | C1-07 | MZD-AIO README (archived) | (saved) | README | — | — | `mzd-aio-readme.md` | B | README of v2.8.x; no Fiat/124/ID7/nav-restore options; supported-car list | — |
@@ -319,7 +321,7 @@ wrapper. URLs abbreviated to `m3r.com/threads/…<id>`.
 | C1-09 | MZD-AIO latest release asset (spot-check) | …/releases/download/v2.8.6/MZD-AIO-TI_Setup_2.8.6.exe | binary | Trevelopment | live (200) | — | A | v2.8.6 installer, 191,084,384 B; spot-checked present | — |
 | C1-10 | MZD-AIO wiki | https://github.com/Trevelopment/MZD-AIO/wiki | wiki | — | live (200, empty) | — | C | "Create the first page" — no pages; docs live on mazdatweaks.com / Ameridan's blog | — |
 | C1-11 | mazdatweaks.com (project homepage) | https://mazdatweaks.com | website | Trevelopment | live 200 (but hijacked, see F-52a) | `mazdatweaks-home.html` | B | Project homepage; "FW V55–V70 supported; .502+ serial; .335+ id7"; ID7_Recovery Pack changelog | **C2-07** |
-| C1-12 | AIO download mirror | http://dl.mazdatweaks.win | mirror | Trevelopment | dead (empty reply, 2026-12-29; 200 in August) | — | C | Redirect shown in README badge; patched Speedometer for AIO 2.8.4 | — |
+| C1-12 | AIO download mirror | http://dl.mazdatweaks.win | mirror | Trevelopment | **hijacked**: domain parking since autumn 2026 (seen 2026-12-29) | — | C | Redirect shown in README badge; patched Speedometer for AIO 2.8.4 | — |
 | C1-13 | Ameridan derivative `MazdaToFiatV70AIO.zip` | http://www.mediafire.com/file/zj0cp690a7x5rq1/MazdaToFiatV70AIO.zip/file | tweak zip | ameridan/68wooley | live (200) | `downloads/ameridan/MazdaToFiatV70AIO.zip` (SHA256 9d8fe6d8…, 37,724,156 B) | B | Master repackage: Mazda→Fiat/Abarth branding + boot logos + NNG nav for v70; AIO 2.8.3 base | see B-01/§3.3, C2-06 |
 | C1-14 | Ameridan "Universal V70 Fiat AIO Tweak" article | …/2019/02/18/universal-version-70-fiat-tweak/ | blog | ameridan | live | (see B) | B | (blog content covered by theme B) | **= B-01** |
 | C1-15 | Ameridan "Fix Navigation for v70" article | …/2019/01/31/fix-navigation-for-version-70-firmware/ | blog | ameridan | live | (see B) | B | (blog content covered by theme B) | **= B-02** |
@@ -368,8 +370,8 @@ wrapper. URLs abbreviated to `m3r.com/threads/…<id>`.
 | E-01 | Ameridan "Replacing the CMU… / retrofit kit" | 21stcenturyfiat…/2018/04/30/replacing-the-cmu-… | blog | live (curl OK; WebFetch 403) | `ameridan-replacing-the-cmu-…html`; `hardware/ameridan-replacing-the-cmu-…html` | B | The 124 reference article on the retrofit kit (history, part list, hub photos, AT knob warning) | **= B-09**; F-45 |
 | E-10 | ASH8 install instructions compiled as PDF (Shopify-hosted) | https://cdn.shopify.com/s/files/1/2367/6353/files/CPAA_INSTALL_INSTRUCTIONS_AND_LINKS.pdf | compiled PDF | live | `shopify-CPAA_INSTALL_INSTRUCTIONS_AND_LINKS.pdf`; `hardware/CPAA_INSTALL_INSTRUCTIONS_AND_LINKS.pdf` (SHA256 45b6bb40…) | B | 70.00.335C-era ASH8 instructions; per-region part numbers, "must be the 'C' hub", FAQ, labor times | — |
 | E-11 | 124 Spider UK — Android Auto/CarPlay kit | https://124spider.uk/shop/android-auto-carplay-kit | shop | live | `hardware/124spider-uk-shop-aa-carplay-kit.html` | C | UK 124 kit £150 self-fit / +£140 fit; hub+cables+firmware+own instructions; hub possibly non-OEM | **D-13a, D-13b** |
-| D-13a | 124spider.uk blog "124 Spider CMU firmware updates" (Stuart Clark) | https://124spider.uk/blog/124-spider-cmu-firmware-updates | guide | live | `wb-124spideruk-cmu-firmware-updates.html` | C | "Use 70.00.100 and NOTHING NEWER"; the vendor also sells a kit (E-11) | split from raw D-13 |
-| D-13b | 124spider.uk "Support: firmware updates" (Stuart Clark) | https://124spider.uk/support/firmware-updates | guide | live | `wb-124spideruk-support-firmware-updates.html` | C | Full serial-connection ID7 walk-through | split from raw D-13 |
+| D-13a | 124spider.uk blog "124 Spider CMU firmware updates" (Stuart Clark) | https://124spider.uk/blog/124-spider-cmu-firmware-updates | guide | **404** (2026-12-29) | `wb-124spideruk-cmu-firmware-updates.html` | C | "Use 70.00.100 and NOTHING NEWER"; the vendor also sells a kit (E-11) | split from raw D-13 |
+| D-13b | 124spider.uk "Support: firmware updates" (Stuart Clark) | https://124spider.uk/support/firmware-updates | guide | **404** (2026-12-29) | `wb-124spideruk-support-firmware-updates.html` | C | Full serial-connection ID7 walk-through | split from raw D-13 |
 | E-21 | mazdaparts.org (US dealer parts) | https://mazdaparts.org/mazda-3-smartphone-mirroring-kit.html | shop | live | `hardware/mazdaparts-org-00008FZ34.html` | C | Kit 0000-8F-Z34 MSRP $250.90 / sale $213.27; fitment incl. MX-5 2016-2020 | — |
 | E-22 | parts.mazdausa.com (Mazda USA parts portal) | https://parts.mazdausa.com/p/…/00008FZ34.html | shop | bot-blocked (snippet) | — | C | 00008FZ34 "Smartphone Screen Mirroring Kit" $250.95 | — |
 | E-23 | Galpin Mazda retrofit (CA dealer) | https://www.galpinmazda.com/retrofit/ | dealer | live | `hardware/galpinmazda-retrofit.html` | C | Dealer retrofit $499.99 + tax, ~2 h, 2014+ Mazda Connect cars | — |
@@ -380,7 +382,7 @@ wrapper. URLs abbreviated to `m3r.com/threads/…<id>`.
 | E-29 | mx5mania.com.au (AU) | https://mx5mania.com.au/products/mazda-apple-carplay-nd-2015-2019 | shop | live | `hardware/mx5mania-carplay-nd.html` | C | Genuine kit ND 2015-2019 (RHD) A$355; 2–3 h; ~50 min firmware | — |
 | E-30 | getcartech.com (AU aftermarket) | https://getcartech.com/products/mazda-connect-carplay-upgrade-kit | shop | live | `hardware/getcartech-mazda-kit.html` | D | Wired/wireless kits A$199; software USB per region (74.00.324A); "AA via rotary dial only" | — |
 | E-31 | infotainment.com (US aftermarket) | https://infotainment.com/shop/…/m-kit30/ | shop | live | `hardware/infotainment-com-m-kit30.html` | D | $299.95 kit explicitly listing FIAT 124 Spider 2017-2021; NA only; M-HUB + 2 cables + software USB | — |
-| E-32 | visioncoding.us (UK/EU aftermarket) | https://www.visioncoding.us/products/mazda-tk78-66-9u0c | shop | live | `hardware/visioncoding-tk78.html` | D | €110 kit lists Fiat 124 (2017-2021); out of stock; "firmware below v70.00.21 must update — included" | — |
+| E-32 | visioncoding.us (UK/EU aftermarket) | https://www.visioncoding.us/products/mazda-tk78-66-9u0c | shop | **dead** (Cloudflare error 1000, 2026-12-29) | `hardware/visioncoding-tk78.html` | D | €110 kit lists Fiat 124 (2017-2021); out of stock; "firmware below v70.00.21 must update — included" | — |
 | E-33 | germanaudiotech.com (US) | https://www.germanaudiotech.com/products/usb-hub-aux-console-carplay-android-for-mazda-…-tk78-66-9u0c | shop | live | — | C | Hub alone "Genuine Mazda" $149.95; cable kit C922-V6-605A sold separately | — |
 | E-34a | Amazon B07KRPSRKH: "Mazda Retrofit Kit – 0000-8F-Z34" (genuine) | https://www.amazon.com/dp/B07KRPSRKH | marketplace | live | `hardware/amazon-m-B07KRPSRKH.html` | C | Brand: Mazda, sold by a certified Mazda dealer; 4.8★ / 631; the listing 68wooley and ameridan bought from; currently unavailable, was $163 in 2019 | split from raw E-34 |
 | E-34b | Amazon B08ZKBNDS7: "TK78-66-9U0C CarPlay Android Auto Retrofit Kit" | https://www.amazon.com/dp/B08ZKBNDS7 | marketplace | live | `hardware/amazon-m-B08ZKBNDS7.html` | D | Generic; unavailable; 4.3★ / 145 | split from raw E-34 |
@@ -435,14 +437,14 @@ best remaining route.
 | **bit.ly / OneDrive** EU N 70.00.100A ("Mike", NL) | B-§3.10 | https://bit.ly/3qMnOKP | **403** | none |
 | **124spiderinfotainment.com** (EU nav Toolbox portal for all regions) | B-§5 | 124spiderinfotainment.com/navigation-updatemymaps | host no longer answers (curl 000) | naviextras.com portal still 200 (different tool) |
 | **2x4logic.com** (JCI fail-safe reverse-engineering) | F-38a, F-38b | 2x4logic.com/jci-failsafe.html , /invokefailsafe.html | site down | Wayback 2016 copies (archived locally) |
-| **trevelopment.win/xx** (ID7 Recovery XX pack) | C2-22 (note) | http://trevelopment.win/xx | dead (DNS fails) | GitHub `Trevelopment/cmu-autorun` release "1" → `XX.zip` (collected + hashed) |
+| **trevelopment.win/xx** (ID7 Recovery XX pack) | C2-22 (note) | http://trevelopment.win/xx | **hijacked**: re-registered 2026-09-04, parked | GitHub `Trevelopment/cmu-autorun` release "1" → `XX.zip` (collected + hashed) |
 | **odysee** "FIAT 124 CarPlay Android Auto FILES" (DanB) | D-21a, A-§3 | odysee.com/@DanB:7/… ; @BookAutowerks:0/… | 200 but JS-rendered / content unverified | not verified; likely stale |
 | Google-Drive EU 70.00.100 (Lennie1979) | A-§3 (44172 #50) | drive.google.com/…/1pTodcgciSVlBMGxIzWZQSCXSF5_UNNHo | **dead (404)** — link removed | none |
 | WeTransfer "Oceana + Ameridan tweaks" (RJJ) | A-§3 (44172 #6) | we.tl/t-3lHq77LTMj | WeTransfer links expire → assume dead | none |
 | MD5 "TESTING BEFORE YOU DOWNLOAD…" PDF (Ameridan) | B-§3.10 | (local-path link `/Users/Dan/Downloads/…`) | broken link — never a real URL | lost; hashes never published by Ameridan |
 | **124spider.uk** kit page + `/blog/*` | B-§4, F-§misc | 124spider.uk/… (old kit URL) | kit page **404**; some blog pages 404 | current shop page E-11 / D-13a, D-13b (Wayback of blog) |
 | **mazdaman.x10host.com** hub instructions | E-43, B-§4 | mazdaman.x10host.com/SM356305/ | **404** | alt mirror hexorcism.com/16ND/sm356184/ (200) |
-| `dl.mazdatweaks.win` patched Speedometer for AIO 2.8.4 | C1-12, B-§7 | http://dl.mazdatweaks.win | 200 but content reported dead/stale | none confirmed |
+| `dl.mazdatweaks.win` patched Speedometer for AIO 2.8.4 | C1-12, B-§7 | http://dl.mazdatweaks.win | **hijacked**: parked (2026-12-29) | none confirmed |
 | id7's original `autorun.v2.zip` / `autorun-v3.zip` attachments | C2-§4 | m3r thread 200450 posts #2081162/#2085714/#2085898 | attachments not captured by Wayback | likely lost (historical only) |
 | **eu.mazda-press.com** (Mazda EU 2018 press release) | E-38 | eu.mazda-press.com | now login-only | full text quoted inside E-01; SPGlobal news copy (E-38) |
 | AIO **1.51Fiat_c** zip (donation-gated) | B-§3.9 | (emailed link) | not public | `_d` update folder public on MediaFire (folder nmariu5t0fb4c) |

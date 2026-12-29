@@ -1,5 +1,6 @@
 ---
 title: What has changed
+description: What this 124 Spider guide got wrong or did not know, and the date each correction was made. Check it against a printed copy.
 ---
 
 <script lang="ts" setup>
@@ -17,6 +18,9 @@ The whole site was reviewed against its sources, and corrected.
 
 **If you read the flash page before 29 December 2026, read [this section](/procedure/flash#if-the-flash-fails) again.** It told
 owners whose second file would not start not to switch off, and then sent them to a recovery that begins by switching off.
+
+**If you use MZD-AIO, [read this](/security/link-safety#mzd-aio).** The address it downloads from lapsed, and was
+registered again in September 2026 by somebody unknown.
 
 Also corrected:
 

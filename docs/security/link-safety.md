@@ -1,5 +1,6 @@
 ---
 title: Old guides and dead links
+description: Old CarPlay guides send 124 Spider owners to a domain that now serves a scam site. Which links are safe, dead or taken over.
 ---
 
 <script lang="ts" setup>
@@ -18,7 +19,7 @@ upgrade. It is still bundled inside the firmware packages circulating today, and
 are handed when they ask how to do this. For owners on firmware 59 it says to follow
 **`https://mazdatweaks.com/serial/`**<SourceCite ids="C2-13,A-02" />.
 
-Checked on 2026-08-24, that page serves an **Indonesian lottery and gambling site**. Meanwhile
+Checked in August and again in December 2026, that page serves an **Indonesian lottery and gambling site**. Meanwhile
 `mazdatweaks.com/` itself still renders a perfectly plausible "Mazda AIO Tweaks" homepage.
 
 **The working front page is what makes this dangerous.** A reader who follows the guide's link lands on a
@@ -54,12 +55,32 @@ and they failed in different ways:
 - **1fichier, OneDrive behind a `bit.ly`** — dead and 403 respectively. The shortened link is the worst
   case of all: you cannot tell from the URL what it pointed at or who shared it, so there is nothing to
   search for once it stops working.
-- **`trevelopment.win`** — the ID7 v2 download. The domain no longer resolves; the package moved to GitHub.
-- **`mazdatweaks.com`** — the only one that did not die. Someone else has it now.
+- **`mazdatweaks.com`, `trevelopment.win` and `mazdatweaks.win`** — the three that did not die. Other people have
+  them now.
 
 Takedown pressure is the obvious explanation for most of these: this is proprietary Mazda firmware, and
 every host that ever mirrored it in volume eventually stopped. It is also why this site hosts no binaries
 of its own — see [obtaining firmware](/firmware/obtaining) for what it does instead.
+
+## If you use MZD-AIO {#mzd-aio}
+
+MZD-AIO is the community's tweak installer, a program for Windows, Mac and Linux. Its last version, 2.8.6, is from 2020 and still
+does its job. But it was written when its author held `trevelopment.win`, and that name lapsed. **It was registered again on
+4 September 2026, and now shows a domain-parking page.** Nobody here knows who holds it. This project read the program's public code<SourceCite ids="C1-01" /> to see what that means:
+
+- **Two of its downloads go there:** the colour schemes in the Download menu, and the speed camera patch. The program opens
+  the address in a hidden window, without encryption, takes whatever ZIP it is offered, and unpacks it on your computer
+  without checking it. Today the address serves a parking page. Whoever holds the name can change that at any moment.
+- **Its buttons and help links go there too**, the one for the serial instructions included.
+- **Its automatic updates do not.** They came from Bintray, a service that closed in 2021, and no longer arrive.
+
+So: get the program from its [Releases page on GitHub](https://github.com/Trevelopment/MZD-AIO/releases), not with the
+Download button above its description, which leads to `mazdatweaks.win`. Use it with the computer **offline**: nothing this
+site asks of it needs a connection. Do not use its Download menu.
+
+The packages this site relies on do not have this problem. The rebranding tool, the ID7 packs and the mp3 method run on the
+car and download nothing. One message of the rebranding tool, for a version it does not know, asks you to e-mail an
+address at `mazdatweaks.com`. Whoever holds the domain reads what is sent there.
 
 ## Reading a guide you found somewhere else
 

@@ -1,5 +1,6 @@
 ---
 title: 5 · Verify
+description: "Check a finished 124 Spider upgrade from the driver's seat: version, boot animation, maps, Bluetooth name, CarPlay and Android Auto."
 next: false
 ---
 
@@ -92,7 +93,7 @@ These are known, and none of them is a fault in your installation<SourceCite ids
 - **Do not let a dealer update the head unit.** Mazda dealers flash the newest firmware they have, and a
   124 has lost its branding and navigation that way<SourceCite ids="B-01,A-01" />. If the car goes in for
   other work, say so.
-- **Further tweaks:** on v70 use MZD-AIO 2.8.3 or later, never the v56-era packages. Add one at a time, and
+- **Further tweaks:** on v70 use MZD-AIO 2.8.3 or later, [offline](/security/link-safety#mzd-aio), never the v56-era packages. Add one at a time, and
   restart the unit before the next: one 124 was lost after adding and removing the
   Speedometer<SourceCite ids="A-04" /> ⚠️. [Step 3](/procedure/rebrand#never-run-v56-era-packages-on-v70)
   explains why.

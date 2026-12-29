@@ -180,6 +180,13 @@ if (entriesOf("firmware.ts") !== firmwareRows)
 }
 else { pass(`firmware.ts: ${firmwareRows} rows, as in FIRMWARE-MATRIX.md`); }
 
+// Not an error: a page does not break because a link was last visited in August. But somebody should know.
+const checks = [...readFileSync(join(DATA, "links.ts"), "utf8").matchAll(/"(20\d\d-\d\d-\d\d)"/g)]
+    .map((m) => m[1])
+    .sort();
+const days = Math.floor((Date.now() - Date.parse(checks[0])) / 86_400_000);
+console.log(`\nexternal links: the oldest check is from ${checks[0]}, ${days} days ago (bun run check:links)`);
+
 // -- 5. the files themselves, only on request: reading 11 GB is not something to do on every commit ----
 
 if (process.argv.includes("--files"))

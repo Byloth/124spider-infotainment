@@ -28,7 +28,7 @@ export interface ExternalLink
     warning?: string;
 }
 
-const CHECKED = "2026-08-24";
+const CHECKED = "2026-12-29";
 
 export const LINKS: readonly ExternalLink[] = [
     // -- The hazard ------------------------------------------------------------------------------
@@ -77,7 +77,7 @@ export const LINKS: readonly ExternalLink[] = [
         url: "https://my.hidrive.com/share/hsodpqja",
         label: "HiDrive — the old canonical firmware index",
         status: "dead",
-        lastChecked: CHECKED,
+        lastChecked: "2026-08-24",
         warning: "Gone for good, not merely rearranged: the page opens, but the service answers that the share " +
             "does not exist. It held every regional file plus a checksum folder, and took Mazda's own " +
             "trim-removal PDFs and install videos with it."
@@ -86,7 +86,7 @@ export const LINKS: readonly ExternalLink[] = [
         url: "https://www.mazdashare.com/mtds",
         label: "Mazda EU technical download portal",
         status: "paywalled",
-        lastChecked: CHECKED,
+        lastChecked: "2026-08-24",
         warning: "Official, but requires registration as an independent operator and time-based payment. " +
             "A paying user reported finding only EU 70.00.100A and 74.00.311A, not a full catalogue."
     },
@@ -173,7 +173,7 @@ export const LINKS: readonly ExternalLink[] = [
         url: "https://mega.nz/#F!3A0DkA4R!pREP1DJkn0HBqVUolHUbXA",
         label: "MEGA — ASH8's 2018 manuals and firmware folder",
         status: "dead",
-        lastChecked: CHECKED,
+        lastChecked: "2026-08-24",
         warning: "Reported dead since 2021. Linked from the miata.net and mazda3revolution threads that " +
             "are still the top search results for the retrofit."
     },
@@ -181,7 +181,7 @@ export const LINKS: readonly ExternalLink[] = [
         url: "https://mega.nz/folder/YWx3lCIT#6179hwSHeAaPeLF25wvlYQ",
         label: "MEGA — Ameridan's 2021 firmware folder",
         status: "dead",
-        lastChecked: CHECKED,
+        lastChecked: "2026-08-24",
         warning: "The page still loads, which is the trap: readers reported it empty of files from " +
             "November 2021 onwards. A folder that opens and shows nothing reads as a mistake at your end."
     },
@@ -189,7 +189,7 @@ export const LINKS: readonly ExternalLink[] = [
         url: "https://bit.ly/3qMnOKP",
         label: "OneDrive via bit.ly — EU 70.00.100A, shared 2022",
         status: "dead",
-        lastChecked: CHECKED,
+        lastChecked: "2026-08-24",
         warning: "403. Shortened, so there is no way to tell from the link itself what it pointed at " +
             "or who shared it."
     },
@@ -198,7 +198,7 @@ export const LINKS: readonly ExternalLink[] = [
         label: "1fichier — EU 70.00.100 files, shared 2022 and 2023",
         status: "dead",
         lastChecked: CHECKED,
-        warning: "No response. A second 1fichier link from the same comment thread is equally dead."
+        warning: "The file is gone. A second 1fichier link from the same comment thread is equally dead."
     },
     {
         url: "http://mazdaman.x10host.com/SM356305/",
@@ -211,18 +211,21 @@ export const LINKS: readonly ExternalLink[] = [
     {
         url: "http://trevelopment.win/xx",
         label: "trevelopment.win — the old ID7 v2 download",
-        status: "dead",
+        status: "hijacked",
         lastChecked: CHECKED,
         replacement: "https://github.com/Trevelopment/cmu-autorun",
-        warning: "DNS no longer resolves. The pack moved to GitHub."
+        warning: "The name lapsed, and it was registered again on 4 September 2026. It now answers with the " +
+            "page of a domain-parking service, which sends visitors on to other sites. MZD-AIO itself still uses " +
+            "this address for its links and for two downloads."
     },
     {
         url: "http://dl.mazdatweaks.win",
         label: "dl.mazdatweaks.win — MZD-AIO downloads",
-        status: "dead",
-        lastChecked: "2026-12-29",
-        replacement: "https://github.com/Trevelopment/MZD-AIO",
-        warning: "The server accepts the connection and sends nothing back. In August 2026 it still answered."
+        status: "hijacked",
+        lastChecked: CHECKED,
+        replacement: "https://github.com/Trevelopment/MZD-AIO/releases",
+        warning: "Now with the same domain-parking service. The Download button on MZD-AIO's own GitHub page still " +
+            "points here: take the program from the Releases page instead."
     }
 ];
 
@@ -230,16 +233,18 @@ export const LINKS: readonly ExternalLink[] = [
 export const UNSAFE_LINKS = LINKS.filter((l) => l.status === "hijacked" || l.status === "dead");
 
 /**
- * Hosts where at least one page is known to be hostile.
+ * Domains where at least one page is known to be hostile.
  *
- * `hijacked` is recorded per URL, but control is held per *domain*. `mazdatweaks.com/id7/` is a 404
- * today, which is harmless — except that whoever is serving a gambling site from `/serial/` decides what
- * `/id7/` returns tomorrow. So a page's own status is not sufficient grounds to make it clickable: the
- * host has to be clean too.
+ * `hijacked` is recorded per URL, but control is held per *domain*, subdomains included: the last two labels of
+ * the host, which is right for every entry here and would be wrong for something like `.co.uk`.
+ * `mazdatweaks.com/id7/` is a 404 today, which is harmless — except that whoever is serving a gambling site
+ * from `/serial/` decides what `/id7/` returns tomorrow. So a page's own status is not sufficient grounds to
+ * make it clickable: the host has to be clean too.
  */
-export const HOSTILE_HOSTS = new Set(LINKS
+export const HOSTILE_DOMAINS = new Set(LINKS
     .filter((l) => l.status === "hijacked")
-    .map((l) => new URL(l.url).hostname));
+    .map((l) => new URL(l.url).hostname.split(".").slice(-2)
+        .join(".")));
 
 /** Whether it is safe to put this URL behind an `href` at all. Whoever holds a domain holds its subdomains too. */
 export const isHostile = (url: string): boolean =>
@@ -248,7 +253,7 @@ export const isHostile = (url: string): boolean =>
     {
         const host = new URL(url).hostname;
 
-        return [...HOSTILE_HOSTS].some((h) => host === h || host.endsWith(`.${h}`));
+        return [...HOSTILE_DOMAINS].some((h) => host === h || host.endsWith(`.${h}`));
     }
     catch { return false; }
 };

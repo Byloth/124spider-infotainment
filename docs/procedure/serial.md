@@ -1,5 +1,6 @@
 ---
 title: The serial console
+description: Wire a serial console to the 124 Spider's infotainment unit and install ID7 over it, on firmware 70.00.335 or 352 and on 59 to 70.00.100.
 # Not a step: most readers never need it.
 prev: false
 next: false
@@ -118,7 +119,8 @@ This has to be repeated after **every** later flash, because each one deletes ID
 
 Do this after the flash to 70.00.100. **On the stick**: an `XX` folder with the ID7 recovery scripts, as MZD-AIO 2.7.9 or
 later makes it: **Autorun & Recovery**, with "Recovery Via Serial Connection" and "Install ID_7 Recovery Scripts Pack"
-ticked<SourceCite ids="F-51" />. MZD-AIO often starts only while the computer is offline. Do not mix its contents with the
+ticked<SourceCite ids="F-51" />. Use MZD-AIO with the computer offline: it often starts only then, and
+[some of its links now lead to strangers](/security/link-safety#mzd-aio). Do not mix its contents with the
 `ID7_Recovery_XX` pack<SourceCite ids="C2-10" />.
 
 <TickSteps id="serial-v1">

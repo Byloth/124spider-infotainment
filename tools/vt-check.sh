@@ -36,7 +36,10 @@ set -uo pipefail
 MODE="${1:-hashes}"
 mkdir -p research
 
-vt_get() { curl -s --max-time 40 -H "x-apikey: ${VT_API_KEY}" "$1"; }
+# The key goes to curl through a pipe, not as an argument: arguments are visible to every user of the machine in the
+# process list. `printf` is part of the shell, so it does not appear there either.
+vt() { curl -s --config <(printf 'header = "x-apikey: %s"\n' "$VT_API_KEY") "$@"; }
+vt_get() { vt --max-time 40 "$1"; }
 
 parse_stats() {  # $1 = json -> "mal sus und"
   local j="$1"
@@ -85,8 +88,7 @@ https://github.com/Trevelopment/MZD-AIO/releases/download/v2.8.6/MZD-AIO-TI_Setu
   for u in $URLS; do
     [ -z "$u" ] && continue
     echo "url: $u"
-    curl -s --max-time 40 -H "x-apikey: ${VT_API_KEY}" \
-         --data-urlencode "url=$u" "https://www.virustotal.com/api/v3/urls" > /dev/null
+    vt --max-time 40 --data-urlencode "url=$u" "https://www.virustotal.com/api/v3/urls" > /dev/null
     sleep 16
     id=$(printf '%s' "$u" | base64 -w0 | tr -d '=' | tr '+/' '-_')
     resp=$(vt_get "https://www.virustotal.com/api/v3/urls/${id}")
@@ -128,7 +130,7 @@ if [ "$MODE" = "upload" ]; then
       [ -z "$ep" ] && { echo "  no upload_url"; printf '%s\t%s\t-\t-\t-\tupload-url-failed\n' "$rel" "$sz" >> "$OUT"; continue; }
     fi
 
-    resp=$(curl -s --max-time 900 -H "x-apikey: ${VT_API_KEY}" -F "file=@${f}" "$ep")
+    resp=$(vt --max-time 900 -F "file=@${f}" "$ep")
     aid=$(sed -n 's/.*"id": *"\([^"]*\)".*/\1/p' <<<"$resp" | head -1)
     if [ -z "$aid" ]; then
       echo "  upload failed"; printf '%s\t%s\t-\t-\t-\tupload-failed\n' "$rel" "$sz" >> "$OUT"; sleep 16; continue
@@ -152,4 +154,12 @@ if [ "$MODE" = "upload" ]; then
     fi
   done
   echo "-> $OUT"
+fi
+
+# Say it in the exit code too, so that nobody has to read the table to find out.
+flagged=$(grep -P '\t(MALICIOUS|suspicious)$' "${OUT:?unknown mode: ${MODE}}" || true)
+if [ -n "$flagged" ]; then
+  printf '\nFlagged by at least one scanner:\n%s\n' "$flagged" >&2
+  echo "One is known: the PDF guide by 68wooley, a false alarm (research/OPEN-QUESTIONS.md, item 5)." >&2
+  exit 1
 fi
