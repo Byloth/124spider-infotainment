@@ -1,7 +1,7 @@
 # TODO index
 
 The backlog for turning the research into the documentation site. Work the files in numeric order —
-the numbering *is* the dependency order.
+the numbering *is* the dependency order — except `13`, whose milestones set the order from here on.
 
 ## Checkbox convention
 
@@ -34,9 +34,10 @@ when every child is `[X]`.
 | 10 | [Pages · Recovery](10-pages-recovery.md) | 33 | `[~]` | Troubleshooting, downgrading, un-bricking |
 | 11 | [Pages · Reference](11-pages-reference.md) | 31 | `[ ]` | Sources, inventory, open questions, glossary, changelog |
 | 12 | [Verification](12-verification.md) | 28 | `[ ]` | Build, typecheck, lint, no-JS, dark mode, responsive, hash verifier |
+| 13 | [Review](13-review.md) | 77 | `[~]` | What a full review found, and the plan to fix it: safety text, tools, content, interface, delivery, repository (`13a`–`13f`) |
 | 99 | [Deferred](99-deferred.md) | 26 | `[ ]` | Deploy, i18n, binary hosting, the maintainer's own car |
 
-**500 tasks.** Update this table's state column as files progress.
+**500 tasks**, plus the 77 numbered ones of the review. Update this table's state column as files progress.
 
 The procedure (08) is split into **08a → 08b → 08c**, one file per delivery stage rather than one big
 file, because it is the safety-critical operational core: staging it lets the brick-risk half (08b) be
@@ -68,6 +69,10 @@ today serves a scam site.
 **07–11** follow the reader's own path, then the reference material that indexes it all.
 
 **12 continuously**, not just at the end. Run the automated checks per section.
+
+**13 does not wait its turn.** It was written after a review of everything above, and its first milestone (R1)
+corrects instructions that are already online, so it comes before the rest of 10. The order across 10–13 is in
+[13-review.md](13-review.md).
 
 ## Current state of the repository
 
