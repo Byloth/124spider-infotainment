@@ -5,16 +5,16 @@ and fast; the gaps are in what it does not check. Milestones are in [13-review.m
 
 ---
 
-- [ ] **#1** Take the component gallery off the public site (R1 · S)
+- [x] **#1** Take the component gallery off the public site (R1 · S)
   - `/dev/components` is live, is the first address in the sitemap, and is the **first search result for "checklist"**. Its demo list has 5 preparation items; the real one has 14. It also shows a deliberately broken citation.
-  - [ ] `srcExclude: process.env.NODE_ENV === "production" ? ["dev/**"] : []` in `config.mts`. `vitepress build` sets that variable, so the gallery stays available in `docs:dev`.
-  - [ ] Close "The development gallery" in `99`.
+  - [x] `srcExclude: process.env.NODE_ENV === "production" ? ["dev/**"] : []` in `config.mts`. `vitepress build` sets that variable, so the gallery stays available in `docs:dev`.
+  - [x] Close "The development gallery" in `99`.
   - **Done when:** `dist/dev` does not exist and the sitemap does not mention it.
 
 - [ ] **#2** Put the project's promises behind the gate (R2 · M)
   - `verify:data` runs in neither the hook nor CI. Changing one digit of a SHA-256 in `files.ts` passes every automatic check and would be published. No test reads the citations on the pages. The `<script>` blocks and component props of 23 Markdown pages are not type-checked: `:routes="['mp3only']"` passes.
   - Do the first two items before anything else in R2: they are a few lines, and they protect every later change.
-  - [ ] Run `bun run verify:data` in `.husky/pre-commit` and in the workflow. It takes under a second.
+  - [~] Run `bun run verify:data` in `.husky/pre-commit` and in the workflow. It takes under a second. *Missing: the workflow.*
   - [ ] Test: every id in every `<SourceCite ids>` under `docs/`, except `dev/`, resolves. All 525 do today.
   - [ ] Test: every internal link with a `#fragment` lands on an id in the built page. VitePress does not check this, and `13c` and `13d #9` move headings.
   - [ ] Type-check pages: `"vueCompilerOptions": { "vitePressExtensions": [".md"] }` in `tsconfig/app.json`, and include `../docs/**/*.md`. A trial run over the 30 pages gave no errors.

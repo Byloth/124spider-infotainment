@@ -21,6 +21,11 @@ export default defineConfig({
         "Apple CarPlay and Android Auto — a versioned, sourced, verified knowledge base.",
 
     base: BASE,
+
+    // The component gallery is for whoever works on the theme: `docs:dev` serves it, the published site does not.
+    // (`vitepress build` sets NODE_ENV before it reads this file.)
+    srcExclude: process.env.NODE_ENV === "production" ? ["dev/**"] : [],
+
     cleanUrls: true,
     lastUpdated: true,
     sitemap: { hostname: "https://byloth.github.io/124spider-infotainment/" },

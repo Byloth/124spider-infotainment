@@ -1,4 +1,27 @@
-NODE_ENV="production" bun run lint
-bun run typecheck
-bun run test
-bun run docs:build
+# The four checks do not depend on each other, so they run together. The build comes last: it is the
+# dead-link check, and there is no point in waiting for it when one of the others has failed.
+out=$(mktemp -d)
+trap 'rm -rf "$out"' EXIT
+
+check()
+{
+    NODE_ENV="$2" bun run "$1" > "$out/$1" 2>&1 || touch "$out/$1.failed"
+}
+
+check lint production &
+check typecheck &
+check test &
+check verify:data &
+wait
+
+for name in lint typecheck test verify:data
+do
+    if [ -e "$out/$name.failed" ]
+    then
+        cat "$out/$name"
+        failed=1
+    fi
+done
+[ -z "$failed" ] || exit 1
+
+bun run docs:build > "$out/build" 2>&1 || { cat "$out/build"; exit 1; }
