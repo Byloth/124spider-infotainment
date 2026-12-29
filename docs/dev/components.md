@@ -24,7 +24,6 @@ import HashTable from "@theme/components/HashTable.vue";
 import HashVerifier from "@theme/components/HashVerifier.vue";
 import LinkStatus from "@theme/components/LinkStatus.vue";
 import LinkTable from "@theme/components/LinkTable.vue";
-import MarketSelect from "@theme/components/MarketSelect.vue";
 import PartFinder from "@theme/components/PartFinder.vue";
 import RouteBranch from "@theme/components/RouteBranch.vue";
 import RouteWizard from "@theme/components/RouteWizard.vue";
@@ -57,10 +56,6 @@ A healthy link, a dead one, and the hijacked domain the old guides still point a
 
 The <GlossaryTip term="CMU" /> runs <GlossaryTip term="MZD Connect">Mazda's infotainment platform</GlossaryTip>,
 and the <GlossaryTip term="failsafe package" /> must be installed before the reinstall package.
-
-## MarketSelect
-
-<MarketSelect />
 
 ## VersionDecoder
 

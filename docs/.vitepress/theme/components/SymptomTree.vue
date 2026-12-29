@@ -1,10 +1,11 @@
 <script lang="ts" setup>
-    import { computed, ref } from "vue";
+    import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
 
     import SourceCite from "./SourceCite.vue";
 
     import { FAILURES } from "../../data/failures";
     import type { FailurePhase } from "../../data/types";
+    import { useReady } from "../../logic/profile";
 
     const phase = ref<FailurePhase | "">("");
 
@@ -24,6 +25,31 @@
         .map((p) => ({ ...p, rows: FAILURES.filter((f) => f.phase === p.value) }))
         .filter((g) => g.rows.length > 0));
 
+    // The pages link to single entries. A link that lands on a closed box, or on nothing because a filter hides
+    // it, reads as a broken link: open the entry and bring it into view.
+    const openTarget = async (): Promise<void> =>
+    {
+        const id = decodeURIComponent(location.hash.slice(1));
+        if (!FAILURES.some((f) => f.id === id)) { return; }
+
+        phase.value = "";
+        await nextTick();
+
+        const entry = document.getElementById(id);
+        if (!(entry instanceof HTMLDetailsElement)) { return; }
+
+        entry.open = true;
+        entry.scrollIntoView();
+    };
+    onMounted(() =>
+    {
+        void openTarget();
+        window.addEventListener("hashchange", openTarget);
+    });
+    onUnmounted(() => window.removeEventListener("hashchange", openTarget));
+
+    const ready = useReady();
+
     const shown = computed(() => groups.value.reduce((n, g) => n + g.rows.length, 0));
     const bench = computed(() => groups.value
         .flatMap((g) => g.rows)
@@ -32,9 +58,11 @@
 
 <template>
     <div class="symptom-tree">
-        <div class="controls">
+        <div class="table-controls">
             <label for="sym-phase">When did it happen?</label>
-            <select id="sym-phase" v-model="phase">
+            <select id="sym-phase"
+                    v-model="phase"
+                    :disabled="!ready">
                 <option value="">
                     Any time
                 </option>
@@ -68,8 +96,10 @@
                      class="failure">
                 <summary>
                     {{ f.symptom }}
-                    <span class="severity" :class="f.severity">{{ f.severity }}</span>
-                    <span v-if="f.bench" class="severity">bench</span>
+                    <span class="tag" :class="{ danger: f.severity === 'brick', warn: f.severity === 'serious' }">
+                        {{ f.severity }}
+                    </span>
+                    <span v-if="f.bench" class="tag">bench</span>
                 </summary>
 
                 <p class="label">
@@ -105,47 +135,7 @@
 <style lang="scss" scoped>
 .symptom-tree { margin: 16px 0; }
 
-.controls
-{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    margin: 16px 0 12px;
-
-    label { font-size: 14px; font-weight: 600; }
-
-    select
-    {
-        padding: 6px 10px;
-
-        border: 1px solid var(--vp-c-border);
-        border-radius: 8px;
-
-        background-color: var(--vp-c-bg);
-        color: var(--vp-c-text-1);
-        font-family: inherit;
-        font-size: 14px;
-
-        transition: color .25s, border-color .25s, background-color .25s;
-
-        &:focus { border-color: var(--vp-c-brand-1); }
-    }
-}
-
-.count
-{
-    margin-left: auto;
-    color: var(--vp-c-text-2);
-    font-size: 13px;
-}
-
-.brick-note
-{
-    margin: 0 0 12px;
-    color: var(--vp-c-text-2);
-    font-size: 13px;
-}
+.brick-note { margin: 0 0 12px; color: var(--vp-c-text-2); font-size: 14px; }
 
 .group-title { margin: 24px 0 8px; }
 
@@ -153,9 +143,13 @@
 {
     margin-bottom: 8px;
     padding: 12px 16px;
+    scroll-margin-top: 80px;
 
     border: 1px solid var(--vp-c-divider);
     border-radius: 8px;
+
+    // Where a link brought the reader.
+    &:target { border-color: var(--vp-c-brand-1); }
 
     summary
     {
@@ -163,58 +157,12 @@
         font-weight: 600;
         line-height: 24px;
     }
+
+    ul { margin: 0; padding-left: 20px; font-size: 15px; line-height: 24px; }
 }
 
-.severity
-{
-    display: inline-block;
-    margin-left: 6px;
-    padding: 0 8px;
-    border-radius: 12px;
+.label { margin: 12px 0 4px; font-size: 14px; font-weight: 600; }
 
-    background-color: var(--vp-c-default-soft);
-    color: var(--vp-c-text-2);
-    font-size: 11px;
-    line-height: 18px;
-
-    &.brick
-    {
-        background-color: var(--vp-c-danger-soft);
-        color: var(--vp-c-danger-1);
-    }
-    &.serious
-    {
-        background-color: var(--vp-c-warning-soft);
-        color: var(--vp-c-warning-1);
-    }
-}
-
-.label
-{
-    margin: 12px 0 4px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-ul
-{
-    margin: 0;
-    padding-left: 20px;
-    font-size: 14px;
-    line-height: 22px;
-}
-
-.sources
-{
-    margin: 12px 0 0;
-    color: var(--vp-c-text-2);
-    font-size: 13px;
-}
-
-.caveat
-{
-    margin: 12px 0 0;
-    color: var(--vp-c-text-2);
-    font-size: 13px;
-}
+.sources,
+.caveat { margin: 12px 0 0; color: var(--vp-c-text-2); font-size: 14px; line-height: 22px; }
 </style>

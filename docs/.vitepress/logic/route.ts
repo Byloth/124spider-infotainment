@@ -16,12 +16,10 @@
  * Rules from `research/PROCEDURE-DRAFT.md` §0 and `research/FIRMWARE-MATRIX.md` §1 and §4.
  */
 
-import { FIRMWARE } from "../data/firmware";
 import type { Route } from "../data/types";
 
+import { firmwareFor } from "./lookup";
 import { versionOrdinal } from "./version";
-
-export const ROUTES: readonly Route[] = ["id7-from-usb", "serial-or-mp3", "id7v2-serial", "mp3-only"];
 
 export type Id7State = "yes" | "no" | "unknown";
 
@@ -33,14 +31,12 @@ export const routeFor = (version: string, id7: Id7State): Route | undefined =>
 {
     // Only answer for versions the data actually knows about; an unrecognised string means we have no
     // grounds for an answer, and inventing one here would be worse than saying nothing.
-    const known = FIRMWARE.some((f) => f.id === version || f.label.includes(version));
-    if (!known) { return undefined; }
+    if (firmwareFor(version) === undefined) { return undefined; }
 
     const n = versionOrdinal(version);
-    if (Number.isNaN(n)) { return undefined; }
 
-    // 70.00.367 and everything above it: the serial credentials are gone, and updates are signed, so
-    // the mp3 method is the only way in.
+    // 70.00.367 and everything above it: the serial credentials are gone. On 74.x that leaves the mp3 method. On
+    // 367 a downgrade to 352 or 335 reopens the serial route as well; `advice.ts` lays out both.
     if (n >= V70_367) { return "mp3-only"; }
 
     // 70.00.335 and 70.00.352: neutralizeid7 has run. ID7 cannot have survived, whatever the reader

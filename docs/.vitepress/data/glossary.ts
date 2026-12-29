@@ -142,6 +142,9 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     }
 ];
 
+/** The anchor of a term on the glossary page. */
+export const glossaryId = ({ term }: GlossaryTerm): string => term.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
 export const glossaryFor = (term: string): GlossaryTerm | undefined =>
 {
     const wanted = term.trim().toLowerCase();

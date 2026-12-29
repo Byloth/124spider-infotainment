@@ -19,7 +19,7 @@
 import { describe, expect, it } from "vitest";
 
 import { FAILURES } from "../docs/.vitepress/data/failures";
-import { ARTIFACTS } from "../docs/.vitepress/data/files";
+import { ARTIFACTS, statusOf } from "../docs/.vitepress/data/files";
 import { DOWNGRADE_PATHS, FIRMWARE, POINTS_OF_NO_RETURN } from "../docs/.vitepress/data/firmware";
 import { GLOSSARY } from "../docs/.vitepress/data/glossary";
 import { LINKS } from "../docs/.vitepress/data/links";
@@ -114,6 +114,45 @@ describe("failure instructions", () =>
             "technician-interrupted-update"
         ]);
         expect(FAILURES.filter((f) => f.severity === "brick" && f.bench !== true)).toEqual([]);
+    });
+});
+
+describe("file status", () =>
+{
+    it("follows from the evidence recorded for each file", () =>
+    {
+        for (const a of ARTIFACTS)
+        {
+            const firstHand = a.provenance !== "community-bundle";
+            const backed = firstHand || (a.publishedHashes ?? 0) >= 2;
+
+            // "Verified" is the one word a reader will act on, so it takes both: a known origin and a clean scan.
+            expect(statusOf(a).id === "verified", a.filename).toBe(backed && a.scan === "clean");
+        }
+    });
+
+    it("never says a second-hand file is as good as one from its author", () =>
+    {
+        const secondHand = ARTIFACTS.filter((a) => a.provenance === "community-bundle" && (a.publishedHashes ?? 0) < 2);
+
+        expect(secondHand.length).toBeGreaterThan(0);
+        expect(secondHand.map((a) => statusOf(a).id).filter((s) => s === "verified" || s === "genuine")).toEqual([]);
+    });
+});
+
+describe("firmware evidence", () =>
+{
+    it("does not claim to be sure of something nobody has reported", () =>
+    {
+        const claims = FIRMWARE.flatMap((f) => [f.carplay, f.usbTweaksOutOfTheBox, f.id7v1Survives, ...f.otherRoutes]
+            .map((s) => ({ id: f.id, ...s })));
+
+        expect(claims.filter((c) => (c.available === "unknown") !== (c.confidence === "unknown"))).toEqual([]);
+    });
+
+    it("cites a source on every row", () =>
+    {
+        expect(FIRMWARE.filter((f) => f.sourceIds.length === 0).map((f) => f.id)).toEqual([]);
     });
 });
 

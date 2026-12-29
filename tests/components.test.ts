@@ -16,14 +16,22 @@ import type { Component } from "vue";
 import { describe, expect, it } from "vitest";
 
 import DowngradeMatrix from "../docs/.vitepress/theme/components/DowngradeMatrix.vue";
+import FirmwareMatrix from "../docs/.vitepress/theme/components/FirmwareMatrix.vue";
+import FlashTimer from "../docs/.vitepress/theme/components/FlashTimer.vue";
+import HashTable from "../docs/.vitepress/theme/components/HashTable.vue";
+import HashVerifier from "../docs/.vitepress/theme/components/HashVerifier.vue";
 import LinkTable from "../docs/.vitepress/theme/components/LinkTable.vue";
 import PartFinder from "../docs/.vitepress/theme/components/PartFinder.vue";
+import RouteBranch from "../docs/.vitepress/theme/components/RouteBranch.vue";
+import RouteWizard from "../docs/.vitepress/theme/components/RouteWizard.vue";
 import SourceCite from "../docs/.vitepress/theme/components/SourceCite.vue";
 import SourceTable from "../docs/.vitepress/theme/components/SourceTable.vue";
 import SymptomTree from "../docs/.vitepress/theme/components/SymptomTree.vue";
+import VersionDecoder from "../docs/.vitepress/theme/components/VersionDecoder.vue";
 
 import { FAILURES } from "../docs/.vitepress/data/failures";
-import { DOWNGRADE_PATHS } from "../docs/.vitepress/data/firmware";
+import { ARTIFACTS, statusOf } from "../docs/.vitepress/data/files";
+import { DOWNGRADE_PATHS, FIRMWARE } from "../docs/.vitepress/data/firmware";
 
 import { isHostile, LINKS } from "../docs/.vitepress/data/links";
 import { PARTS } from "../docs/.vitepress/data/parts";
@@ -295,5 +303,74 @@ describe("DowngradeMatrix", () =>
         expect(missing).toEqual([]);
         expect(html.match(/class="cite"/g) ?? []).toHaveLength(DOWNGRADE_PATHS.length);
         expect(html).not.toContain("Unregistered");
+    });
+});
+
+describe("without JavaScript", () =>
+{
+    // `renderToString` is exactly that reader's page: nothing has mounted, nothing is stored, nothing can be clicked.
+    // The rule is that they still see everything, and are not offered controls that cannot work.
+
+    it("the matrix shows every version, with every way in and every note", async () =>
+    {
+        const html = await render(FirmwareMatrix);
+
+        for (const f of FIRMWARE)
+        {
+            expect(html, f.id).toContain(escape(f.label));
+            for (const { note } of [f.carplay, f.usbTweaksOutOfTheBox, f.id7v1Survives, ...f.otherRoutes])
+            {
+                if (note !== undefined) { expect(html, f.id).toContain(escape(note)); }
+            }
+        }
+    });
+
+    it("the hash list shows every hash and says what each status means", async () =>
+    {
+        const html = await render(HashTable);
+
+        for (const a of ARTIFACTS)
+        {
+            expect(html, a.filename).toContain(a.sha256);
+            expect(html, a.filename).toContain(escape(statusOf(a).meaning));
+        }
+    });
+
+    it("a route block is whole and unmarked", async () =>
+    {
+        const html = await renderToString(createSSRApp({
+            render: () => h(RouteBranch, { routes: ["mp3-only"] }, { default: () => "THE STEPS" })
+        }));
+
+        expect(html).toContain("THE STEPS");
+        expect(html).not.toMatch(/your route|class="route-branch other/);
+    });
+
+    it("the wizard, the timer and the hash check say what to do instead", async () =>
+    {
+        expect(await render(RouteWizard)).toContain("read the full route table");
+        expect(await render(FlashTimer)).toContain("Set a 20-minute alarm");
+        expect(await render(HashVerifier)).toContain("certutil");
+    });
+
+    it("no control is offered that cannot work", async () =>
+    {
+        const components = { FirmwareMatrix,
+            FlashTimer,
+            HashTable,
+            HashVerifier,
+            PartFinder,
+            RouteWizard,
+            SourceTable,
+            SymptomTree,
+            VersionDecoder };
+
+        for (const [name, component] of Object.entries(components))
+        {
+            const html = await render(component as Component);
+            const live = html.match(/<(?:button|select|input)\b(?![^>]*\bdisabled)[^>]*>/g);
+
+            expect(live ?? [], name).toEqual([]);
+        }
     });
 });

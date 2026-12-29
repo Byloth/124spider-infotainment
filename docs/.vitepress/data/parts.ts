@@ -215,6 +215,3 @@ export const PARTS: readonly Part[] = [
         sourceIds: ["C2-08", "F-60"]
     }
 ];
-
-export const partsForMarket = (market: Market): Part[] =>
-    PARTS.filter((p) => p.markets === "all" || p.markets.includes(market));

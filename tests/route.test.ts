@@ -15,7 +15,8 @@
 import { describe, expect, it } from "vitest";
 
 import { FIRMWARE } from "../docs/.vitepress/data/firmware";
-import { ROUTES, routeFor } from "../docs/.vitepress/logic/route";
+import { routeFor } from "../docs/.vitepress/logic/route";
+import type { Id7State } from "../docs/.vitepress/logic/route";
 
 describe("routeFor", () =>
 {
@@ -106,13 +107,29 @@ describe("routeFor", () =>
         expect(unrouted).toEqual([]);
     });
 
-    it("only ever returns a route the type allows", () =>
+    it("never contradicts what the matrix says about the same build", () =>
     {
-        const returned = new Set(FIRMWARE.map((f) => routeFor(f.id, "no")));
-
-        for (const route of returned)
+        // Thresholds and table are written separately, so a slip in either shows up as a disagreement. This is
+        // checked against the fields a reader sees, without repeating any version number here.
+        const STATES: Id7State[] = ["yes", "no", "unknown"];
+        const contradictions = FIRMWARE.flatMap((f) => STATES.flatMap((id7) =>
         {
-            expect(ROUTES).toContain(route);
-        }
+            const route = routeFor(f.id, id7);
+            const methods = f.otherRoutes.map((r) => r.method);
+            const usbOpen = f.usbTweaksOutOfTheBox.available === true;
+            const id7Lives = f.id7v1Survives.available;
+
+            const ok = {
+                // Only where USB still installs ID7, or where it is there and survives.
+                "id7-from-usb": usbOpen || (id7 === "yes" && id7Lives !== false),
+                "serial-or-mp3": !usbOpen && id7Lives !== false && id7 !== "yes",
+                "id7v2-serial": methods.includes("id7v2-at-install"),
+                "mp3-only": id7Lives === false && !methods.includes("id7v2-at-install") && !methods.includes("serial")
+            };
+
+            return route !== undefined && ok[route] ? [] : [`${f.id}, ID7 ${id7}: ${route}`];
+        }));
+
+        expect(contradictions).toEqual([]);
     });
 });

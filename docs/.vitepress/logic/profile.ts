@@ -2,7 +2,7 @@
  * What the site remembers about the reader's car.
  *
  * One composable, one `localStorage` key, consumed by every component that adapts itself. It is
- * deliberately the *only* shared state on the site: a store would add an SSR hydration problem for no
+ * deliberately the *only* shared state about the car: a store would add an SSR hydration problem for no
  * gain, and VitePress already owns routing.
  *
  * ## The rule this file exists to serve
@@ -14,81 +14,55 @@
  *
  * Getting this wrong produces two failures at once: a hydration mismatch, and a page that hides
  * safety-critical information from a reader whose browser did not run our JavaScript.
+ *
+ * The decisions themselves are in `advice.ts` and `profile-shape.ts`, which need neither Vue nor a browser.
  */
 
 import { useStorage } from "@vueuse/core";
 import { computed, onMounted, ref } from "vue";
 import type { ComputedRef, Ref } from "vue";
 
-import type { Market, Route } from "../data/types";
-import { routeFor } from "./route";
-import type { Id7State } from "./route";
-import { parseVersion } from "./version";
-
-export interface Profile
-{
-    market: Market | null;
-    /** The 3-inch display cannot be upgraded at all, so this is a hard gate on eligibility. */
-    display: "7-inch" | "3-inch" | null;
-    /** Exactly as the reader typed it; parsed on demand rather than stored parsed. */
-    version: string | null;
-    id7: Id7State;
-    hubFitted: boolean | null;
-}
-
-const EMPTY: Profile = {
-    market: null,
-    display: null,
-    version: null,
-    id7: "unknown",
-    hubFitted: null
-};
-
-const STORAGE_KEY = "124spider:profile";
+import type { Route } from "../data/types";
+import { adviceFor, routeOf } from "./advice";
+import type { Advice } from "./advice";
+import { emptyProfile, readProfile } from "./profile-shape";
+import type { Profile } from "./profile-shape";
 
 export interface UseProfile
 {
     profile: Ref<Profile>;
     /** False until mounted. Gate personalisation on this, never content. */
     ready: Ref<boolean>;
-    /** True once the reader has told us anything at all. */
-    known: ComputedRef<boolean>;
-    parsedVersion: ComputedRef<ReturnType<typeof parseVersion>>;
+    advice: ComputedRef<Advice>;
     /** The applicable procedure, or undefined while we do not know enough. */
     route: ComputedRef<Route | undefined>;
     reset: () => void;
 }
 
-export const useProfile = (): UseProfile =>
+/** False on the server and until the page is mounted: the gate for anything that needs JavaScript to work. */
+export const useReady = (): Ref<boolean> =>
 {
-    // VueUse returns the default when `window` is absent, so this is safe to call during SSR.
-    const profile = useStorage<Profile>(STORAGE_KEY, { ...EMPTY }, undefined, {
-        mergeDefaults: true
-    });
-
     const ready = ref(false);
     onMounted(() => { ready.value = true; });
 
-    const known = computed(() => ready.value && (
-        profile.value.market !== null ||
-        profile.value.version !== null ||
-        profile.value.display !== null
-    ));
+    return ready;
+};
 
-    const parsedVersion = computed(() =>
-        (profile.value.version === null ? undefined : parseVersion(profile.value.version)));
-
-    const route = computed(() =>
-    {
-        if (!ready.value) { return undefined; }
-
-        const parsed = parsedVersion.value;
-        if (parsed === undefined) { return undefined; }
-
-        return routeFor(parsed.version + (parsed.revision ?? ""), profile.value.id7);
+export const useProfile = (): UseProfile =>
+{
+    // VueUse returns the default when `window` is absent, so this is safe to call during SSR. The serializer
+    // is also the guard against a damaged or outdated profile, from this tab or another one.
+    const profile = useStorage<Profile>("124spider:profile", emptyProfile(), undefined, {
+        serializer: { read: readProfile, write: JSON.stringify }
     });
 
-    const reset = (): void => { profile.value = { ...EMPTY }; };
+    const ready = useReady();
 
-    return { profile, ready, known, parsedVersion, route, reset };
+    return {
+        profile: profile,
+        ready: ready,
+        advice: computed(() => adviceFor(profile.value)),
+        route: computed(() => ready.value ? routeOf(profile.value) : undefined),
+        reset: () => { profile.value = emptyProfile(); }
+    };
 };

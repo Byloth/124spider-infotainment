@@ -9,28 +9,40 @@
 
 <template>
     <div class="downgrade-matrix">
-        <table>
+        <table class="data-table stack" role="table">
             <thead>
-                <tr>
-                    <th>Is it possible?</th>
-                    <th>From</th>
-                    <th>To</th>
-                    <th>What to know</th>
+                <tr role="row">
+                    <th role="columnheader">
+                        Is it possible?
+                    </th>
+                    <th role="columnheader">
+                        From
+                    </th>
+                    <th role="columnheader">
+                        To
+                    </th>
+                    <th role="columnheader">
+                        What to know
+                    </th>
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="(r, i) in DOWNGRADE_PATHS" :key="i">
+                <tr v-for="(r, i) in DOWNGRADE_PATHS"
+                    :key="i"
+                    role="row">
                     <!-- The verdict comes first: on a phone it is the one column that is always on screen. -->
-                    <td>
+                    <td role="cell">
                         <strong>{{ r.method }}</strong>
                     </td>
-                    <td>
+                    <td role="cell" data-label="From">
                         {{ r.from }}
                     </td>
-                    <td>
+                    <td role="cell" data-label="To">
                         {{ r.to }}
                     </td>
-                    <td class="caveat">
+                    <td role="cell"
+                        data-label="What to know"
+                        class="caveat">
                         {{ r.caveat }}<SourceCite :ids="r.sourceIds.join(',')" />
                     </td>
                 </tr>
@@ -42,34 +54,5 @@
 <style lang="scss" scoped>
 .downgrade-matrix { margin: 16px 0; }
 
-table
-{
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-
-    border-collapse: collapse;
-    font-size: 14px;
-}
-
-th,
-td
-{
-    padding: 8px 10px;
-    border-bottom: 1px solid var(--vp-c-divider);
-    text-align: left;
-    vertical-align: top;
-}
-
-th { background-color: var(--vp-c-bg-soft); font-weight: 600; }
-
-.nowrap { white-space: nowrap; }
-
-.caveat
-{
-    margin-top: 4px;
-    color: var(--vp-c-text-2);
-    font-size: 13px;
-    line-height: 20px;
-}
+.caveat { color: var(--vp-c-text-2); }
 </style>

@@ -27,7 +27,7 @@
             </p>
             <p>
                 It publishes hashes and provenance so you can verify whatever you obtained, wherever you
-                obtained it. Check what you downloaded against the table below before you flash anything.
+                obtained it. Check what you downloaded before you flash anything.
             </p>
         </div>
 
@@ -58,7 +58,7 @@ li
 .checked
 {
     display: block;
-    color: var(--vp-c-text-3);
-    font-size: 12px;
+    color: var(--vp-c-text-2);
+    font-size: 13px;
 }
 </style>

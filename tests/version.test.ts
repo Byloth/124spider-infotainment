@@ -88,6 +88,23 @@ describe("parseVersion", () =>
         expect(parseVersion("  70.00.100A   EU   N  ")?.version).toBe("70.00.100");
     });
 
+    it("accepts the separators owners write it with", () =>
+    {
+        for (const text of ["56.00.521-EU-N", "56.00.521_EU_N", "56.00.521, EU N", "56.00.521 - EU - N"])
+        {
+            expect(parseVersion(text), text).toMatchObject({ version: "56.00.521", market: "EU", navProtocol: "N" });
+        }
+    });
+
+    it("reads a firmware filename, which has the market first", () =>
+    {
+        expect(parseVersion("cmu150_ADR_70.00.100A_failsafe.up"))
+            .toMatchObject({ version: "70.00.100", revision: "A", market: "ADR", file: "failsafe" });
+        expect(parseVersion("cmu150_EU_70.00.335C_update (1).up"))
+            .toMatchObject({ version: "70.00.335", revision: "C", market: "EU", file: "update" });
+        expect(parseVersion("cmu150_XX_70.00.100A_failsafe.up")).toBeUndefined();
+    });
+
     it("rejects nonsense", () =>
     {
         expect(parseVersion("")).toBeUndefined();

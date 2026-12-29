@@ -14,7 +14,7 @@
 
 import { describe, expect, it } from "vitest";
 
-import { Sha256, sha256OfStream } from "../docs/.vitepress/logic/sha256";
+import { lengthInBits, Sha256, sha256OfStream } from "../docs/.vitepress/logic/sha256";
 
 const nativeDigest = async (bytes: Uint8Array): Promise<string> =>
 {
@@ -81,17 +81,26 @@ describe("Sha256", () =>
         }
     });
 
-    it("handles input larger than 512 MB worth of length bookkeeping", async () =>
+    it("handles many whole blocks arriving at once", async () =>
     {
-        // Not actually 512 MB — but the length field is 64-bit and must be written big-endian. Feed
-        // enough to exercise the high half being zero and the low half being large.
         const chunk = new Uint8Array(64 * 1024).fill(0x41);
         const hasher = new Sha256();
         for (let i = 0; i < 64; i += 1) { hasher.update(chunk); }
 
-        const whole = new Uint8Array(64 * 1024 * 64).fill(0x41);
+        expect(hasher.digest()).toBe(await nativeDigest(new Uint8Array(64 * 1024 * 64).fill(0x41)));
+    });
 
-        expect(hasher.digest()).toBe(await nativeDigest(whole));
+    it("writes the length of a file over 512 MB in two halves", () =>
+    {
+        // No test can afford to hash 2.4 GB, and a mistake here shows only on files that large: it would call every
+        // reinstall image on the site corrupt. BigInt does the same sum without any of the limits.
+        for (const bytes of [0, 1, (2 ** 29) - 1, 2 ** 29, (2 ** 29) + 1, 925_592_239, 2_355_206_863, 2 ** 40])
+        {
+            const { high, low } = lengthInBits(bytes);
+
+            expect((BigInt(high) << 32n) + BigInt(low), `${bytes} bytes`).toBe(BigInt(bytes) * 8n);
+            expect(low, `${bytes} bytes`).toBeLessThan(2 ** 32);
+        }
     });
 
     it("refuses to be used after digesting", () =>
@@ -140,6 +149,21 @@ describe("sha256OfStream", () =>
 
         // Progress must be monotonic and end at the true total, or the UI lies about how far it is.
         expect(seen).toEqual([100, 200, 300]);
+    });
+
+    it("stops when it is cancelled, and lets go of the file", async () =>
+    {
+        const abort = new AbortController();
+        let released = false;
+        const endless = new ReadableStream<Uint8Array>({
+            pull(controller) { controller.enqueue(new Uint8Array(64)); },
+            cancel() { released = true; }
+        });
+
+        const digest = sha256OfStream(endless, (n) => (n > 1000 ? abort.abort() : undefined), abort.signal);
+
+        await expect(digest).rejects.toThrow(/abort/i);
+        expect(released).toBe(true);
     });
 
     it("digests an empty stream", async () =>

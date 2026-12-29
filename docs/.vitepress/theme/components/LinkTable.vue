@@ -38,35 +38,45 @@
 
 <template>
     <div class="link-table">
-        <table>
+        <table class="data-table stack" role="table">
             <thead>
-                <tr>
-                    <th>What it was</th>
-                    <th>Host</th>
-                    <th>Checked</th>
+                <tr role="row">
+                    <th role="columnheader">
+                        What it was
+                    </th>
+                    <th role="columnheader">
+                        Host
+                    </th>
+                    <th role="columnheader">
+                        Checked
+                    </th>
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="link in sorted" :key="link.url">
-                    <td>
+                <tr v-for="link in sorted"
+                    :key="link.url"
+                    role="row">
+                    <td role="cell">
                         <!-- Delegated on purpose: LinkStatus refuses to make a hijacked destination
                              clickable, and that guarantee must hold here too. -->
                         <LinkStatus :url="link.url" :label="link.label" />
                     </td>
-                    <td class="host">
+                    <td role="cell"
+                        data-label="Host"
+                        class="host">
                         <code>{{ link.host }}</code>
                     </td>
-                    <td class="checked">
+                    <td role="cell"
+                        data-label="Checked"
+                        class="checked">
                         {{ link.lastChecked }}
                     </td>
                 </tr>
             </tbody>
         </table>
 
-        <p class="footnote">
-            {{ sorted.length }} entries. Every external link on this site resolves through this register,
-            so a host cannot rot silently — but a date here is when <em>we</em> last looked, not a promise
-            about today.
+        <p class="table-note">
+            {{ sorted.length }} entries. The date is when <em>we</em> last looked, not a promise about today.
         </p>
     </div>
 </template>
@@ -74,45 +84,11 @@
 <style lang="scss" scoped>
 .link-table { margin: 16px 0; }
 
-table
+.host code { font-size: 12px; overflow-wrap: anywhere; }
+.checked { color: var(--vp-c-text-2); font-size: 13px; }
+
+@media (min-width: 640px)
 {
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-
-    border-collapse: collapse;
-    font-size: 14px;
-}
-
-th,
-td
-{
-    padding: 10px;
-    border-bottom: 1px solid var(--vp-c-divider);
-    text-align: left;
-    vertical-align: top;
-}
-
-th
-{
-    background-color: var(--vp-c-bg-soft);
-    font-weight: 600;
-}
-
-.host code { font-size: 12px; }
-
-.checked
-{
-    color: var(--vp-c-text-3);
-    font-size: 13px;
-    white-space: nowrap;
-}
-
-.footnote
-{
-    margin: 8px 0 0;
-    color: var(--vp-c-text-2);
-    font-size: 13px;
-    line-height: 20px;
+    .checked { white-space: nowrap; }
 }
 </style>

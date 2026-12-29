@@ -1,51 +1,76 @@
 <script lang="ts" setup>
-    import { computed, ref } from "vue";
+    import { computed, onMounted, ref, watch } from "vue";
 
-    import { FIRMWARE } from "../../data/firmware";
-    import { formatVersion, parseVersion } from "../../logic/version";
-    import { ROUTE_LABELS, routeFor } from "../../logic/route";
+    import type { Market } from "../../data/types";
+    import { firmwareFor, neighbours } from "../../logic/lookup";
     import { useProfile } from "../../logic/profile";
+    import { ROUTE_LABELS, routeFor } from "../../logic/route";
+    import { formatVersion, parseVersion } from "../../logic/version";
+
+    const props = defineProps<{
+        /**
+         * Inside the wizard, which gives the route itself: the version is taken as soon as it reads as one, and nothing
+         * here repeats or anticipates the answer.
+         */
+        embedded?: boolean;
+    }>();
 
     const { profile, ready } = useProfile();
 
     const input = ref("");
     const parsed = computed(() => (input.value.trim() === "" ? undefined : parseVersion(input.value)));
+    const entry = computed(() => (parsed.value === undefined ? undefined : firmwareFor(parsed.value.version)));
+    const near = computed(() => (parsed.value === undefined ? {} : neighbours(parsed.value.version)));
 
-    const entry = computed(() =>
-    {
-        if (parsed.value === undefined) { return undefined; }
+    const route = computed(() => (parsed.value === undefined ?
+        undefined :
+        routeFor(parsed.value.version, ready.value ? profile.value.id7 : "unknown")));
 
-        return FIRMWARE.find((f) => f.id.startsWith(parsed.value!.version)) ??
-            FIRMWARE.find((f) => f.label.includes(parsed.value!.version));
-    });
+    const assumption = computed(() => (ready.value && profile.value.id7 === "yes" ?
+        "with ID7 installed, as you said" :
+        "assuming ID7 is not installed"));
 
-    const route = computed(() =>
-    {
-        if (parsed.value === undefined) { return undefined; }
+    const NAVIGATION = { N: "NNG / iGO", M: "Matsukone (Japan)" };
 
-        return routeFor(parsed.value.version + (parsed.value.revision ?? ""), "unknown");
-    });
-
+    // The string names the market, so it answers that question too, unless the reader has already answered it. What was
+    // filled in here can be corrected from here; what the reader chose cannot, and a disagreement is shown to them.
+    let filledIn: Market | null = null;
     const remember = (): void =>
     {
-        if (parsed.value === undefined) { return; }
+        profile.value.version = parsed.value?.raw ?? null;
 
-        profile.value.version = parsed.value.raw;
-        if (parsed.value.market !== undefined) { profile.value.market = parsed.value.market; }
+        const market = parsed.value?.market;
+        if (market === undefined || (profile.value.market !== null && profile.value.market !== filledIn)) { return; }
+
+        profile.value.market = market;
+        filledIn = market;
     };
+
+    onMounted(() =>
+    {
+        if (props.embedded) { input.value = profile.value.version ?? ""; }
+    });
+    watch(parsed, () => (props.embedded ? remember() : undefined));
 </script>
 
 <template>
     <div class="version-decoder">
-        <label for="vd-input">Paste what your car shows</label>
+        <p v-if="!ready" class="hint">
+            Decoding a version needs JavaScript. Without it, compare your string with
+            <a href="#the-on-screen-string">the explanation of its parts</a> on the regions page.
+        </p>
+
+        <label for="vd-input">Type what your car shows, or a firmware filename</label>
         <input id="vd-input"
                v-model="input"
                type="text"
                placeholder="70.00.100A EU N"
                autocomplete="off"
-               spellcheck="false" />
+               autocapitalize="characters"
+               spellcheck="false"
+               :disabled="!ready" />
         <p class="hint">
-            <code>HOME → SETTINGS → SYSTEM → ABOUT → VERSION INFORMATION</code>
+            On the car: Home → Settings → System → About → Version information
         </p>
 
         <div v-if="input.trim() !== '' && parsed === undefined" class="custom-block warning">
@@ -53,45 +78,63 @@
                 Not recognised
             </p>
             <p>
-                That does not look like a version string. It should read like <code>70.00.100A EU N</code>
-                — three numbers, an optional revision letter, then the market and the navigation protocol.
-                If the market is one this guide does not cover, the decoder refuses rather than guessing:
-                pointing you at another region's firmware would be worse than saying nothing.
+                It should read like <code>70.00.100A EU N</code>: three numbers, sometimes a letter, then the market and
+                the navigation engine. If the market is not one this guide knows, the decoder refuses rather than
+                guesses, because pointing you at another region's firmware would be worse than saying nothing.
             </p>
         </div>
 
-        <dl v-if="parsed" class="result">
-            <div><dt>Version</dt><dd>{{ parsed.version }}</dd></div>
-            <div><dt>Revision</dt><dd>{{ parsed.revision ?? "none" }}</dd></div>
-            <div><dt>Market</dt><dd>{{ parsed.market ?? "not stated" }}</dd></div>
-            <div>
-                <dt>Navigation</dt>
-                <dd>
-                    {{ parsed.navProtocol === "M" ? "Matsukone (Japan)" :
-                        parsed.navProtocol === "N" ? "NNG / iGO" : "not stated" }}
-                </dd>
-            </div>
-            <div><dt>Canonical form</dt><dd><code>{{ formatVersion(parsed) }}</code></dd></div>
-            <div v-if="route">
-                <dt>Your route</dt><dd>{{ ROUTE_LABELS[route] }}</dd>
-            </div>
-        </dl>
+        <template v-if="parsed">
+            <dl class="result">
+                <div><dt>Version</dt><dd>{{ parsed.version }}</dd></div>
+                <div><dt>Revision</dt><dd>{{ parsed.revision ?? "none" }}</dd></div>
+                <div><dt>Market</dt><dd>{{ parsed.market ?? "not stated" }}</dd></div>
+                <div v-if="parsed.file">
+                    <dt>Package</dt><dd>{{ parsed.file }}</dd>
+                </div>
+                <div v-else>
+                    <dt>Navigation</dt><dd>{{ parsed.navProtocol ? NAVIGATION[parsed.navProtocol] : "not stated" }}</dd>
+                </div>
+                <div v-if="!parsed.file">
+                    <dt>The car writes</dt><dd><code>{{ formatVersion(parsed) }}</code></dd>
+                </div>
+                <div v-if="route && !embedded">
+                    <dt>Route</dt>
+                    <dd>
+                        {{ ROUTE_LABELS[route] }}
+                        <span class="assumed">{{ assumption }}</span>
+                    </dd>
+                </div>
+            </dl>
 
-        <div v-if="entry" class="entry">
-            <p class="entry-notes">
+            <p v-if="entry" class="notes">
                 {{ entry.notes }}
+                <strong v-if="entry.pointOfNoReturn" class="pnr">
+                    This is point of no return {{ entry.pointOfNoReturn }}.
+                </strong>
             </p>
-            <p v-if="entry.pointOfNoReturn" class="pnr">
-                This is point of no return {{ entry.pointOfNoReturn }}.
-            </p>
-        </div>
+            <div v-else class="custom-block warning">
+                <p class="custom-block-title">
+                    This site has no information about {{ parsed.version }}
+                </p>
+                <p>
+                    No source it has read mentions this build, so it gives no route.
+                    <template v-if="near.below">
+                        The nearest documented build below it is {{ near.below.label }}<template v-if="near.above">
+                            , and above it {{ near.above.label }}
+                        </template>.
+                    </template>
+                    Check the number on the car's screen first.
+                </p>
+            </div>
 
-        <button v-if="parsed && ready"
-                type="button"
-                class="remember"
-                @click="remember">
-            Remember this for the rest of the site
-        </button>
+            <button v-if="!embedded"
+                    type="button"
+                    class="remember"
+                    @click="remember">
+                {{ profile.version === parsed.raw ? "Saved on this device" : "Remember this version on this device" }}
+            </button>
+        </template>
     </div>
 </template>
 
@@ -109,7 +152,7 @@ label
 input
 {
     width: 100%;
-    max-width: 360px;
+    max-width: 420px;
     padding: 8px 12px;
 
     border: 1px solid var(--vp-c-border);
@@ -118,77 +161,57 @@ input
     background-color: var(--vp-c-bg);
     color: var(--vp-c-text-1);
     font-family: var(--vp-font-family-mono);
-    font-size: 15px;
-
-    transition: color .25s, border-color .25s, background-color .25s;
-
-    &:focus { border-color: var(--vp-c-brand-1); }
+    font-size: 16px;
 }
 
-.hint
+.hint,
+.notes
 {
     margin: 6px 0 0;
     color: var(--vp-c-text-2);
-    font-size: 13px;
+    font-size: 14px;
+    line-height: 22px;
 }
 
 .result
 {
-    margin: 16px 0 0;
-    padding: 16px;
+    margin: 16px 0 12px;
+    padding: 12px 16px;
 
-    border: 1px solid var(--vp-c-bg-soft);
     border-radius: 12px;
-
     background-color: var(--vp-c-bg-soft);
 
     div
     {
         display: flex;
-        gap: 12px;
+        flex-wrap: wrap;
+        gap: 0 12px;
         padding: 4px 0;
     }
 
     dt
     {
-        flex: 0 0 140px;
+        flex: 0 0 120px;
         color: var(--vp-c-text-2);
         font-size: 14px;
     }
 
     dd
     {
+        flex: 1 1 160px;
         margin: 0;
         font-size: 14px;
         font-weight: 600;
     }
 }
 
-.entry
-{
-    margin-top: 12px;
-
-    .entry-notes
-    {
-        margin: 0;
-        color: var(--vp-c-text-2);
-        font-size: 14px;
-        line-height: 22px;
-    }
-}
-
-.pnr
-{
-    margin: 8px 0 0;
-    color: var(--vp-c-danger-1);
-    font-size: 14px;
-    font-weight: 600;
-}
+.assumed { display: block; color: var(--vp-c-text-2); font-weight: 400; }
+.pnr { color: var(--vp-c-danger-1); }
 
 .remember
 {
     margin-top: 12px;
-    padding: 0 20px;
+    padding: 6px 20px;
 
     border: 1px solid transparent;
     border-radius: 20px;
@@ -196,12 +219,11 @@ input
     background-color: var(--vp-c-brand-3);
     color: var(--vp-c-white);
     cursor: pointer;
-    font-family: inherit;
     font-size: 14px;
     font-weight: 600;
-    line-height: 38px;
+    line-height: 26px;
 
-    transition: color .25s, border-color .25s, background-color .25s;
+    transition: background-color .25s;
 
     &:hover { background-color: var(--vp-c-brand-2); }
 }

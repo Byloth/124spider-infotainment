@@ -15,7 +15,8 @@ export interface FirmwareRoute
 {
     /** How tweak access is regained on this version, if at all. */
     method: "serial" | "id7v2-at-install" | "mp3" | "downgrade-first";
-    available: boolean;
+    /** `unknown` where nobody has reported trying: not the same as one report, and never shown as one. */
+    available: boolean | "unknown";
     confidence: Confidence;
     note?: string;
 }
@@ -25,8 +26,12 @@ export interface FirmwareVersion
     /** Display label, exactly as an owner would read it on screen. */
     id: string;
     label: string;
+    /**
+     * The builds this row speaks for, as inclusive ranges without the revision letter. This is what a reader's
+     * version is looked up in (`logic/lookup.ts`); `label` is only for display.
+     */
+    covers: readonly (readonly [string] | readonly [string, string])[];
     markets: Market[] | "all";
-    vendor: "mazda" | "fiat" | "both";
 
     /** Native CarPlay / Android Auto. */
     carplay: Support;
@@ -46,11 +51,11 @@ export interface FirmwareVersion
      */
     downgradeFloor?: true;
     communityTarget?: true;
-    factoryOn?: string;
     notes: string;
     sourceIds: string[];
 }
 
+const NO_DATA = "Nobody has reported trying it on this build.";
 const UNKNOWN: Support = { available: "unknown", confidence: "unknown" };
 const YES: Support = { available: true, confidence: "confirmed" };
 const NO: Support = { available: false, confidence: "confirmed" };
@@ -59,46 +64,45 @@ export const FIRMWARE: readonly FirmwareVersion[] = [
     {
         id: "55.00.7xx",
         label: "55.00.7xx",
+        covers: [["55.00.700", "55.00.799"]],
         markets: "all",
-        vendor: "mazda",
         carplay: NO,
         usbTweaksOutOfTheBox: YES,
         id7v1Survives: UNKNOWN,
         otherRoutes: [],
         notes: "The 124 Spider never shipped this.",
-        sourceIds: []
+        sourceIds: ["D-07"]
     },
     {
         id: "56.00.521",
         label: "56.00.521 / 56.00.530",
+        covers: [["56.00.521"], ["56.00.530"]],
         markets: ["NA", "EU", "ADR", "JP"],
-        vendor: "fiat",
         carplay: NO,
         usbTweaksOutOfTheBox: YES,
-        id7v1Survives: { available: "unknown", confidence: "confirmed", note: "This is where ID7 v1 gets installed." },
+        id7v1Survives: { available: true, confidence: "confirmed", note: "This is where ID7 v1 gets installed." },
         otherRoutes: [],
-        factoryOn: "MY2017 and early-2018 124 / Abarth",
         notes: "Factory firmware of MY2017 and early-2018 cars. 56.00.530 carries the Abarth-branded boot " +
-            "animation. The one version where ID7 can still be installed straight from USB.",
+            "animation. On a 124, the versions where ID7 can still be installed straight from USB.",
         sourceIds: ["B-01"]
     },
     {
         id: "56.00.511",
         label: "56.00.511 / 513",
+        covers: [["56.00.511"], ["56.00.513"]],
         markets: "all",
-        vendor: "mazda",
         carplay: NO,
         usbTweaksOutOfTheBox: YES,
         id7v1Survives: UNKNOWN,
         otherRoutes: [],
         notes: "Mazda's base for Fiat 56.00.521.",
-        sourceIds: []
+        sourceIds: ["B-03"]
     },
     {
         id: "59.00.441",
         label: "59.00.441 – 59.00.449",
+        covers: [["59.00.441", "59.00.449"]],
         markets: "all",
-        vendor: "mazda",
         carplay: NO,
         usbTweaksOutOfTheBox: YES,
         id7v1Survives: UNKNOWN,
@@ -109,14 +113,14 @@ export const FIRMWARE: readonly FirmwareVersion[] = [
     {
         id: "59.00.502",
         label: "59.00.502",
+        covers: [["59.00.502"]],
         markets: "all",
-        vendor: "mazda",
         carplay: NO,
         usbTweaksOutOfTheBox: NO,
         id7v1Survives: YES,
         otherRoutes: [
             { method: "serial", available: true, confidence: "confirmed" },
-            { method: "mp3", available: true, confidence: "single-report" }
+            { method: "mp3", available: "unknown", confidence: "unknown", note: NO_DATA }
         ],
         pointOfNoReturn: 1,
         downgradeFloor: true,
@@ -127,20 +131,20 @@ export const FIRMWARE: readonly FirmwareVersion[] = [
     {
         id: "59.00.504",
         label: "59.00.504 / 540 / 545 / 546",
+        covers: [["59.00.504"], ["59.00.540"], ["59.00.545"], ["59.00.546"]],
         markets: ["NA", "EU", "ADR"],
-        vendor: "mazda",
         carplay: NO,
         usbTweaksOutOfTheBox: NO,
         id7v1Survives: YES,
         otherRoutes: [{ method: "serial", available: true, confidence: "confirmed" }],
         notes: "59.00.545 is the target if you specifically want the old community Android Auto tweak.",
-        sourceIds: []
+        sourceIds: ["C2-10", "C2-11", "D-07"]
     },
     {
         id: "59.00.524",
         label: "59.00.524",
+        covers: [["59.00.524"]],
         markets: ["NA", "EU", "ADR"],
-        vendor: "fiat",
         carplay: NO,
         usbTweaksOutOfTheBox: NO,
         id7v1Survives: {
@@ -150,17 +154,16 @@ export const FIRMWARE: readonly FirmwareVersion[] = [
         },
         otherRoutes: [
             { method: "serial", available: true, confidence: "confirmed" },
-            { method: "mp3", available: true, confidence: "single-report" }
+            { method: "mp3", available: "unknown", confidence: "unknown", note: NO_DATA }
         ],
-        factoryOn: "124s built from roughly November 2017",
         notes: "Fiat's equivalent of Mazda 59.00.502, and 124-only.",
         sourceIds: ["B-01"]
     },
     {
         id: "59.00.562",
         label: "59.00.562 / 59.00.563",
+        covers: [["59.00.562"], ["59.00.563"]],
         markets: ["NA", "EU", "ADR"],
-        vendor: "fiat",
         carplay: NO,
         usbTweaksOutOfTheBox: NO,
         id7v1Survives: {
@@ -177,7 +180,6 @@ export const FIRMWARE: readonly FirmwareVersion[] = [
             },
             { method: "mp3", available: true, confidence: "single-report", note: "One report, on .563." }
         ],
-        factoryOn: "MY2019–2020 124s, and many replacement CMUs",
         notes: "The \"latest Fiat firmware\" trap: no CarPlay, and already tweak-locked. Arriving here by " +
             "way of a dealer update or a replacement unit is the most common way owners get stuck.",
         sourceIds: ["B-01", "A-01"]
@@ -185,20 +187,20 @@ export const FIRMWARE: readonly FirmwareVersion[] = [
     {
         id: "70.00.000A",
         label: "70.00.000A",
+        covers: [["70.00.000"]],
         markets: ["EU"],
-        vendor: "mazda",
         carplay: { available: true, confidence: "confirmed", note: "First build carrying CarPlay/AA code." },
         usbTweaksOutOfTheBox: UNKNOWN,
         id7v1Survives: UNKNOWN,
         otherRoutes: [],
         notes: "EU beta. Never distributed.",
-        sourceIds: []
+        sourceIds: ["B-08"]
     },
     {
         id: "70.00.021",
         label: "70.00.021A / 70.00.021B",
+        covers: [["70.00.021"]],
         markets: ["NA", "EU", "ADR"],
-        vendor: "mazda",
         carplay: { available: true, confidence: "confirmed", note: "First public CarPlay/AA firmware." },
         usbTweaksOutOfTheBox: NO,
         id7v1Survives: YES,
@@ -211,8 +213,8 @@ export const FIRMWARE: readonly FirmwareVersion[] = [
     {
         id: "70.00.100A",
         label: "70.00.100A",
+        covers: [["70.00.100"]],
         markets: ["NA", "EU", "ADR"],
-        vendor: "mazda",
         carplay: YES,
         usbTweaksOutOfTheBox: NO,
         id7v1Survives: YES,
@@ -231,45 +233,45 @@ export const FIRMWARE: readonly FirmwareVersion[] = [
     {
         id: "70.00.110",
         label: "70.00.110",
+        covers: [["70.00.110"]],
         markets: ["JP"],
-        vendor: "mazda",
         carplay: YES,
         usbTweaksOutOfTheBox: UNKNOWN,
         id7v1Survives: UNKNOWN,
         otherRoutes: [],
         notes: "Japan only, and Japan uses the Matsukone nav protocol rather than NNG.",
-        sourceIds: []
+        sourceIds: ["C2-03", "D-07"]
     },
     {
         id: "70.00.120",
         label: "70.00.120",
+        covers: [["70.00.120"]],
         markets: ["NA"],
-        vendor: "mazda",
         carplay: YES,
         usbTweaksOutOfTheBox: UNKNOWN,
         id7v1Survives: UNKNOWN,
         otherRoutes: [],
         notes: "An echo fix distributed through a Mazda repair contractor; never generally released.",
-        sourceIds: []
+        sourceIds: ["B-01"]
     },
     {
         id: "70.00.130",
         label: "70.00.130 / 137 / 150A",
+        covers: [["70.00.130"], ["70.00.137"], ["70.00.150"]],
         markets: ["NA", "EU", "ADR"],
-        vendor: "mazda",
         carplay: YES,
         usbTweaksOutOfTheBox: NO,
         id7v1Survives: { available: "unknown", confidence: "unknown" },
         otherRoutes: [],
         notes: "Interim bug-fix builds. No source we read says anything about their tweak status — treat " +
             "as unknown rather than assuming they behave like 70.00.100.",
-        sourceIds: []
+        sourceIds: ["E-27", "D-08"]
     },
     {
         id: "70.00.335C",
         label: "70.00.335C",
+        covers: [["70.00.335"]],
         markets: ["NA", "EU", "ADR"],
-        vendor: "mazda",
         carplay: YES,
         usbTweaksOutOfTheBox: NO,
         id7v1Survives: NO,
@@ -284,7 +286,8 @@ export const FIRMWARE: readonly FirmwareVersion[] = [
                 method: "mp3",
                 available: true,
                 confidence: "contradictory",
-                note: "One 124 owner could not get it to run here."
+                note: "One 124 owner opened the terminal here, but the unit did not see the USB stick. The thread's " +
+                    "saved copy ends there."
             }
         ],
         packaging: "single-file",
@@ -297,8 +300,8 @@ export const FIRMWARE: readonly FirmwareVersion[] = [
     {
         id: "70.00.352B",
         label: "70.00.352B",
+        covers: [["70.00.352"]],
         markets: ["NA", "EU", "ADR"],
-        vendor: "mazda",
         carplay: YES,
         usbTweaksOutOfTheBox: NO,
         id7v1Survives: NO,
@@ -309,7 +312,7 @@ export const FIRMWARE: readonly FirmwareVersion[] = [
                 confidence: "confirmed",
                 note: "The last version where this works at all."
             },
-            { method: "mp3", available: true, confidence: "single-report" }
+            { method: "mp3", available: "unknown", confidence: "unknown", note: NO_DATA }
         ],
         packaging: "single-file",
         notes: "Same neutralize behaviour as 335. MazdaToFiatV70AIO needs its version gate edited to " +
@@ -319,8 +322,8 @@ export const FIRMWARE: readonly FirmwareVersion[] = [
     {
         id: "70.00.367A",
         label: "70.00.367A",
+        covers: [["70.00.367"]],
         markets: ["NA", "EU", "ADR"],
-        vendor: "mazda",
         carplay: YES,
         usbTweaksOutOfTheBox: NO,
         id7v1Survives: NO,
@@ -335,28 +338,35 @@ export const FIRMWARE: readonly FirmwareVersion[] = [
         ],
         packaging: "single-file",
         pointOfNoReturn: 3,
-        notes: "The serial login credentials are gone entirely, and updates are signed so repacking is " +
-            "infeasible. The last v70.",
+        notes: "The serial login credentials are gone entirely. No package that puts them back can exist, because " +
+            "only Mazda can sign one. The last v70.",
         sourceIds: ["C2-14", "F-62"]
     },
     {
         id: "74.00.230A",
         label: "74.00.230A",
+        covers: [["74.00.230"]],
         markets: ["NA", "EU", "ADR"],
-        vendor: "mazda",
         carplay: YES,
         usbTweaksOutOfTheBox: NO,
         id7v1Survives: NO,
-        otherRoutes: [{ method: "mp3", available: true, confidence: "confirmed" }],
+        otherRoutes: [
+            {
+                method: "mp3",
+                available: "unknown",
+                confidence: "unknown",
+                note: "Confirmed on 74.00.311 and 324. Nobody names 230 itself."
+            }
+        ],
         packaging: "single-file",
-        notes: "The first v74. Still downgradable to v70 over USB — bench-tested.",
+        notes: "The first v74. Still downgradable to v70 over USB, tried on a unit out of the car.",
         sourceIds: ["F-19"]
     },
     {
         id: "74.00.311A",
         label: "74.00.311A / 74.00.310",
+        covers: [["74.00.310"], ["74.00.311"]],
         markets: ["NA", "EU", "ADR"],
-        vendor: "mazda",
         carplay: YES,
         usbTweaksOutOfTheBox: NO,
         id7v1Survives: NO,
@@ -371,8 +381,8 @@ export const FIRMWARE: readonly FirmwareVersion[] = [
     {
         id: "74.00.324A",
         label: "74.00.324A",
+        covers: [["74.00.324"]],
         markets: ["NA", "EU", "ADR"],
-        vendor: "mazda",
         carplay: YES,
         usbTweaksOutOfTheBox: NO,
         id7v1Survives: NO,
@@ -385,8 +395,8 @@ export const FIRMWARE: readonly FirmwareVersion[] = [
     {
         id: "74.00.331",
         label: "74.00.331",
+        covers: [["74.00.331"]],
         markets: ["NA", "EU", "ADR"],
-        vendor: "mazda",
         carplay: YES,
         usbTweaksOutOfTheBox: NO,
         id7v1Survives: NO,

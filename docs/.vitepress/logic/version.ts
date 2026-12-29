@@ -20,6 +20,8 @@ export interface ParsedVersion
     market?: Market;
     /** `N` = NNG / iGO (everywhere except Japan), `M` = Matsukone (Japan only). */
     navProtocol?: "N" | "M";
+    /** Which half of a release it is, when what was pasted is a firmware filename. */
+    file?: "failsafe" | "reinstall" | "update";
     /** Exactly what the reader typed, kept for display. */
     raw: string;
 }
@@ -41,12 +43,32 @@ const MARKET_LABELS: Record<Market, string> = {
     JP: "JP"
 };
 
-const PATTERN = /^(\d{2}\.\d{2}\.\d{3})([A-Z])?(?:\s+([A-Z0-9]{2,3}))?(?:\s+([NM]))?$/;
+const PATTERN = /^(\d{2}\.\d{2}\.\d{3})([A-Z])?(?: ([A-Z0-9]{2,3}))?(?: ([NM]))?$/;
+
+/** `cmu150_EU_70.00.100A_reinstall.up`, with whatever a browser added after a second download. */
+const FILENAME =
+    /^CMU\d+ ([A-Z0-9]{2,3}) (\d{2}\.\d{2}\.\d{3})([A-Z])? (FAILSAFE|REINSTALL|UPDATE)(?: ?\(\d+\))?(?:\.UP)?$/;
 
 export const parseVersion = (input: string): ParsedVersion | undefined =>
 {
     const raw = input.trim();
-    const normalised = raw.replace(/\s+/g, " ").toUpperCase();
+    // Owners write the string they see with whatever they have at hand: `56.00.521-EU`, `59.00.502A, NA N`.
+    const normalised = raw.replace(/[\s,_-]+/g, " ").toUpperCase();
+
+    const file = FILENAME.exec(normalised);
+    if (file)
+    {
+        const [, region, version, revision, half] = file;
+        if (!(region in MARKETS)) { return undefined; }
+
+        return {
+            version: version,
+            revision: revision,
+            market: MARKETS[region],
+            file: half.toLowerCase() as ParsedVersion["file"],
+            raw: raw
+        };
+    }
 
     const match = PATTERN.exec(normalised);
     if (!match) { return undefined; }

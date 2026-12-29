@@ -6,8 +6,11 @@
  * image would mean holding all of it in one `ArrayBuffer` — which exceeds the platform maximum on most
  * machines and exhausts memory on the rest.
  *
- * So the digest is computed here, block by block, fed from `File.stream()`. It is slower than native —
- * budget roughly a minute for the largest images — which is why `sha256OfStream` reports progress.
+ * So the digest is computed here, block by block, fed from `File.stream()`. It is slower than native, which is
+ * why `sha256OfStream` reports progress and can be cancelled.
+ *
+ * Everything is a signed 32-bit integer (`| 0`), and whole blocks are read straight out of the chunk. Both keep
+ * the engine in integer arithmetic, and make it several times faster than the obvious unsigned version.
  *
  * The one thing that must never happen is a **false negative**: telling someone their good download is
  * corrupt sends them back to a worse source. `tests/sha256.test.ts` checks every digest against
@@ -16,7 +19,7 @@
  * Nothing here touches the network. The file never leaves the browser.
  */
 
-const K = new Uint32Array([
+const K = new Int32Array([
     0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
     0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
     0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
@@ -27,63 +30,82 @@ const K = new Uint32Array([
     0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
 ]);
 
-const rotr = (x: number, n: number): number => ((x >>> n) | (x << (32 - n))) >>> 0;
+/**
+ * The message length as SHA-256 wants it: bits, as a 64-bit big-endian integer in two halves.
+ *
+ * Shifting would lose everything above 32 bits, and a firmware image passes that mark at 512 MB. Getting it wrong
+ * reports every large file as corrupt and no small one, so it is a function of its own with tests of its own.
+ */
+export const lengthInBits = (bytes: number): { high: number, low: number } => ({
+    high: Math.floor(bytes / 0x20000000),
+    low: (bytes * 8) % 0x100000000
+});
 
 export class Sha256
 {
-    readonly #state = new Uint32Array([
+    readonly #state = new Int32Array([
         0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
     ]);
 
-    readonly #block = new Uint8Array(64);
-    readonly #words = new Uint32Array(64);
+    /** What is left over between one chunk and the next: always less than a block. */
+    readonly #rest = new Uint8Array(64);
+    readonly #words = new Int32Array(64);
 
-    #blockLength = 0;
+    #restLength = 0;
     #totalLength = 0;
     #finished = false;
 
-    #compress(): void
+    #compress(bytes: Uint8Array, start: number): void
     {
         const w = this.#words;
-        for (let i = 0; i < 16; i += 1)
+        for (let i = 0, o = start; i < 16; i += 1, o += 4)
         {
-            const o = i * 4;
-            w[i] = ((this.#block[o] << 24) | (this.#block[o + 1] << 16) |
-                (this.#block[o + 2] << 8) | this.#block[o + 3]) >>> 0;
+            w[i] = (bytes[o] << 24) | (bytes[o + 1] << 16) | (bytes[o + 2] << 8) | bytes[o + 3];
         }
         for (let i = 16; i < 64; i += 1)
         {
-            const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
-            const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
-            w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+            const x = w[i - 15];
+            const y = w[i - 2];
+            const s0 = ((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3);
+            const s1 = ((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10);
+            w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
         }
 
-        let [a, b, c, d, e, f, g, h] = this.#state;
+        const s = this.#state;
+        let a = s[0];
+        let b = s[1];
+        let c = s[2];
+        let d = s[3];
+        let e = s[4];
+        let f = s[5];
+        let g = s[6];
+        let h = s[7];
 
         for (let i = 0; i < 64; i += 1)
         {
-            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
-            const ch = (e & f) ^ (~e & g);
-            const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
-            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
-            const maj = (a & b) ^ (a & c) ^ (b & c);
-            const t2 = (S0 + maj) >>> 0;
+            const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+            const t1 = (h + S1 + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+            const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+            const t2 = (S0 + ((a & b) ^ (a & c) ^ (b & c))) | 0;
 
             h = g;
             g = f;
             f = e;
-            e = (d + t1) >>> 0;
+            e = (d + t1) | 0;
             d = c;
             c = b;
             b = a;
-            a = (t1 + t2) >>> 0;
+            a = (t1 + t2) | 0;
         }
 
-        const s = this.#state;
-        s[0] = (s[0] + a) >>> 0; s[1] = (s[1] + b) >>> 0;
-        s[2] = (s[2] + c) >>> 0; s[3] = (s[3] + d) >>> 0;
-        s[4] = (s[4] + e) >>> 0; s[5] = (s[5] + f) >>> 0;
-        s[6] = (s[6] + g) >>> 0; s[7] = (s[7] + h) >>> 0;
+        s[0] = (s[0] + a) | 0;
+        s[1] = (s[1] + b) | 0;
+        s[2] = (s[2] + c) | 0;
+        s[3] = (s[3] + d) | 0;
+        s[4] = (s[4] + e) | 0;
+        s[5] = (s[5] + f) | 0;
+        s[6] = (s[6] + g) | 0;
+        s[7] = (s[7] + h) | 0;
     }
 
     public update(bytes: Uint8Array): this
@@ -93,20 +115,21 @@ export class Sha256
         this.#totalLength += bytes.length;
 
         let offset = 0;
-        while (offset < bytes.length)
+        if (this.#restLength > 0)
         {
-            const take = Math.min(64 - this.#blockLength, bytes.length - offset);
-            this.#block.set(bytes.subarray(offset, offset + take), this.#blockLength);
+            offset = Math.min(64 - this.#restLength, bytes.length);
+            this.#rest.set(bytes.subarray(0, offset), this.#restLength);
+            this.#restLength += offset;
+            if (this.#restLength < 64) { return this; }
 
-            this.#blockLength += take;
-            offset += take;
-
-            if (this.#blockLength === 64)
-            {
-                this.#compress();
-                this.#blockLength = 0;
-            }
+            this.#compress(this.#rest, 0);
+            this.#restLength = 0;
         }
+
+        for (; offset + 64 <= bytes.length; offset += 64) { this.#compress(bytes, offset); }
+
+        this.#rest.set(bytes.subarray(offset));
+        this.#restLength = bytes.length - offset;
 
         return this;
     }
@@ -116,45 +139,33 @@ export class Sha256
         if (this.#finished) { throw new Error("This Sha256 has already been digested."); }
         this.#finished = true;
 
-        const bitLength = this.#totalLength * 8;
+        // Padding: a single 1 bit, then zeros, then the length in the final 8 bytes of a block. A message ending
+        // at 56..63 bytes has no room left for it and needs an extra block. This is the boundary the tests hammer.
+        const last = new Uint8Array(this.#restLength < 56 ? 64 : 128);
+        last.set(this.#rest.subarray(0, this.#restLength));
+        last[this.#restLength] = 0x80;
 
-        // Padding: a single 1 bit, then zeros, then the length as a 64-bit big-endian integer. The
-        // length must land in the final 8 bytes of a block, so a message ending at 56..63 bytes needs an
-        // extra block. This is the boundary the tests hammer.
-        this.#block[this.#blockLength] = 0x80;
-        this.#blockLength += 1;
+        const { high, low } = lengthInBits(this.#totalLength);
+        const view = new DataView(last.buffer);
+        view.setUint32(last.length - 8, high, false);
+        view.setUint32(last.length - 4, low, false);
 
-        if (this.#blockLength > 56)
-        {
-            this.#block.fill(0, this.#blockLength);
-            this.#compress();
-            this.#blockLength = 0;
-        }
+        for (let offset = 0; offset < last.length; offset += 64) { this.#compress(last, offset); }
 
-        this.#block.fill(0, this.#blockLength, 56);
-
-        // JavaScript numbers lose integer precision above 2^53, so split the bit length rather than
-        // shifting it: the high word carries anything beyond 32 bits.
-        const high = Math.floor(bitLength / 0x100000000);
-        const low = bitLength >>> 0;
-        const view = new DataView(this.#block.buffer, this.#block.byteOffset);
-        view.setUint32(56, high, false);
-        view.setUint32(60, low, false);
-        this.#compress();
-
-        return [...this.#state].map((word) => word.toString(16).padStart(8, "0")).join("");
+        return [...this.#state].map((word) => (word >>> 0).toString(16).padStart(8, "0")).join("");
     }
 }
 
 /**
  * Digest a stream, reporting bytes processed so far.
  *
- * `onProgress` receives a running total, never a delta — a progress bar that has to accumulate deltas
- * drifts, and this one is watched for a full minute.
+ * `onProgress` receives a running total, never a delta: a progress bar that has to accumulate deltas
+ * drifts, and this one is watched for a while. Aborting `signal` stops the read and rejects.
  */
 export const sha256OfStream = async (
     stream: ReadableStream<Uint8Array>,
-    onProgress?: (bytesProcessed: number) => void
+    onProgress?: (bytesProcessed: number) => void,
+    signal?: AbortSignal
 ): Promise<string> =>
 {
     const hasher = new Sha256();
@@ -165,6 +176,8 @@ export const sha256OfStream = async (
     {
         for (;;)
         {
+            signal?.throwIfAborted();
+
             const { done, value } = await reader.read();
             if (done) { break; }
 
@@ -172,6 +185,12 @@ export const sha256OfStream = async (
             processed += value.length;
             onProgress?.(processed);
         }
+    }
+    catch (error)
+    {
+        // Closes the file as well, instead of leaving gigabytes queued behind a page nobody is on any more.
+        await reader.cancel().catch(() => undefined);
+        throw error;
     }
     finally
     {

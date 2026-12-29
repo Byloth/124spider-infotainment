@@ -62,11 +62,11 @@ it names. When a correction also applies to `research/`, change both in the same
   - [ ] Cut the opening to one paragraph, and move "How this surfaced" on `link-safety.md` to the changelog planned in `11`.
   - **Done when:** each statement about what runs names the script it was read from; a search for "second SSH" and "command injection" finds only the pre-59.00.502 description.
 
-- [ ] **#5** Make file statuses mean what they say (R3 · M) — needs Q5
+- [x] **#5** Make file statuses mean what they say (R3 · M) — needs Q5
   - `types.ts:42-44` defines "verified" as matching hashes or the author's own copy, **and** a clean scan. Fourteen files from their author and four from Mazda's own CDN meet it: 17 say "collected" and one
     "verified-pending-AV". The EU and ADR failsafes are scanned clean too, and still say "pending". The page prints these codes with no legend. The scan results are in `research/VT-RESULTS-hashes.tsv`.
-  - [ ] Replace the typed status with its inputs (`provenance`, number of independent hash reports, `scan`) and derive it in one function.
-  - [ ] Print plain words, with a two-line legend above the table. Correct `INVENTORY.md:22`, which says that no scan has been run.
+  - [x] Replace the typed status with its inputs (`provenance`, number of independent hash reports, `scan`) and derive it in one function.
+  - [x] Print plain words, with a two-line legend above the table. Correct `INVENTORY.md:22`, which says that no scan has been run.
   - **Done when:** a test ties every status to its inputs.
 
 - [ ] **#6** Update what is known about flashing over Fiat 59.00.562 and 563 (R3 · S)
@@ -87,11 +87,11 @@ it names. When a correction also applies to `research/`, change both in the same
   - [ ] **Wireless CarPlay.** "Not achievable on this unit" (`guide/index.md:34`, `what-changes.md:79-83`) contradicts the clone page. Mazda's own is not available; add-on boxes exist, with mixed reports. `verify.md:70` states the firmware it needs flatly; it is disputed ❓.
   - **Done when:** each explanation reads the same on every page that gives it.
 
-- [ ] **#8** Show the evidence the matrix already holds (R3 · M)
+- [x] **#8** Show the evidence the matrix already holds (R3 · M)
   - `FirmwareMatrix` never renders `otherRoutes`, `Support.note` or `sourceIds`. The row where ID7 is installed shows "ID7 survives: unknown"; its note says "This is where ID7 v1 gets installed". The page promises "the whole matrix, every column".
-  - [ ] First correct the data: `single-report` is used where nobody has reported anything (59.00.502, 59.00.524, 70.00.352), and 74.00.230 is `confirmed` on the strength of a report for 74.00.311. Allow `available: "unknown"` in `FirmwareRoute`, and make `Support` a union that cannot say "confirmed unknown".
-  - [ ] 70.00.335 stays `contradictory`. Seven rows have an empty `sourceIds`: fill them.
-  - [ ] Add an "Other ways in" column with method, confidence and note. Render notes and sources.
+  - [x] First correct the data: `single-report` is used where nobody has reported anything (59.00.502, 59.00.524, 70.00.352), and 74.00.230 is `confirmed` on the strength of a report for 74.00.311. Allow `available: "unknown"` in `FirmwareRoute`, and make `Support` a union that cannot say "confirmed unknown".
+  - [x] 70.00.335 stays `contradictory`. Seven rows have an empty `sourceIds`: fill them.
+  - [x] Add an "Other ways in" column with method, confidence and note. Render notes and sources.
   - **Done when:** a test finds every method and note in the server output, as the `PartFinder` test does.
 
 - [ ] **#9** Complete the downgrade page (R3 · S)

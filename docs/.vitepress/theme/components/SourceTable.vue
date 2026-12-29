@@ -1,13 +1,38 @@
 <script lang="ts" setup>
-    import { computed, ref } from "vue";
+    import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
 
     import { isHostile } from "../../data/links";
-    import { SOURCES } from "../../data/sources";
+    import { aliasesOf, SOURCES } from "../../data/sources";
     import type { SourceCategory } from "../../data/sources";
+    import type { Trust } from "../../data/types";
+    import { useReady } from "../../logic/profile";
+
+    const ready = useReady();
 
     const search = ref("");
     const category = ref<SourceCategory | "">("");
+    const trust = ref<Trust | "">("");
     const problemsOnly = ref(false);
+
+    // Every citation on the site lands on its row. A filter must not hide the row somebody was sent to.
+    const showTarget = async (): Promise<void> =>
+    {
+        const id = decodeURIComponent(location.hash.slice(1));
+        if (!SOURCES.some((s) => s.id === id)) { return; }
+
+        search.value = "";
+        category.value = "";
+        trust.value = "";
+        problemsOnly.value = false;
+        await nextTick();
+        document.getElementById(id)?.scrollIntoView();
+    };
+    onMounted(() =>
+    {
+        void showTarget();
+        window.addEventListener("hashchange", showTarget);
+    });
+    onUnmounted(() => window.removeEventListener("hashchange", showTarget));
 
     const CATEGORIES: { value: SourceCategory, label: string }[] = [
         { value: "official", label: "Official / OEM" },
@@ -31,6 +56,7 @@
         return SOURCES.filter((s) =>
         {
             if (category.value !== "" && s.category !== category.value) { return false; }
+            if (trust.value !== "" && s.trust !== trust.value) { return false; }
             if (problemsOnly.value && s.status === "alive") { return false; }
             if (needle === "") { return true; }
 
@@ -43,15 +69,18 @@
 
 <template>
     <div class="source-table">
-        <div class="controls">
+        <div class="table-controls">
             <label for="src-search">Search</label>
             <input id="src-search"
                    v-model="search"
                    type="search"
-                   placeholder="id, title or summary" />
+                   placeholder="id, title or summary"
+                   :disabled="!ready" />
 
             <label for="src-category">Category</label>
-            <select id="src-category" v-model="category">
+            <select id="src-category"
+                    v-model="category"
+                    :disabled="!ready">
                 <option value="">
                     All
                 </option>
@@ -62,32 +91,64 @@
                 </option>
             </select>
 
+            <label for="src-trust">Trust</label>
+            <select id="src-trust"
+                    v-model="trust"
+                    :disabled="!ready">
+                <option value="">
+                    All
+                </option>
+                <option v-for="g in (['A', 'B', 'C', 'D'] as const)"
+                        :key="g"
+                        :value="g">
+                    {{ g }}
+                </option>
+            </select>
+
             <label for="src-problems" class="checkbox">
                 <input id="src-problems"
                        v-model="problemsOnly"
-                       type="checkbox" />
+                       type="checkbox"
+                       :disabled="!ready" />
                 Only sources with a problem
             </label>
 
             <span class="count">{{ rows.length }} of {{ SOURCES.length }}</span>
         </div>
 
-        <table>
+        <table class="data-table stack" role="table">
             <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Source</th>
-                    <th>Status</th>
-                    <th>Trust</th>
-                    <th>Summary</th>
+                <tr role="row">
+                    <th role="columnheader">
+                        ID
+                    </th>
+                    <th role="columnheader">
+                        Source
+                    </th>
+                    <th role="columnheader">
+                        Status
+                    </th>
+                    <th role="columnheader">
+                        Trust
+                    </th>
+                    <th role="columnheader">
+                        Summary
+                    </th>
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="s in rows" :key="s.id">
-                    <td class="id">
+                <tr v-for="s in rows"
+                    :id="s.id"
+                    :key="s.id"
+                    role="row">
+                    <td role="cell" class="id">
                         {{ s.id }}
+                        <span v-for="a in aliasesOf(s)"
+                              :id="a"
+                              :key="a"
+                              class="alias">{{ a }}</span>
                     </td>
-                    <td>
+                    <td role="cell">
                         <!-- Same rule as `LinkStatus`: nothing on a host with a hijacked page gets an href. -->
                         <a v-if="s.url && !isHostile(s.url)"
                            :href="s.url"
@@ -113,11 +174,17 @@
                             {{ [s.author, s.dates].filter(Boolean).join(" · ") }}
                         </div>
                     </td>
-                    <td>
-                        <span class="status" :class="s.status">{{ s.status }}</span>
+                    <td role="cell" data-label="Status">
+                        <span class="tag" :class="{ danger: s.status === 'hijacked', warn: s.status === 'dead' }">
+                            {{ s.status }}
+                        </span>
                     </td>
-                    <td>{{ s.trust }}</td>
-                    <td class="summary">
+                    <td role="cell" data-label="Trust">
+                        {{ s.trust }}
+                    </td>
+                    <td role="cell"
+                        data-label="Summary"
+                        class="summary">
                         {{ s.summary }}
                     </td>
                 </tr>
@@ -129,117 +196,33 @@
 <style lang="scss" scoped>
 .source-table { margin: 16px 0; }
 
-.controls
+.checkbox { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+
+tbody tr
 {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    margin-bottom: 12px;
+    scroll-margin-top: 80px;
 
-    label { font-size: 14px; font-weight: 600; }
-
-    label.checkbox
-    {
-        display: flex;
-        gap: 6px;
-        align-items: center;
-        font-weight: 400;
-    }
-
-    input[type="search"],
-    select
-    {
-        padding: 6px 10px;
-
-        border: 1px solid var(--vp-c-border);
-        border-radius: 8px;
-
-        background-color: var(--vp-c-bg);
-        color: var(--vp-c-text-1);
-        font-family: inherit;
-        font-size: 14px;
-
-        transition: color .25s, border-color .25s, background-color .25s;
-
-        &:focus { border-color: var(--vp-c-brand-1); }
-    }
+    // Where a citation brought the reader.
+    &:target,
+    &:has(:target) { background-color: var(--vp-c-tip-soft); }
 }
 
-.count
-{
-    margin-left: auto;
-    color: var(--vp-c-text-2);
-    font-size: 13px;
-}
-
-table
-{
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-
-    border-collapse: collapse;
-    font-size: 14px;
-}
-
-th,
-td
-{
-    padding: 8px 10px;
-    border-bottom: 1px solid var(--vp-c-divider);
-    text-align: left;
-    vertical-align: top;
-}
-
-th { background-color: var(--vp-c-bg-soft); font-weight: 600; }
-
-.id
-{
-    font-family: var(--vp-font-family-mono);
-    white-space: nowrap;
-}
+.id { font-family: var(--vp-font-family-mono); white-space: nowrap; }
+.alias { display: block; color: var(--vp-c-text-2); font-size: 12px; scroll-margin-top: 80px; }
 
 .meta,
-.summary
-{
-    color: var(--vp-c-text-2);
-}
-
-.summary { min-width: 300px; }
-.meta { margin-top: 2px; font-size: 12px; }
+.summary { color: var(--vp-c-text-2); }
+.meta { margin-top: 2px; font-size: 13px; }
 
 // Separators in CSS, not markup: the template formatter moves a literal ", " onto its own line.
 .mirror + .mirror::before { content: ", "; }
 
-.dead-url
+.dead-url { color: var(--vp-c-text-2); text-decoration: line-through; }
+
+.tag { margin-left: 0; }
+
+@media (min-width: 640px)
 {
-    color: var(--vp-c-text-2);
-    text-decoration: line-through;
-}
-
-.status
-{
-    display: inline-block;
-    padding: 0 8px;
-    border-radius: 12px;
-
-    background-color: var(--vp-c-default-soft);
-    color: var(--vp-c-text-2);
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 18px;
-    white-space: nowrap;
-
-    &.hijacked
-    {
-        background-color: var(--vp-c-danger-soft);
-        color: var(--vp-c-danger-1);
-    }
-    &.dead
-    {
-        background-color: var(--vp-c-warning-soft);
-        color: var(--vp-c-warning-1);
-    }
+    .summary { min-width: 260px; }
 }
 </style>

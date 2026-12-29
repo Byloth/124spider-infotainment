@@ -1,6 +1,10 @@
 <script lang="ts" setup>
     import { useStorage } from "@vueuse/core";
-    import { computed, onMounted, ref } from "vue";
+    import { computed, ref } from "vue";
+
+    import { useReady } from "../../logic/profile";
+    import { readTicks, staleSince } from "../../logic/ticks";
+    import type { Ticks } from "../../logic/ticks";
 
     const props = defineProps<{
         /** Stable id — the ticks are remembered against it across reloads. */
@@ -10,46 +14,73 @@
 
     // This gets used in the car, mid-procedure, with the phone locking and the page reloading. Losing the
     // ticks at that moment is worse than not offering them.
-    const checked = useStorage<string[]>(`124spider:checklist:${props.id}`, []);
+    const ticks = useStorage<Ticks>(`124spider:checklist:${props.id}`, { done: [], at: null }, undefined, {
+        serializer: { read: readTicks, write: JSON.stringify }
+    });
 
-    const ready = ref(false);
-    onMounted(() => { ready.value = true; });
+    const ready = useReady();
 
-    const isChecked = (item: string): boolean => ready.value && checked.value.includes(item);
+    const isDone = (item: string): boolean => ready.value && ticks.value.done.includes(item);
+    const done = computed(() => props.items.filter(isDone).length);
 
     const toggle = (item: string): void =>
     {
-        checked.value = isChecked(item) ?
-            checked.value.filter((i) => i !== item) :
-            [...checked.value, item];
+        ticks.value = {
+            done: isDone(item) ? ticks.value.done.filter((i) => i !== item) : [...ticks.value.done, item],
+            at: Date.now()
+        };
     };
 
-    const done = computed(() => props.items.filter((i) => isChecked(i)).length);
+    // Ticks from another day belong to another flash: "Pedal pressed" must not greet the next one already done.
+    const opened = Date.now();
+    const stale = computed(() => (ready.value && done.value > 0 ? staleSince(ticks.value, opened) : undefined));
+
+    const undo = ref<Ticks | null>(null);
+    const clear = (): void =>
+    {
+        undo.value = ticks.value;
+        ticks.value = { done: [], at: null };
+    };
+    const restore = (): void =>
+    {
+        if (undo.value !== null) { ticks.value = undo.value; }
+        undo.value = null;
+    };
 </script>
 
 <template>
     <div class="checklist">
-        <p class="progress">
-            {{ done }} of {{ items.length }} done
+        <p v-if="stale" class="stale">
+            These ticks are from {{ stale }}. If this is a new attempt,
+            <button type="button" @click="clear">
+                start again
+            </button>.
         </p>
 
         <ul>
             <li v-for="item in items" :key="item">
                 <label>
                     <input type="checkbox"
-                           :checked="isChecked(item)"
+                           :checked="isDone(item)"
                            @change="toggle(item)" />
-                    <span :class="{ struck: isChecked(item) }">{{ item }}</span>
+                    <span :class="{ done: isDone(item) }">{{ item }}</span>
                 </label>
             </li>
         </ul>
 
-        <button v-if="done > 0"
-                type="button"
-                class="reset"
-                @click="checked = []">
-            Clear
-        </button>
+        <p v-if="ready" class="progress">
+            <span role="status">{{ done }} of {{ items.length }} done</span>
+            <button v-if="done > 0"
+                    type="button"
+                    @click="clear">
+                Clear
+            </button>
+            <button v-else-if="undo"
+                    type="button"
+                    @click="restore">
+                Undo clear
+            </button>
+        </p>
     </div>
 </template>
 
@@ -59,35 +90,21 @@
     margin: 16px 0;
     padding: 16px;
 
-    border: 1px solid var(--vp-c-bg-soft);
     border-radius: 12px;
-
     background-color: var(--vp-c-bg-soft);
 }
 
-.progress
-{
-    margin: 0 0 12px;
+.stale { margin: 0 0 12px; font-size: 14px; line-height: 22px; }
 
-    color: var(--vp-c-text-2);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-ul
-{
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-li { margin-bottom: 8px; }
+ul { margin: 0; padding: 0; list-style: none; }
+li { margin: 0; }
 
 label
 {
     display: flex;
-    gap: 10px;
+    gap: 12px;
     align-items: flex-start;
+    padding: 8px 0;
 
     cursor: pointer;
     line-height: 24px;
@@ -95,37 +112,32 @@ label
 
 input
 {
-    margin-top: 4px;
     flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
 }
 
-.struck
+.done { color: var(--vp-c-text-2); text-decoration: line-through; }
+
+.progress
 {
-    color: var(--vp-c-text-3);
-    text-decoration: line-through;
-}
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin: 8px 0 0;
 
-.reset
-{
-    margin-top: 8px;
-    padding: 0 12px;
-
-    border: 1px solid var(--vp-c-border);
-    border-radius: 20px;
-
-    background: none;
     color: var(--vp-c-text-2);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+button
+{
+    color: var(--vp-c-brand-1);
     cursor: pointer;
-    font-family: inherit;
-    font-size: 13px;
-    line-height: 28px;
-
-    transition: color .25s, border-color .25s, background-color .25s;
-
-    &:hover
-    {
-        border-color: var(--vp-c-brand-1);
-        color: var(--vp-c-brand-1);
-    }
+    font-weight: 600;
+    line-height: 32px;
+    text-decoration: underline;
 }
 </style>

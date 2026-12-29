@@ -48,7 +48,7 @@
               class="badge"
               :class="tone">{{ entry?.status }}</span>
 
-        <span v-if="entry?.warning" class="warning">
+        <span v-if="entry?.warning" class="why">
             {{ entry.warning }}
 
             <template v-if="entry.replacement">
@@ -107,7 +107,7 @@
     }
 }
 
-.warning
+.why
 {
     display: block;
     margin: 4px 0 0;

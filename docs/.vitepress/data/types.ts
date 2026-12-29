@@ -37,16 +37,6 @@ export type LinkStatus =
     "bot-blocked" | // a browser reaches it; scripts do not
     "hijacked"; // ⚠️ resolves, but the content is now hostile
 
-/** How far a file has been checked. See `/reference/` for the full definitions. */
-export type FileStatus =
-    | "verified" | // hash matches ≥2 independent reports (or came from the author) AND scanned clean
-    "verified-pending-AV" | // hash matches; no scan possible or not yet run
-    "collected" | // held locally and hashed, single source
-    "known-hash" | // not held, but a community hash exists
-    "known-to-exist" | // referenced, no hash, not held
-    "paywalled" |
-    "lost";
-
 /** Trust placed in a source. */
 export type Trust =
     | "A" | // official or first-party, or hash-verified

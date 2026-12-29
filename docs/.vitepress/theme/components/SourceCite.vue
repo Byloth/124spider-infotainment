@@ -69,11 +69,12 @@
     line-height: 0;
     white-space: nowrap;
 
-    .sep { color: var(--vp-c-text-3); }
+    .sep { color: var(--vp-c-text-2); }
 
     a
     {
-        color: var(--vp-c-text-3);
+        padding: 6px 0;
+        color: var(--vp-c-text-2);
         font-weight: 500;
         text-decoration: none;
         transition: color .25s, border-color .25s, background-color .25s;

@@ -2991,6 +2991,11 @@ const normalise = (id: string): string =>
     return `${prefix}-${String(num).padStart(2, "0")}${suffix}`;
 };
 
+/** The other ids this page is cited under, without the ones that have an entry of their own. */
+export const aliasesOf = ({ id, alias }: Source): string[] => [...(alias ?? "").matchAll(ID_RE)]
+    .map((m) => normalise(m[1]))
+    .filter((a) => a !== id && !SOURCES.some((s) => s.id === a));
+
 /**
  * Resolve an id to its source, following aliases.
  *
@@ -3008,8 +3013,3 @@ export const sourceById = (id: string): Source | undefined =>
         s.alias !== undefined &&
         [...s.alias.matchAll(ID_RE)].some((m) => normalise(m[1]) === wanted));
 };
-
-/** Sources a reader should be warned about, or that we could not read ourselves. */
-export const PROBLEM_SOURCES = SOURCES.filter(
-    (s) => s.status === "dead" || s.status === "hijacked" || s.status === "login-walled"
-);

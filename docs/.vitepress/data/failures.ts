@@ -368,5 +368,3 @@ export const FAILURES: readonly Failure[] = [
 
 /** The ones that cannot be fixed from the driver's seat. */
 export const BENCH = FAILURES.filter((f) => f.bench === true);
-
-export const failuresByPhase = (phase: FailurePhase): Failure[] => FAILURES.filter((f) => f.phase === phase);

@@ -1,9 +1,9 @@
 <script lang="ts" setup>
     import { computed } from "vue";
 
-    import { ROUTE_LABELS } from "../../logic/route";
-    import { useProfile } from "../../logic/profile";
     import type { Route } from "../../data/types";
+    import { useProfile } from "../../logic/profile";
+    import { ROUTE_LABELS } from "../../logic/route";
 
     const props = defineProps<{
         /** Which routes this block applies to. */
@@ -11,24 +11,21 @@
         title?: string;
     }>();
 
-    const { route, ready } = useProfile();
-
-    // Expanded unless we positively know this block does not apply. Before hydration, without JavaScript,
-    // or with no profile, every branch is open — a reader must never be shown a collapsed procedure they
-    // cannot expand.
-    const applies = computed(() =>
-        !ready.value || route.value === undefined || props.routes.includes(route.value));
+    // `route` is undefined on the server, without JavaScript and for a car the site knows nothing about.
+    // Nothing is marked then, and in no case is a block hidden or faded: a reader must never be shown a
+    // procedure they cannot read.
+    const { route } = useProfile();
 
     const heading = computed(() =>
         props.title ?? props.routes.map((r) => ROUTE_LABELS[r]).join(" · "));
 </script>
 
 <template>
-    <section class="route-branch" :class="{ dimmed: !applies }">
+    <section class="route-branch" :class="{ other: route && !routes.includes(route) }">
         <header>
-            <h4>{{ heading }}</h4>
-            <span v-if="ready && route && !applies" class="not-yours">not your route</span>
-            <span v-else-if="ready && route && applies" class="yours">your route</span>
+            <h3>{{ heading }}</h3>
+            <span v-if="route && routes.includes(route)" class="tag good">your route</span>
+            <span v-else-if="route" class="tag">not your route</span>
         </header>
 
         <div class="body">
@@ -46,10 +43,10 @@
     border: 1px solid var(--vp-c-divider);
     border-radius: 12px;
 
-    transition: color .25s, border-color .25s, background-color .25s;
+    transition: border-color .25s;
 
-    // Never hidden — only visually de-emphasised, and still fully readable.
-    &.dimmed { opacity: .72; }
+    // Said by the badge and the border. Fading the block would fade the warnings inside it too.
+    &.other { border-style: dashed; }
 }
 
 header
@@ -60,38 +57,18 @@ header
     align-items: baseline;
     margin-bottom: 8px;
 
-    h4
+    h3
     {
         margin: 0;
-        border: 0;
-        font-size: 15px;
+        font-size: 16px;
         font-weight: 600;
+        line-height: 24px;
     }
-}
-
-.yours,
-.not-yours
-{
-    padding: 0 8px;
-    border-radius: 12px;
-
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 18px;
-}
-
-.yours
-{
-    background-color: var(--vp-c-brand-soft);
-    color: var(--vp-c-brand-1);
-}
-
-.not-yours
-{
-    background-color: var(--vp-c-default-soft);
-    color: var(--vp-c-text-2);
 }
 
 .body :deep(> :first-child) { margin-top: 0; }
 .body :deep(> :last-child) { margin-bottom: 0; }
+
+// The summaries to copy are wide, and the block has its own padding: keep them inside it.
+.body :deep(div[class*="language-"]) { margin-right: 0; margin-left: 0; border-radius: 8px; }
 </style>
