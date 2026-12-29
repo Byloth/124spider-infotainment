@@ -343,6 +343,11 @@
 
 .vp-doc .custom-block .cite :is(a, .sep) { color: var(--vp-c-text-1); }
 
+/* The same for file names in a coloured box, the label of a code block, and a tag on a highlighted row. */
+.vp-doc .custom-block :not(pre) > code { color: inherit; }
+.vp-doc [class*="language-"] > span.lang { color: var(--vp-c-text-2); }
+.vp-doc .target .tag.good { background-color: var(--vp-c-bg); }
+
 /* -------------------------------------------------------------------------------------------------- *
  *  Paper
  *

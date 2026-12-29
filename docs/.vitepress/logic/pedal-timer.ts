@@ -11,10 +11,10 @@
  */
 
 /** When to press. The sources say 15 to 25 minutes; the site uses 20. */
-export const PRESS_EVERY_MS = 20 * 60_000;
+const PRESS_EVERY_MS = 20 * 60_000;
 
 /** When the car cuts the power, counted from the last press. */
-export const CAR_CUTS_AT_MS = 25 * 60_000;
+const CAR_CUTS_AT_MS = 25 * 60_000;
 
 /** A due time this long past belongs to a flash that is over: not something to raise an alarm about. */
 const FORGET_AFTER_MS = 60 * 60_000;

@@ -241,7 +241,7 @@ export const UNSAFE_LINKS = LINKS.filter((l) => l.status === "hijacked" || l.sta
  * from `/serial/` decides what `/id7/` returns tomorrow. So a page's own status is not sufficient grounds to
  * make it clickable: the host has to be clean too.
  */
-export const HOSTILE_DOMAINS = new Set(LINKS
+const HOSTILE_DOMAINS = new Set(LINKS
     .filter((l) => l.status === "hijacked")
     .map((l) => new URL(l.url).hostname.split(".").slice(-2)
         .join(".")));

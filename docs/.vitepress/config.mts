@@ -56,7 +56,11 @@ export default defineConfig({
         ["meta", { name: "author", content: "Matteo Bilotta" }]
     ],
 
-    markdown: { config: stackTables },
+    markdown: {
+        config: stackTables,
+        // The default pair prints comments, which here say what to change in a script, too pale to read.
+        theme: { light: "github-light-high-contrast", dark: "github-dark-high-contrast" }
+    },
 
     // `PageDate.vue` shows the date. Left where it was, the theme would show its own as well.
     transformPageData: ({ frontmatter, lastUpdated }) => ({

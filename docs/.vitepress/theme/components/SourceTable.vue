@@ -224,7 +224,10 @@ tbody tr
 
 .tag { margin-left: 0; }
 
-@media (min-width: 640px)
+// Five columns do not fit a tablet at their natural width: titles may break anywhere there.
+td { overflow-wrap: anywhere; }
+
+@media (min-width: 960px)
 {
     .summary { min-width: 260px; }
 }

@@ -119,7 +119,7 @@
 
             <section class="result">
                 <template v-if="advice.kind === 'incomplete'">
-                    <h3>Your route will appear here</h3>
+                    <h2>Your route will appear here</h2>
                     <p>Still needed: {{ advice.missing.join(", ") }}.</p>
                 </template>
 
@@ -162,7 +162,7 @@
                 </div>
 
                 <template v-else>
-                    <h3>{{ advice.title }}</h3>
+                    <h2>{{ advice.title }}</h2>
 
                     <div v-for="w in advice.warnings"
                          :key="w"
@@ -178,7 +178,7 @@
                     <section v-for="way in advice.ways"
                              :key="way.title"
                              class="way">
-                        <h4>{{ way.title }}</h4>
+                        <h3>{{ way.title }}</h3>
                         <p v-if="way.evidence" class="evidence">
                             {{ way.evidence }}
                         </p>
@@ -251,7 +251,7 @@ fieldset
     border-radius: 12px;
     background-color: var(--vp-c-bg-soft);
 
-    > h3 { margin: 0 0 8px; font-size: 18px; line-height: 26px; }
+    > h2 { margin: 0 0 8px; font-size: 18px; line-height: 26px; }
     > p { margin: 8px 0; }
     > .custom-block { margin: 8px 0; }
 }
@@ -262,7 +262,7 @@ fieldset
     padding-top: 12px;
     border-top: 1px solid var(--vp-c-divider);
 
-    h4 { margin: 0; font-size: 15px; line-height: 24px; }
+    h3 { margin: 0; font-size: 15px; line-height: 24px; }
     ul { margin: 8px 0 0; padding-left: 20px; }
     li { font-size: 14px; line-height: 22px; }
 }
