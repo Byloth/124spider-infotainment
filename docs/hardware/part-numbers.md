@@ -23,8 +23,9 @@ narrows to yours and says so. Without JavaScript it always shows every market.
 | **Japan** | `TK78-66-9U0C` (now `-9U0E`) | `C921-V6-605` | No single number |
 
 The hub is the **same part worldwide**<SourceCite ids="E-06,E-10" />. Only the cable set's number
-differs, and reports say **any market's cable set fits any car**. They differ by catalogue entry, not by
-design<SourceCite ids="E-10,E-19" />. Order the one your local parts counter can supply.
+differs, and reports say that the North American, European and ADR sets are **interchangeable**: they differ by
+catalogue entry, not by design<SourceCite ids="E-10,E-19" />. ❓ Nobody has compared the Japanese one. Order the one your
+local parts counter can supply.
 
 ## Everything, with dated prices
 
@@ -46,8 +47,8 @@ to about $250 today<SourceCite ids="E-09,E-21" />.
 - The hub that comes **out** of a 124 is **`N243-66-9U0A`** or **`-9U0B`**. Keep it<SourceCite ids="E-01" />.
 
 ❓ **Nobody has reported fitting the current `-9U0E` to a 124.** Mazda's catalogues say it replaces the
-9U0C, and the owners in the reports fitted a 9U0C, or a 9U0D on Mazdas<SourceCite ids="E-17" />. It
-should behave the same, but that is the catalogue's word, not an owner's.
+9U0C, and it works on a Mazda CX-8<SourceCite ids="E-36" />. The 124 owners in the reports fitted a
+9U0C<SourceCite ids="A-01" />. It should behave the same.
 
 ## The cable set
 

@@ -32,7 +32,7 @@ cmu150_EU_70.00.100A_reinstall.up
 | `cmu150` | `cmu150` | The head-unit generation. The same across every 124 file. |
 | region | `EU` | Which regional lineage the file belongs to. ADR files say `ADR`, although the car's screen says `4A`. |
 | version | `70.00.100` | The firmware version proper. |
-| revision | `A` | A minor revision. A later letter is newer: `335C` is newer than `335`. |
+| revision | `A` | A minor revision. A later letter is newer: `335C` is newer than `335`. The car's screen may leave it out. |
 | type | `reinstall` | `failsafe`, `reinstall` or `update` — see below. |
 
 ## The on-screen string
@@ -95,19 +95,24 @@ The version determines what the software can do; the region determines whether i
 for *your* car's hardware and market at all. The universal rule is simple: **flash your own region's
 files.**
 
-::: warning One anecdote is not permission
-Exactly one owner reported running NA firmware on an ADR car without bricking it — CarPlay worked, though
-an auto-lock setting went missing<SourceCite ids="C2-16,B-01" />. It is recorded here honestly, but it
-changes nothing: the tuner (TAU) module keeps the car's original band plan regardless of the firmware, so
-a mismatched image is running against hardware it was not built for, and wrong-region flashing is treated
-as **brick risk everywhere**. One car that survived does not make it safe. Match your region.
+::: warning ❓ The sources disagree about what a mismatch does
+Most guides treat another region's firmware as a **brick risk**. The reports that exist are milder:
+
+- One ADR car runs NA firmware. CarPlay works; an auto-lock setting went missing<SourceCite ids="C2-16" />.
+- One NA car ran EU firmware without trouble, except that the radio steps through the wrong
+  frequencies<SourceCite ids="F-25" />.
+- Ameridan tells owners who have **moved a car to another region** to choose the firmware of the region they are now in,
+  so that the radio suits it<SourceCite ids="B-01" />.
+
+Nobody reports a unit lost to this alone, and nobody has tested it widely. **Match the region your car's screen
+shows.** If your car was imported, that is still the starting point: the choice Ameridan describes is one to make knowingly,
+not by picking up the wrong file.
 :::
 
 ## Decode a string
 
-Paste the version line from your car — or a filename you are unsure about — and this will break it into
-its parts and tell you which route it puts you on. It runs entirely in your browser; nothing is sent
-anywhere. With scripting off, the instruction above for finding the string on the car is the reading path.
+Type the version line from your car, or a filename you are unsure about, and this breaks it into its parts and tells
+you which route it puts you on. It runs in your browser; nothing is sent anywhere.
 
 <VersionDecoder />
 

@@ -172,11 +172,14 @@ danger.
 ❓ **The sources disagree.** The MZD-AIO FAQ says it is safe to update with its tweaks
 installed<SourceCite ids="F-53" />. On the other side are updates that failed with tweaks still in place:
 "Failsafe file installation failed", with the failsafe version disappearing from the About screen. In
-one thread, removing the tweaks is what fixed it<SourceCite ids="F-26,F-19" />. Neither side is a
-controlled test.
+one thread, removing the tweaks is what fixed it<SourceCite ids="F-26" />. In another, two owners blame leftover tweaks for a
+failed failsafe that ended in a **black screen**<SourceCite ids="F-19" />. Neither side is a controlled test.
+
+There is a second reason. The large tweaks take up memory that step 3 needs to put the navigation
+back<SourceCite ids="B-01" />.
 
 This site recommends removing them, because the two costs are unequal. If the FAQ is right, you lose
-tweaks you can reinstall. If it is wrong, you get a failed flash. Leave ID7 alone.
+tweaks you can reinstall. If it is wrong, you can lose the unit. Leave ID7 alone.
 
 (A different and well-documented failure is running old v56-era tweak packages *on* v70 after the flash.
 That is a step 3 hazard, and [step 3](/procedure/rebrand) covers it.)
@@ -192,8 +195,8 @@ marked.
 
 This is the one step on this route that cannot be done later. From 59.00.502 on, Mazda closed the USB
 autorun that ID7 installs through<SourceCite ids="B-05" />, and the flash in step 2 takes you past that
-point. Before installing it, read [what ID7 leaves on your car](/security/): three root accounts and an SSH
-service that stay on the unit permanently.
+point. Before installing it, read [what ID7 leaves on your car](/security/): three root accounts
+with published passwords, which stay on the unit.
 
 1. On a computer, unzip `autorun_copy_to_usb.zip` and copy its **contents** (not the folder) to the root of
    the empty, Windows-formatted stick<SourceCite ids="B-05,A-01" />. Check that every file arrived.
@@ -232,9 +235,20 @@ is nothing to install. If you are not certain, you are on the next route.
 <RouteBranch :routes="['serial-or-mp3']">
 
 Nothing extra to install: USB autorun is already closed on your firmware. Have the
-`mzd-connect-1-root` payload and a **USB keyboard** ready for step 3. ⚠️ It is not known whether the
-original hub's ports will drive the keyboard. [Step 3](/procedure/rebrand) covers this, so read it before
-you flash. If you plan to use the serial console instead, you also need a USB-to-serial adapter and
+`mzd-connect-1-root` payload and a **USB keyboard** ready for step 3, and read that step before you flash.
+
+### Test the keyboard now {#test-the-keyboard}
+
+The mp3 method in step 3 needs a **USB keyboard**, plugged into the car's original hub. Before you flash anything,
+plug it in with the unit on, and see whether **the arrow keys move through the normal
+menus**<SourceCite ids="C2-17" />. If they do, you know the hub drives it.
+
+If nothing moves, that proves little: the test comes from an owner on v74, and your firmware may behave
+differently. ⚠️ Owners have used the method before fitting the new hub, going by their own
+wording<SourceCite ids="A-13,B-04" />. If the keyboard stays dead in step 3 too, the way round it is to fit the new hub
+first ([step 4](/procedure/hardware)) and come back.
+
+If you plan to use the serial console instead, you also need a USB-to-serial adapter and
 access to the unit's serial pins, which means taking the dashboard apart.
 
 </RouteBranch>
@@ -255,8 +269,7 @@ first reboot, and there is no second chance within that flash<SourceCite ids="C2
 
 The `mzd-connect-1-root` payload and a **USB keyboard**. If your build allows a downgrade and you plan to
 take it, you also need the downgrade firmware, which [points of no return](/firmware/points-of-no-return)
-covers build by build. ⚠️ Whether the original hub's ports drive the keyboard is unresolved;
-[step 3](/procedure/rebrand) covers it.
+covers build by build. [Test the keyboard](#test-the-keyboard) on the car first, as described in the block above.
 
 </RouteBranch>
 

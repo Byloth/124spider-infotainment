@@ -32,12 +32,12 @@ Version information**). If you do not know your version yet, or are not sure whe
 | **Install ID7 from USB, then flash** | 56.00.521 / 530 (any build below 59.00.502) — or up to 70.00.130 with ID7 *genuinely* installed | ID7, installed from a USB stick *before* the flash | The simplest path, and only open at the very start |
 | **Flash first, then the mp3 method (or serial)** | 59.00.502–70.00.130 without ID7 — including Fiat's 59.00.524 / 562 / 563 | The mp3 method after the flash; or a serial console | Side-loading is already closed; you regain access once on 70.00.100A |
 | **Serial console during the flash** | 70.00.335 / 352 | ID7 v2, pasted over a serial console before the first reboot | Needs a serial adapter and the dashboard apart, and has to be repeated after every flash |
-| **The mp3 method only** | 70.00.367 / 74.x | The mp3 method — the only reported way in | The evidence is thin outside a couple of builds |
+| **The mp3 method only** | 70.00.367 / 74.x | The mp3 method: on 74.x the only reported way in; on 367 a downgrade reopens serial too | The evidence is thin outside a couple of builds |
 
 These are the rules from the research<SourceCite ids="B-01,C2-11,C2-14,C2-17" />; the reasons behind the
 version boundaries are on [points of no return](/firmware/points-of-no-return). If you are starting from
-**Fiat 59.00.562 / 563**, note that the very first flash from those builds onto 70.00.100A is itself
-[unconfirmed](/guide/eligibility).
+**Fiat 59.00.562 / 563**, note that the very first flash from those builds onto 70.00.100A has
+[few reports, and none complete](/guide/eligibility#from-59-00-563) ⚠️.
 
 **Japanese cars are not covered.** The Abarth 124 was sold in Japan, but no source this project has found
 documents this upgrade on one. [Regions](/firmware/regions#the-region-codes) explains why. If your car's screen
@@ -55,10 +55,11 @@ So every route flashes and rebrands through the car's **original** USB hub, and 
 in step 4. If the new hub is already in your car, refit the old one before you flash<SourceCite ids="E-08,E-06" />.
 :::
 
-One open question sits right on this boundary: the mp3 method needs a USB keyboard, and it is **not known
-whether the original hub's ports will drive one** — the only related report comes from an owner with the
-*new* hub, who found its ports greyed out. ⚠️ It is unresolved. If your route uses the mp3 method, read
-[step 3](/procedure/rebrand) before you start, not when you get there.
+One question sits right on this boundary: the mp3 method needs a USB keyboard, and on this route the
+**original** hub is still in the car. ⚠️ Owners have used it that way, going by their own wording: one 124 owner
+finished the method and only then went on "to the hardware"<SourceCite ids="A-13" />, and another ran it on a
+factory 59.00.563 with the new hub still to come<SourceCite ids="B-04" />. Neither names the hub outright.
+[Step 1](/procedure/prepare#test-the-keyboard) has a one-minute test to do before you flash.
 
 ## Your route through the five steps
 
@@ -90,7 +91,7 @@ already gone.
 1. **[Prepare](/procedure/prepare)** — nothing extra to install; plain USB side-loading is already closed
    on your firmware.
 2. **[Flash](/procedure/flash)** 70.00.100A for your region — failsafe first, then reinstall. From Fiat
-   59.00.562 / 563, this first flash is [unconfirmed](/guide/eligibility).
+   59.00.562 / 563, this first flash has [few reports](/guide/eligibility#from-59-00-563) ⚠️.
 3. **[Restore branding and navigation](/procedure/rebrand)** using the **mp3 method**, which runs the tool
    from a USB stick and a USB keyboard and leaves nothing installed. It is confirmed on
    70.00.100<SourceCite ids="A-13,B-04" />. The alternative is a serial console, which needs the dashboard apart
@@ -112,9 +113,9 @@ already gone.
 4. **[Install the hardware](/procedure/hardware).**
 5. **[Verify](/procedure/verify).**
 
-ID7 v2 has to be re-applied after **every** later flash, because each one wipes it again. The mp3 method
-may also work on these builds, but one owner could not get it to run on 70.00.335 ⚠️ — see
-[points of no return](/firmware/points-of-no-return).
+ID7 v2 has to be re-applied after **every** later flash, because each one wipes it again. Two lighter things may
+be worth trying before you open the dash: the mp3 method on the build you have ❓, or a USB downgrade to 70.00.100 and
+the mp3 method there ⚠️. [Step 3](/procedure/rebrand#id7-v2) sets out how much evidence each one has.
 
 </RouteBranch>
 
@@ -130,9 +131,9 @@ may also work on these builds, but one owner could not get it to run on 70.00.33
    - **74.00.310 and later:** there is **no USB road back to v70**<SourceCite ids="C2-17,F-19" />
      ([points of no return #4](/firmware/points-of-no-return#pnr-4)). You stay where you are, and on
      74.00.324 the rebranding tool needs a few script edits, which step 3 explains.
-3. **[Restore branding and navigation](/procedure/rebrand)** using the **mp3 method** — the only reported
-   way in, since serial login is dead and updates are signed. It is confirmed on 74.00.324 / 311; on
-   70.00.367 it rests on a single report ⚠️<SourceCite ids="C2-17,B-01" />.
+3. **[Restore branding and navigation](/procedure/rebrand)** using the **mp3 method**. Serial login is gone from
+   these builds. The method is confirmed on 74.00.324 / 311; on 70.00.367 it rests on a single
+   report ⚠️<SourceCite ids="C2-17,B-01" />, and the downgrade above is the alternative.
 4. **[Install the hardware](/procedure/hardware).**
 5. **[Verify](/procedure/verify).**
 
@@ -141,7 +142,7 @@ may also work on these builds, but one owner could not get it to run on 70.00.33
 ## Three ways in, and what each leaves behind
 
 The routes differ in how they get access, and those three mechanisms are not equivalent. Two of them
-install a permanent remote-login service on the car; one leaves nothing at all. That is this project's own
+install a way into the car over the network; one leaves nothing at all. That is this project's own
 finding from reading the tweak packages — [the security section](/security/) has the detail — and it is
 worth knowing before you pick between two options that both work.
 
@@ -150,7 +151,7 @@ worth knowing before you pick between two options that both work.
 Where both are open to you, the trade runs in both directions. ID7 has years of use behind
 it<SourceCite ids="B-05,B-06" /> and works where it works; what it costs is a permanent remote-access
 service. The mp3 method costs nothing afterwards, but it is new: confirmed on 70.00.100 and 74.00.324 /
-311<SourceCite ids="A-13,B-04" />, one report deep elsewhere, and one owner could not get it to run at all.
+311<SourceCite ids="A-13,B-04" />, and thinly documented elsewhere.
 This site does not choose for you — [the security section](/security/) sets out both columns in full.
 
 ::: danger Do not let a dealer touch the CMU

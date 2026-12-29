@@ -99,9 +99,9 @@ render the result. Milestones are in [13-review.md](13-review.md).
     the comment and "three minutes" on the page.
   - **Done when:** one unit test per verdict, one for abort, the existing digest tests, and #10's length test pass.
 
-- [ ] **#9** Do not call the thinnest option the only one (R2 · S)
+- [x] **#9** Do not call the thinnest option the only one (R2 · S)
   - On 70.00.367 the wizard says "the mp3 method is the only way in". The project's data has a **confirmed** route (downgrade to 352 or 335) and one report for mp3. `/procedure/` and `/recovery/downgrade` present both.
-  - [ ] Give the warning per build: 367 names both with their confidence; 74.x keeps "only". Correct `guide/route.md:34`, `guide/eligibility.md`, `procedure/index.md:35, 128-129` (which contradicts
+  - [x] Give the warning per build: 367 names both with their confidence; 74.x keeps "only". Correct `guide/route.md:34`, `guide/eligibility.md`, `procedure/index.md:35, 128-129` (which contradicts
     its own page) and the comment at `route.ts:43-45`. Check `rebrand.md:240` and `firmware/index.md:82`.
   - **Done when:** a test requires the warning to mention every method that `otherRoutes` lists for that build.
 

@@ -57,13 +57,10 @@ The problems owners hit most often are written out first.
 
 ### Black screen, radio still playing, controls dead
 
-The brick above. The failsafe package rewrites the unit's boot and recovery images, and the reinstall
-package rewrites the operating system. Cut the power between the two and the unit boots neither, while the
-radio, a separate subsystem, carries on<SourceCite ids="F-19,F-62" />. The usual causes are switching the
+The brick above. The usual causes are switching the
 car off "to check the stick", a disconnected battery, or the 25-minute ACC timeout. The last one is why
 [step 2](/procedure/flash) has you press the pedal every 20 minutes<SourceCite ids="F-19,F-03" />.
 
-The fix is on the bench, not in the seat: [recovering a bricked unit](/recovery/brick).
 → [catalogue entry](#black-screen-after-failsafe)
 
 ### "Install Not Successful: System Failure", looping at about 2 %

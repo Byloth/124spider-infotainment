@@ -31,14 +31,31 @@ stock-Fiat image to return to afterwards — see [the firmware matrix](/firmware
 **You gain:** native CarPlay and Android Auto, with the Fiat/Abarth branding restored and factory
 navigation working again<SourceCite ids="B-01" />.
 
-**You do not gain**, and cannot on this hardware<SourceCite ids="B-01" />:
+**You do not gain**<SourceCite ids="B-01" />:
 
-- **wireless** CarPlay — it needs firmware ≥ 74.00.200 *and* a different CMU entirely;
+- **wireless** CarPlay from Mazda. Add-on hubs with a wireless box exist, with mixed
+  reports ([genuine vs clone](/hardware/oem-vs-clone#wireless-carplay-clones-and-the-firmware));
 - a touchscreen inside Android Auto — Mazda disables it by design (CarPlay touch does work, when stationary);
 - a Fiat logo on the Android Auto *exit* icon — that package is signed and has never been cracked.
 
 The full breakdown is on [what you gain and lose](/guide/what-changes). Read it before you start, because
 some of what you lose you have to record *first* or it is gone.
+
+## Words you will meet
+
+Every page uses these. The [glossary](/reference/glossary) has the rest.
+
+- **CMU**: the infotainment unit itself, the computer behind the screen.
+- **Flash**: to install firmware on it. **Brick**: to leave it unable to start.
+- **Tweak**: a change made to the unit by a script. The one you need puts back the Fiat branding and the navigation.
+- **Tweak access**: a way to make the unit run such a script. Mazda has closed several, which is why there are four
+  routes. The three ways that remain are **ID7** (a tweak installed earlier that keeps a USB door open), the **serial
+  console** (three wires to the back of the unit, with the dashboard apart) and the **mp3 method** (four special music files
+  and a USB keyboard).
+- **Market**: NA, EU, ADR (shown as `4A` on the screen) or JP. Files must match it.
+
+Two signs mark how sure a statement is, on every page: **⚠️ rests on one report, or is not confirmed**; **❓ the sources
+disagree, or nobody knows**. A small code such as <SourceCite ids="B-01" /> leads to the source.
 
 ## What it takes
 
@@ -69,7 +86,7 @@ Work through this section in order — each page assumes you have read the one b
 1. **[Is my car eligible?](/guide/eligibility)** — the 7-inch requirement, and reading your version string.
 2. **[What you gain and lose](/guide/what-changes)** — including the things to record before you begin.
 3. **[Risks and one-way doors](/guide/risks)** — how a brick happens, and what recovery costs.
-4. **[Which route is mine?](/guide/route)** — answer five questions and get your named route and files.
+4. **[Which route is mine?](/guide/route)** — answer five questions and get your route and your files.
 
 ---
 

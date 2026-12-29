@@ -41,16 +41,15 @@ The North American Fiat folder is used for NA, EU and ADR cars alike.
   left you on.
 - **The original USB hub is still fitted.** The new hub goes in at step 4.
 - **Tweaks from the v56 era have not been run on v70.** See [the warning below](#never-run-v56-era-packages-on-v70).
-- **No phone is paired.** If you paired one to the car since the flash, un-pair it now, in the car and on
-  the phone. The tool changes the car's Bluetooth name, and a pairing made under "Mazda" stays behind as
-  a stale entry<SourceCite ids="B-01" />.
+- **No phone is paired.** If you paired one since the flash, un-pair it now, in the car and on the phone: the tool
+  changes the car's Bluetooth name, and old pairings stay behind as dead entries<SourceCite ids="B-01" />.
 - **The navigation SD card is out.** It goes back in after this step<SourceCite ids="B-01,A-01" />.
 - **A FAT32 stick, formatted on Windows**, with the contents of `MazdaToFiatV70AIO.zip` (not the folder)
   copied to its root. Your route may add files to it; see its block.
 - **A battery charger connected.** The car runs in ACC for the whole step. The navigation restore takes
   several minutes and the optional debug copy up to half an hour, so the pedal rule from
   [step 2](/procedure/flash#the-pedal-rule) still applies: press the clutch or brake about every 20
-  minutes<SourceCite ids="B-01" />.
+  minutes. For the debug copy Ameridan says every 10<SourceCite ids="B-01" />.
 
 ## The seven questions the tool asks
 
@@ -118,9 +117,11 @@ The mp3 method opens a terminal on the unit through its own diagnostic screen. I
 and installs nothing permanent<SourceCite ids="B-04,A-13" />. It is confirmed on 70.00.100 by several 124
 owners<SourceCite ids="A-13,B-04" />.
 
-::: warning Unresolved: the keyboard and the original hub
-The method needs a USB keyboard in the second port. The owner who wrote it up had the **new** hub already
-fitted<SourceCite ids="A-13" />. Whether the **original** hub's ports will drive a keyboard is not known ⚠️.
+::: warning The keyboard and the original hub
+The method needs a USB keyboard in the second port. ⚠️ Owners have used it with the original hub still fitted, going
+by their own wording<SourceCite ids="A-13,B-04" />, but nobody says so outright. The owner who wrote it up had the
+**new** hub. If you have not done it yet, [test the keyboard](/procedure/prepare#test-the-keyboard) first.
+
 If the keyboard does nothing, you may have to fit the new hub (step 4) before this step. That does not
 break Mazda's order of operations, because this step does not update the firmware. But any *future*
 firmware update needs the original hub back in first.
@@ -133,8 +134,8 @@ OPTION"<SourceCite ids="B-26" />, and one reader of the mp3 write-up who tried i
 screen<SourceCite ids="B-04" />. The published fix is a USB tweak stick, which a unit without ID7 cannot run.
 :::
 
-1. On the empty stick, copy the **contents** of the `mzd-connect-1-root` payload (four files named
-   `a.mp3` to `d.mp3`, plus `dev.html`, a `js` folder and a `css` folder) to the root. Then copy the
+1. On the empty stick, copy the **contents** of the `mzd-connect-1-root` payload to the root: an `mp3` folder
+   with four files, a `js` folder, a `css` folder and `dev.html`. Leave the folders as they are. Then copy the
    **contents** of `MazdaToFiatV70AIO.zip` to the same root. *"Yes you're mixing
    files."*<SourceCite ids="B-04" />
 2. Start the unit in ACC and remove the navigation SD card.
@@ -151,7 +152,9 @@ screen<SourceCite ids="B-04" />. The published fix is a USB tweak stick, which a
    ./tweaks.sh
    ```
 
-   If `sdb1` is not there, type `ls` after `cd /mnt` to see what is<SourceCite ids="B-04" />.
+   Or in one line: `sh /mnt/sdb1/tweaks.sh`<SourceCite ids="A-13" />. If `sdb1` is not there, type `ls` after
+   `cd /mnt` to see what is: it may be `sda1` or `sdc1`. **If no `sd…` entry is listed at all**, the unit has not
+   mounted the stick. Try another one, formatted FAT32 on Windows.
 7. The screen fills with errors about missing directories. That is expected. The tool's dialogs follow,
    and from there it is the seven questions above.
 8. When the unit reboots, remove the stick and the keyboard.
@@ -169,7 +172,8 @@ Old guides and forum posts send you to `mazdatweaks.com/serial/`. That address n
 download anything from that domain. The steps below come from a surviving 124-specific write-up<SourceCite ids="F-51" />.
 :::
 
-**What you need:** a CP2102 USB-to-serial adapter, **insulated, solid-core** wire, a 10 mm socket with an
+**What you need:** a CP2102 USB-to-serial adapter with **3.3 V** signals (an owner's warning about the others:
+*"5V variants - not good"* ⚠️<SourceCite ids="C2-10" />), **insulated, solid-core** wire, a 10 mm socket with an
 extension, a terminal program (PuTTY or SecureCRT), and a stick holding an `XX` folder with the ID7
 recovery scripts. For this use, MZD-AIO 2.7.9 or later generates the `XX` folder: **Autorun & Recovery**,
 with "Recovery Via Serial Connection" and "Install ID_7 Recovery Scripts Pack" ticked<SourceCite ids="F-51" />.
@@ -177,7 +181,7 @@ Do not mix its contents with the ID7 v2 `ID7_Recovery_XX` pack<SourceCite ids="C
 
 ::: danger A bare wire destroyed an adapter and the unit's serial port
 One 124 owner's transmit wire touched the unit's metal case. The adapter burned out, and the unit's
-serial port no longer answered<SourceCite ids="F-60" />. Use insulated solid-core wire, and check the
+serial port no longer answered<SourceCite ids="F-60" /> (⚠️ read only as a search snippet). Use insulated solid-core wire, and check the
 connections with a multimeter before you power anything.
 :::
 
@@ -233,15 +237,22 @@ to 2.8.6's. They were "not sure if necessary, but didn't try without"<SourceCite
 161 edit is the one the version check depends on.
 
 ::: warning You are switching off a check the author put there deliberately
-When the script meets a build above 70.00.100, it says why: *"AIO COMPATIBILITY HAS ONLY BEEN TESTED UP TO
-V70.00.100"*. The edit makes it run anyway. It worked for the owner who reported it. Nobody has tested
-it more widely.
+The script accepts nothing above 70.00.100 because its authors could not test it there. The edit makes it run
+anyway. It worked for the owner who reported it. Nobody has tested it more widely.
 :::
 
+**Three things to try, by cost.** The sources do not settle on one:
+
+1. **The mp3 method on the build you have.** Nothing to flash and no dashboard apart. ❓ On 70.00.335 one owner got
+   the terminal open, but the unit did not see the USB stick; the saved copy of the thread ends
+   there<SourceCite ids="A-13" />. On 352 nobody has reported trying. The script needs the edit above.
+2. **Downgrade to 70.00.100 by USB, then the mp3 method there**, with the script as it is. ⚠️ Each half has been done.
+   Nobody reports both on one car.
+3. **The serial console**, as described here. It is the documented way, and the most invasive.
+
 ID7 v2 is wiped by every later flash, so after any future update the serial console and step 2's paste
-come back. If the dialogs never appear, the paste did not take: the mp3 method is the no-hardware
-alternative, although one 124 owner could not get it to run on 70.00.335 ⚠️. See
-[points of no return](/firmware/points-of-no-return).
+come back. If the dialogs never appear, the paste did not take. [Step 2](/procedure/flash#what-your-route-changes)
+has the check to do before you close the dash.
 
 </RouteBranch>
 
@@ -249,12 +260,13 @@ alternative, although one 124 owner could not get it to run on 70.00.335 ⚠️.
 
 ### The mp3 method, with the script edited for your build {#mp3-only}
 
-On 70.00.367 and every 74.x build, the mp3 method is the only reported way in. The steps are the mp3
+On 74.x the mp3 method is the only reported way in. On 70.00.367 it is one of two: the other is a
+[downgrade to 70.00.352 or 335](/procedure/flash#what-your-route-changes), which reopens the serial route. The steps are the mp3
 steps in the second block on this page: payload plus tool on one stick, keyboard in the other port,
 audio source USB1, **Terminal**, then `cd /mnt`, `cd sdb1`, `./tweaks.sh`<SourceCite ids="B-04" />.
 **Never touch DISPLAY TOGGLE** on the diagnostic screen: it leaves you with a black screen, and the published
 fix cannot run on your build<SourceCite ids="B-26,B-04" />.
-⚠️ The same keyboard question applies: it is not known whether the original hub drives it.
+⚠️ The same [question about the keyboard and the original hub](#mp3-method) applies.
 
 **On 74.00.324 the script needs three edits** before it will run, all in `tweaks.sh`, in a plain-text
 editor<SourceCite ids="B-04,B-01" />:
@@ -267,6 +279,10 @@ if [ $_VER_EXT -le 100 ] →  if [ $_VER_EXT -le 324 ]
 # line 653
 if [ $COMPAT_GROUP -ne 6 ] || [ $CMU_VER -ne 70 ]  →  if [ $COMPAT_GROUP -ne 6 ] || [ $CMU_VER -ne 74 ]
 ```
+
+The value in line 161 only has to be at least your build's last number, so the same edits cover 74.00.230, 310
+and 311. For 74.00.331 use `331`. Save the file with **Unix line endings** (in Notepad++: *Edit → EOL Conversion →
+Unix*); the unit does not run a script saved with Windows ones.
 
 These lines match the `tweaks.sh` in the package this project holds. If you also run MZD-AIO 2.8.6
 tweaks the same way, its `run.sh` needs line 184 changed from `-eq 70` to `-eq 74`<SourceCite ids="B-04" />.

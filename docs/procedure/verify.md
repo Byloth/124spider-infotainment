@@ -67,8 +67,8 @@ These are known, and none of them is a fault in your installation<SourceCite ids
   driven with the commander knob. CarPlay accepts touch while the car is stationary<SourceCite ids="E-01,A-01" />.
 - **Your iPhone still calls the car "Mazda"** in its CarPlay list, even with the Fiat icon on the
   screen<SourceCite ids="B-01" />.
-- **Wireless CarPlay** is not something this upgrade can give you. It needs firmware 74.00.200 or later and
-  different hardware<SourceCite ids="B-01" />.
+- **CarPlay is wired.** Add-on hubs with a wireless box exist; the firmware they need is disputed ❓
+  ([genuine vs clone](/hardware/oem-vs-clone#wireless-carplay-clones-and-the-firmware)).
 - **Interface languages outside the tool's nine** keep the word "Mazda" in places.
 
 [What you gain and lose](/guide/what-changes#what-you-can-never-fix) has the full list, with the reasons.

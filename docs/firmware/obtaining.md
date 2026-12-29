@@ -27,7 +27,7 @@ The picture is not the same in every market, so the honest ranking below is regi
 
 ### North America needs no mirror
 
-Mazda's own dealer CDN still serves the NA files, first-party and free<SourceCite ids="A-03,D-02" />:
+Mazda's own dealer CDN still serves the NA files, first-party and free<SourceCite ids="D-01" />:
 
 ```
 https://s3.amazonaws.com/tsd.mazdausa.com/MAZDA_CONNECT/<filename>
@@ -66,10 +66,8 @@ verify a copy no matter which short-lived link you got it from.
 ## The hashes to check against
 
 Below are the checksums for **70.00.100A**, the [community target](/firmware/#v70-00-100a), one small
-table per region. Each build is two files — the failsafe and the reinstall — and each line gives the MD5
-and the source lineage the published value comes from. **The SHA-256 for every file the project holds is
-in the interactive table further down**, where you can filter by market and copy a value with one click;
-it renders in full with scripting disabled too.
+table per region. Each build is two files, the failsafe and the reinstall. The text under each table says who published
+the MD5s. **The SHA-256 of every file the project holds is [further down](#every-file-the-project-holds).**
 
 The MD5 is what ties a file to what the community published years ago. It is a weak hash cryptographically,
 but here it is doing archival matching, not defending against a forger — a match tells you your copy is
@@ -82,8 +80,8 @@ the same file everyone else has been flashing.
 | `cmu150_NA_70.00.100A_failsafe.up` | 7,088,769 | `9324d1907c2c722738b0a389de73e91d` |
 | `cmu150_NA_70.00.100A_reinstall.up` | 925,592,239 | `da7667967e62e324c4ef457de4a262bf` |
 
-Both MD5s match the community-published values, and the files came straight from
-Mazda<SourceCite ids="A-03,D-02" />.
+Both MD5s match the values published on the mazda3revolution forum<SourceCite ids="F-19" />, and the files came straight
+from Mazda<SourceCite ids="D-01" />.
 
 ### Europe — from the community bundle
 
@@ -108,11 +106,10 @@ unit will accept it. That is why step 1 asks for [a second stick](/procedure/pre
 step 2 says [not to switch off](/procedure/flash#before-the-bar).
 :::
 
-::: warning The EU hashes are corroborated, not independently confirmed
-The two sources that agree on the EU reinstall MD5 are **both Google-Drive re-hosts, and may share a
-single upstream copy**<SourceCite ids="A-03,A-12" />. That is corroboration, not true independence — if
-the upstream was wrong, both would be wrong together. It is the best the research could establish for EU,
-and it is stated plainly rather than dressed up as two-source agreement. The ADR pair below is stronger.
+::: warning The EU hashes rest on one publisher
+The EU reinstall MD5 was published once<SourceCite ids="B-01" />, by someone sharing the file. The bundle's copy
+matches it, but the hash and the file may come from the same person<SourceCite ids="A-12" />. That is corroboration, not
+two independent sources. It is the best the research could establish for the EU. The ADR pair below is stronger.
 :::
 
 ### ADR — from the community bundle
@@ -122,23 +119,22 @@ and it is stated plainly rather than dressed up as two-source agreement. The ADR
 | `cmu150_ADR_70.00.100A_failsafe.up` | 7,089,960 | `46d7a81af84845eea30557146221f303` |
 | `cmu150_ADR_70.00.100A_reinstall.up` | 1,917,094,531 | `afb5cf9ac044459c2a494c6b1eb46dd9` |
 
-Both ADR halves match community-published MD5s from a **different source lineage** than the EU pair, which
-is why the ADR corroboration is the more trustworthy of the two<SourceCite ids="A-03,D-02" />.
-
-### Every file the project holds
-
-The table below is generated from the file inventory itself — filter it by kind, and if you have told the
-site which market your car is, it narrows to your region. Click any hash to copy it.
-
-<HashTable />
+Both ADR halves match MD5s published on the mazda3revolution forum<SourceCite ids="F-19" />, by someone other than the
+people who share the bundle. That is why the ADR pair is the better supported of the two.
 
 ## Check a file in your own browser
 
-Pick a `.up` file and the tool computes its SHA-256 locally and tells you whether it matches something
-this site knows about. **Nothing is uploaded** — the hashing happens in the page, on your machine; the
-file never leaves it. A 2.3 GB reinstall image takes a while, so give it time.
+Choose a `.up` file, or a tweak package. The page computes its SHA-256 on your machine and says whether it is one this
+site knows. Check the copy that is **on the stick**, not only the download.
 
 <HashVerifier />
+
+## Every file the project holds
+
+The status of each file follows from where the copy came from, who else has published its hash, and whether it could be
+scanned. The list starts with your market if the site knows it, and says so.
+
+<HashTable />
 
 ## Two things a hash cannot tell you
 
@@ -146,13 +142,13 @@ file never leaves it. A 2.3 GB reinstall image takes a while, so give it time.
 A failing or fake-capacity USB stick that corrupts the image mid-write is the **single most common cause
 of a failed flash**, and a failed flash can brick the unit. Verify the *stick*, not just the file: write
 it full with **H2testw** and confirm every byte reads back, before you put a firmware image on it. This
-step comes from the recovered ASH8 verification guide the project holds
-(`research/archive/recovered/`), and it belongs here — before the flash — not buried in the procedure.
+step comes from ASH8's own verification guide, a document the project recovered, and it belongs here — before the flash — not buried in the procedure.
 :::
 
 And a clean checksum is not a clean bill of health for the largest files. **{{ UNSCANNABLE.length }} of
-the images this project holds exceed VirusTotal's analysis cap entirely** — they run past 650 MB, so they
-cannot be scanned by hash, by upload or by URL, ever<SourceCite ids="A-03" />. For those, a matching MD5
+the files this project holds, firmware images and the bundles they came in, exceed VirusTotal's analysis cap entirely**
+— they run past 650 MB, so they
+cannot be scanned by hash, by upload or by URL (this project tried all three). For those, a matching MD5
 tells you the file was not altered in transit from the community copy; it tells you nothing about what is
 inside. That is a limit to state, not to paper over — the full reasoning is on
 [what the tweaks leave on your car](/security/).

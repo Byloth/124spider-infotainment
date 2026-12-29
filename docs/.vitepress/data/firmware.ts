@@ -178,7 +178,12 @@ export const FIRMWARE: readonly FirmwareVersion[] = [
                 confidence: "single-report",
                 note: "Assumed identical to the other 59.00.5xx builds; no explicit report."
             },
-            { method: "mp3", available: true, confidence: "single-report", note: "One report, on .563." }
+            {
+                method: "mp3",
+                available: true,
+                confidence: "confirmed",
+                note: "Two owners with factory v59 cars, one of them on .563."
+            }
         ],
         notes: "The \"latest Fiat firmware\" trap: no CarPlay, and already tweak-locked. Arriving here by " +
             "way of a dealer update or a replacement unit is the most common way owners get stuck.",
@@ -450,9 +455,9 @@ export const DOWNGRADE_PATHS: readonly DowngradePath[] = [
         from: "70.00.021 / 70.00.100",
         to: "59.00.545 or 59.00.502",
         method: "USB, the same procedure as an upgrade",
-        caveat: "Sources disagree on the file order. Both orders have worked; one owner ended with a mismatched " +
-            "pair that ran but is an undefined state.",
-        sourceIds: ["F-20", "A-05", "F-27"]
+        caveat: "Sources disagree on the file order, and both have worked. One owner was stuck for a while with a " +
+            "mismatched pair on the way back up.",
+        sourceIds: ["F-20", "F-29", "A-05", "F-27"]
     },
     {
         from: "70.00.335 / 352 / 367",

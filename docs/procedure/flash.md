@@ -145,7 +145,8 @@ owners report the same button combination on their commander<SourceCite ids="A-0
 ### Let the unit sleep
 
 6. Switch the ignition **off**. From ACC that takes **two presses of START, with no foot on any
-   pedal**<SourceCite ids="A-01,B-01" />; wherever this page says "ignition off", do the same. Close every door, **lock the car** with the remote, take all the keys
+   pedal**<SourceCite ids="A-01,B-01" />; wherever this page says "ignition off", do the same. Close every door (the bonnet stays open
+   for the charger: Mazda's bulletin locks every door "except hood"<SourceCite ids="F-50" />), **lock the car** with the remote, take all the keys
    **at least 5 m away**, and **wait 3 minutes** *(7)*. This puts the unit into its sleep mode, so the
    flash starts from a clean boot.
 7. Unlock the car and press START **once, without the pedals**, to get back to ACC *(8)*.
@@ -332,8 +333,7 @@ branding tool runs or does not.
 <RouteBranch :routes="['serial-or-mp3']">
 
 The two-file flash above, unchanged. If you are starting from **Fiat 59.00.562 or 563**, a flash from
-those builds straight to 70.00.100A is itself [unconfirmed](/guide/eligibility) ❓. Nobody has reported it
-either working or failing.
+those builds straight to 70.00.100A has [few reports, and none complete](/guide/eligibility#from-59-00-563) ⚠️.
 
 If you plan to use a serial console in step 3 instead of the mp3 method, you do not need it during this
 flash.
@@ -346,7 +346,8 @@ You are on 70.00.335 or 352, which have already deleted ID7 and the serial passw
 which ID7 v2 can be put back is **the end of a flash, before the first reboot**<SourceCite ids="C2-11,C2-14" />.
 So on this route you re-flash **70.00.335 or 352** for your market (both exist for NA, EU and ADR), a
 single `update.up`, with a serial console attached. Flashing 70.00.100 instead does not bring tweaking back. The credentials are already
-gone<SourceCite ids="A-03" />.
+gone<SourceCite ids="A-03" />. (That is true of ID7, USB sticks and serial. The mp3 method needs none of them:
+[step 3](/procedure/rebrand#id7-v2) lists it among the lighter things to try first.)
 
 How to wire and open the serial console is covered with the rest of the serial method in
 [step 3](/procedure/rebrand#serial-console). Read that before you start. ⚠️ Two sources label the unit's serial

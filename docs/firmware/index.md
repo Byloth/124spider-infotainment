@@ -17,7 +17,7 @@ possible, whether you can still get a tweak onto the car, and — the part that 
 whether a step you are about to take can ever be undone.
 
 This page is the reference the rest of the site links into. It lists every build the 124 community has
-identified, **{{ FIRMWARE.length }} in all**, across the four regional lineages. Read one sentence before
+identified, in **{{ FIRMWARE.length }} rows**, across the four regional lineages. Read one sentence before
 anything else:
 
 **The target is 70.00.100A — deliberately not the newest version.** It is the last build where ID7 v1
@@ -27,15 +27,12 @@ do not reopen — see [points of no return](/firmware/points-of-no-return).
 
 ## The matrix
 
-The table below reads on any device with scripting disabled — it is the whole matrix, every column, in
-source order. With scripting on it gains a search box, a market filter, and it will highlight your own
-car's row if you have told the site which version it runs. It never hides a row you have not filtered for;
-everything here is visible to everyone.
-
-Each cell states its confidence in words, not colour: an unadorned *yes* or *no* is a settled fact, *one
-report only* is a single unconfirmed sighting, and *sources disagree* is a genuine contradiction the
-research could not resolve. Those markers are load-bearing. Where a route is *no report*, that means
+Each cell states its confidence in words. A plain *yes* or *no* is settled. ⚠️ *One report only* is a single sighting
+nobody has confirmed. ❓ *Sources disagree* is a contradiction the research could not resolve. *No report* means that
 nobody has documented it either way — not that it fails.
+
+If you have told the site which car you have, the table starts with your market and says so; *show all* brings back
+the rest, and your own row is outlined.
 
 <FirmwareMatrix />
 
@@ -45,8 +42,8 @@ Most of the {{ FIRMWARE.length }} builds are context. These few are the ones a r
 
 ### 56.00.521 / 56.00.530 — the last chance to install ID7 {#v56}
 
-The factory firmware of MY2017 and early-2018 cars, and **the one version where ID7 v1 can still be
-installed straight from a USB stick**<SourceCite ids="B-01" />. If your car left the factory here and ID7
+The factory firmware of MY2017 and early-2018 cars. On a 124 these are **the versions where ID7 v1 can still be
+installed straight from a USB stick**<SourceCite ids="B-01" />; Mazda's own builds below 59.00.502 allow it too. If your car left the factory here and ID7
 was put on then, it carries across later flashes. If it did not, this door is already shut — 59.00.502
 closed it — and you are into the serial or mp3 routes instead.
 
@@ -77,10 +74,9 @@ on the 124 path. If you have a free choice of destination, this is it.
 
 335C runs `neutralizeid7` and a forced `passwdupdate`: it **deletes ID7 and the serial
 credentials**<SourceCite ids="C2-11,C2-14" />. 352B behaves the same and is the last build where ID7 v2
-can still be pasted in during the flash. 367A removes the serial login entirely, and because updates from
-here on are signed, repacking them is infeasible. These are [points of no return #2 and
-#3](/firmware/points-of-no-return); the mp3 method is the only reported way past them, and outside a
-couple of builds the evidence for it is thin.
+can still be pasted in during the flash. 367A removes the serial login entirely. These are [points of no return #2 and
+#3](/firmware/points-of-no-return). From 367 a USB downgrade to 352 or 335 reopens the serial route; the mp3 method
+needs neither, but outside a couple of builds the evidence for it is thin.
 
 ### 74.00.324A — the last build there will ever be {#v74-00-324a}
 

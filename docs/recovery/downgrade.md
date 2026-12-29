@@ -16,7 +16,10 @@ on 70.00.335 or later, the ID7 files and the serial credentials are gone, and go
 leaves them gone. A 124 owner whose dealer had flashed 70.00.367 downgraded to 70.00.100 and still could
 not run a tweak stick<SourceCite ids="A-03,F-21" />.
 
-Being on 70.00.100 again is not the same as never having left it.
+Being on 70.00.100 again is not the same as never having left it. **There is a way through, though.** Seventeen days later
+the same owner wrote: *"Finally I solved the problem, I have firmware 70.00.100 and all the Fiat rebrabding, plus USB
+access for tweaks."*<SourceCite ids="A-03" /> The post does not say how. Going by the plan agreed in the thread, it was ID7 over
+a serial console ⚠️. It is the only full recovery of a 124 from a dealer-flashed 367 this project has found.
 :::
 
 ::: warning Nothing here has been tested on a car by this project
@@ -106,16 +109,20 @@ The question only arises when the target is a two-file version, 70.00.100 or old
 there is a single update package, with no failsafe file<SourceCite ids="F-49,F-24" />, so 367 → 352 has
 no order to get wrong. For a two-file target such as 59.00.502, the sources disagree:
 
-- **Failsafe first**, the upgrade order, has worked for owners who downgraded that
-  way<SourceCite ids="F-20" />.
+- **Failsafe first**, the upgrade order, worked for an owner who went from 70.00.021 to 59.00.545 with a copy of the
+  firmware from a dealer<SourceCite ids="F-20" />.
 - **Reinstall first** is what an older guide prescribes for downgrades. Tristan-cx5 called it the safe way
-  and the upgrade order "unsafe if some problem occurs", while assuming the upgrade order would probably
-  work<SourceCite ids="F-20" />.
+  and the upgrade order "unsafe if some problem occurs"; one owner in the same thread did it that
+  way<SourceCite ids="F-20" />, and on a bench unit the half-way state, new system with the old failsafe, did
+  start<SourceCite ids="F-29" />.
+
+Failsafe first has **the same dangerous stretch going down as going up**: from the end of the failsafe to the end of the
+reinstall the unit must not lose power. Everything on [step 2](/procedure/flash#before-the-bar) applies.
 
 Why it can matter: the failsafe and the operating system are separate images, and each package replaces
-only its own, so the two can end up from different versions. One owner finished a downgrade with
-**OS 59.00.502 and failsafe 70.00.100A**. The unit ran, but that is a combination nobody
-designed or tested<SourceCite ids="A-05,F-27" />.
+only its own, so the two can end up from different versions. One owner, trying to come back **up** to 70.00.100 after a
+downgrade, was stuck for a while with **OS 59.00.502 and failsafe 70.00.100A**. The unit ran, but that is a
+combination nobody designed or tested<SourceCite ids="A-05,F-27" />.
 
 Both orders have worked, and neither has a controlled comparison behind it. This site does not recommend
 one. Whichever you use, check afterwards that both versions on the About screen match, as
@@ -127,9 +134,9 @@ The new hub needs **70.00.021 or later** to work<SourceCite ids="F-23" />. Below
 drive it, so a downgrade to 59 means refitting the original hub to have working USB at all.
 
 Whether the original hub must also be in place **to perform** a downgrade below v70 is not established.
-Ameridan thought it would have to be, and said he was not sure<SourceCite ids="A-03" />. The one 124
-downgrade to 59 in the sources had USB trouble afterwards, which was traced to the stick, so it settles
-nothing<SourceCite ids="A-05" />. The safe assumption follows Mazda's own rule for upgrades: firmware with
+Ameridan thought it would have to be, and said he was not sure<SourceCite ids="A-03" />. The one 124 owner who went down
+to 59 and wanted to come back says that worked only after refitting the original hub. But the same owner had flashed both
+ways with the new one before, and later blamed the stick ⚠️<SourceCite ids="A-05" />. The safe assumption follows Mazda's own rule for upgrades: firmware with
 the original hub fitted ([the procedure's order of operations](/procedure/)).
 
 ## There is no road back to stock Fiat

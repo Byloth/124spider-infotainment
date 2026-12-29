@@ -61,8 +61,8 @@ Mazda's firmware it cannot:
 - ASH8, whose install instructions are compiled in a widely shared PDF, answers the question directly: Android Auto
   alone without the hub is not possible, and neither is tricking the unit with a stronger power supply.
   On its first start, v70 looks for the new hub specifically<SourceCite ids="E-10" />.
-- An owner who flashed v70 before the parts arrived found navigation still working but **no Android
-  Auto option anywhere**<SourceCite ids="E-06" />.
+- An MX-5 owner who flashed v70 before the parts arrived found **no Android Auto option
+  anywhere**<SourceCite ids="E-06" />.
 - Ameridan's explanation: Android Auto does not need the faster port as such, but the firmware checks
   that the phone port is on the head unit's USB 3.0 connection, and hides the apps if it is
   not<SourceCite ids="E-01" />.

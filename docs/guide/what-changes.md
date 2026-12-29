@@ -76,11 +76,10 @@ Every flash is a factory reset for these, and no amount of tweaking brings them 
 | --- | --- |
 | The **Mazda logo on the Android Auto exit icon** | That package is cryptographically signed; nobody has cracked it. |
 | **Touchscreen inside Android Auto** | Disabled by Mazda's own design. (CarPlay touch works, stationary.) |
-| **Wireless CarPlay** | Needs firmware ≥ 74.00.200 **and** different CMU hardware — not achievable on this unit. |
+| **Wireless CarPlay from Mazda** | Mazda never offered it for this unit. Add-on hubs with a wireless box exist, with mixed reports, and the firmware they need is disputed ❓: see [genuine vs clone](/hardware/oem-vs-clone#wireless-carplay-clones-and-the-firmware). |
 
 None of these is a limitation of the tools or of this procedure. They are properties of the Mazda platform
-itself, and no route on this site changes them<SourceCite ids="B-01" />. If wireless CarPlay is what you
-are after, this upgrade is not the way to get it.
+itself, and no route on this site changes them<SourceCite ids="B-01" />.
 
 ---
 

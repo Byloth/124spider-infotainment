@@ -12,9 +12,9 @@ import { POINTS_OF_NO_RETURN } from "../.vitepress/data/firmware";
 # Points of no return
 
 Most firmware changes can be walked back: flash up, flash down, try again. **{{ POINTS_OF_NO_RETURN.length }}
-of them cannot.** Each one permanently removes something — the ability to side-load, the ID7 credentials,
-the serial login, or a downgrade path — and no firmware file puts it back. Cross one without meaning to
-and the route you were counting on is simply gone.
+of them cannot, or not without a longer way round.** Each one removes something — the ability to side-load, the
+ID7 credentials, the serial login, or a downgrade path. Cross one without meaning to and the route you were
+counting on is gone. Each section below says what, if anything, reopens the door.
 
 This is the page to read *before* you flash anything newer than you need to, because the entire logic of
 targeting [70.00.100A](/firmware/#v70-00-100a) rather than the newest build is about staying on the near
@@ -48,8 +48,9 @@ serial console attached brings ID7 v2 back.
 ### 3 · 70.00.367 — serial login itself dies {#pnr-3}
 
 367A goes further than 335: the **serial login credentials are gone entirely**, so even the
-console-during-flash route is closed, and updates from here are signed — repacking a modified image is
-infeasible<SourceCite ids="C2-14" />. This is the last v70 build. **What reopens it:** downgrade to
+console-during-flash route is closed. Nobody can repair that with a modified package, because every package has
+to carry Mazda's signature. That was always so<SourceCite ids="F-62" />; what is new in 367 is that the credentials are
+gone<SourceCite ids="C2-14" />. This is the last v70 build. **What reopens it:** downgrade to
 70.00.352 or 335 (this is still possible over USB), then do ID7 v2 at install there.
 
 ### 4 · 74.00.310 — the road back to v70 closes {#pnr-4}
@@ -82,16 +83,16 @@ The honest state of the evidence, version by version:
 | --- | --- | --- |
 | 70.00.100 | works | ✅ confirmed by several 124 owners |
 | 74.00.324 / 74.00.311 | works | ✅ confirmed (needs a few script line-edits) |
-| 59.00.563 | reported to open the shell on factory Fiat 59 | ⚠️ single report |
+| 59.00.563 | works on factory Fiat 59, tweaks included | two owners<SourceCite ids="F-11,B-04" />; the other v59 builds have no report |
 | 70.00.367 | reported tweaks applied, April 2026 | ⚠️ single report |
-| 70.00.335 | **one owner could not get it to run** | ⚠️ single failure, cause not isolated |
+| 70.00.335 | the terminal opened, but the unit did not see the USB stick | ❓ one owner; the saved thread ends there<SourceCite ids="A-13" /> |
+| 70.00.352, 74.00.230 | — | no report |
 
 ::: warning Hold both facts at once
 This does **not** mean the points of no return are cancelled. The downgrade floors (#1 and #4) are about
 *version movement* and are unaffected by any of this — you still cannot get below 59.00.502 or 74.00.310
 over USB, mp3 method or not. And for *tweak access* on the locked builds, the evidence outside 70.00.100
-and the 74.x builds is one forum post deep, including one owner on 70.00.335 for whom it simply did not
-run.
+and the 74.x builds rests on one or two owners each.
 
 So: **treat the classic rule as the safe assumption, and the mp3 method as a documented-but-thin
 escape** — never as a reason to flash past a threshold expecting to walk it back. If tweak access
@@ -101,7 +102,7 @@ matters to you and you have a choice, still get onto the near side of the line f
 ## What each escape costs
 
 Getting past a threshold is not free even when it works. ID7 leaves three root accounts and a permanent
-SSH service on the car; the serial route means taking the dashboard apart; the mp3 method leaves nothing
+way into the car over the network; the serial route means taking the dashboard apart; the mp3 method leaves nothing
 behind but is the least proven. Those trade-offs are set out in full on
 [what the tweaks leave on your car](/security/) — read it before choosing a route past any of these lines.
 
