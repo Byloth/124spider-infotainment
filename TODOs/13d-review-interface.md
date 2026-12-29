@@ -31,12 +31,12 @@ project, so that it does not become a dependency. The sizes below were measured 
   - [x] No content changes, and no JavaScript.
   - **Done when:** at 375 px, no table inside `.vp-doc` is wider than its container.
 
-- [ ] **#3** Give wide tables room (R3 · M)
-  - [ ] **`HashTable`** breaks every SHA-256 into 11 lines of about six characters, on desktop too, and is about 8,900 px tall. One block per file: name, market, version, size and status on one line, the full hash below. Put `HashVerifier` above it, and firmware first.
-  - [ ] **`FirmwareMatrix`** cuts the Notes column at 1440 px. Put notes on a second, full-width row.
-  - [ ] **`PartFinder`** gives most of its width to prices that cannot wrap and squeezes descriptions into two words per line. Let prices wrap, and give descriptions a full-width line.
-  - [ ] **Step 4** mounts the whole parts catalogue in front of the instructions, about six phone screens. Replace it with the four-line market table from `/hardware/part-numbers` and a link.
-  - [ ] **`LinkTable`** cuts the "Checked" column.
+- [x] **#3** Give wide tables room (R3 · M)
+  - [x] **`HashTable`** breaks every SHA-256 into 11 lines of about six characters, on desktop too, and is about 8,900 px tall. One block per file: name, market, version, size and status on one line, the full hash below. Put `HashVerifier` above it, and firmware first.
+  - [x] **`FirmwareMatrix`** cuts the Notes column at 1440 px. Put notes on a second, full-width row.
+  - [x] **`PartFinder`** gives most of its width to prices that cannot wrap and squeezes descriptions into two words per line. Let prices wrap, and give descriptions a full-width line.
+  - [x] **Step 4** mounts the whole parts catalogue in front of the instructions, about six phone screens. Replace it with the four-line market table from `/hardware/part-numbers` and a link.
+  - [x] **`LinkTable`** cuts the "Checked" column.
   - **Done when:** at 1440 px every table fits, and each hash is one line.
 
 - [x] **#4** Stop showing good news in red (R3 · S) — needs Q6
@@ -74,12 +74,12 @@ project, so that it does not become a dependency. The sizes below were measured 
   - [x] Open every `<details>` on `beforeprint`, and close them afterwards.
   - **Done when:** the PDF of step 2 contains the whole command, and the PDF of `/recovery/` contains the fixes.
 
-- [ ] **#9** Put the steps where the reader needs them (R3 · L)
+- [x] **#9** Put the steps where the reader needs them (R3 · L)
   - On a phone, step 1 of the flash comes after 8.5 screens of explanation. The timer, the instruction to start it, the checklist and "If the flash fails" are far apart. Readers on two routes find out near the end that much of what they read does not apply.
-  - [ ] Order for `flash.md`: which flash your route does, the pedal rule and timer, the steps, then why the order matters. Link "If the flash fails" beside steps 12 to 18.
-  - [ ] Make the steps themselves tickable, instead of a second list below them.
-  - [ ] While the timer runs, show it in a small fixed bar with its button.
-  - [ ] Give the serial route its own numbered sequence, and the serial console its own page, linked from steps 2 and 3. Today its reader visits four pages and opens the dash twice.
+  - [x] Order for `flash.md`: which flash your route does, the pedal rule and timer, the steps, then why the order matters. Link "If the flash fails" beside steps 12 to 18.
+  - [x] Make the steps themselves tickable, instead of a second list below them.
+  - [x] While the timer runs, show it in a small fixed bar with its button.
+  - [x] Give the serial route its own numbered sequence, and the serial console its own page, linked from steps 2 and 3. Today its reader visits four pages and opens the dash twice.
   - Moving the section alone gives about 6.7 screens. The rest has to come from shortening "Before you start" and "Which flash your route does".
   - **Done when:** on a phone, step 1 is within five screens and the timer is reachable from every step.
 
@@ -103,10 +103,10 @@ project, so that it does not become a dependency. The sizes below were measured 
   - [ ] Build it after #8 and `13b #3`. Replaces the "printable one-page checklist" in `99`.
   - **Done when:** someone who has not read the site follows the card and reports where they had to guess.
 
-- [ ] **#14** Small faults (R3 · S)
-  - [ ] `RouteBranch` changes opacity in one frame while its declared transition covers only colours. This disappears with #5; if opacity stays, add it to the transition. Reserve the wizard's height, which shifts the page as it appears.
-  - [ ] The "dead" badge in `LinkStatus` stretches across the line, because `.badge.warning` also matches the block rule.
-  - [ ] Backticks show literally in the HiDrive warning (`links.ts:82`). Extend the "no markdown in data" test to backticks and to `LINKS`, part contents, price notes and support notes.
-  - [ ] Code blocks stick out of route cards on a phone, and the summaries for the car are cut: let them wrap.
-  - [ ] The decoder's button breaks over two lines on a phone.
-  - [ ] `RouteBranch` renders `<h4>` directly under `<h2>` on five pages. Use `<h3>`.
+- [x] **#14** Small faults (R3 · S)
+  - [x] `RouteBranch` changes opacity in one frame while its declared transition covers only colours. This disappears with #5; if opacity stays, add it to the transition. Reserve the wizard's height, which shifts the page as it appears.
+  - [x] The "dead" badge in `LinkStatus` stretches across the line, because `.badge.warning` also matches the block rule.
+  - [x] Backticks show literally in the HiDrive warning (`links.ts:82`). Extend the "no markdown in data" test to backticks and to `LINKS`, part contents, price notes and support notes.
+  - [x] Code blocks stick out of route cards on a phone, and the summaries for the car are cut: let them wrap.
+  - [x] The decoder's button breaks over two lines on a phone.
+  - [x] `RouteBranch` renders `<h4>` directly under `<h2>` on five pages. Use `<h3>`.

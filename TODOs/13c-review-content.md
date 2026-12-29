@@ -125,11 +125,11 @@ it names. When a correction also applies to `research/`, change both in the same
   - [x] Say that the revision letter may or may not appear on the car's screen: pages show it both ways.
   - [x] Bench costs in dollars too: used units from $125 `[A-04]`.
 
-- [~] **#13** Explain the words and the symbols (R3 · M)
+- [x] **#13** Explain the words and the symbols (R3 · M)
   - An owner meets "ID7", "serial", "mp3 method", "CMU" and "tweak" in the table that decides their route, with no definition. ⚠️ and ❓ carry the confidence of every claim and are explained only in the repository.
-  - [ ] A short "words you will meet" box on `/guide/`, from `glossary.ts`.
-  - [ ] `GlossaryTip` at first use on the five guide pages. First make it work on touch and keyboard: today it is an `<abbr>` with a `title`, which shows nothing on focus or touch, although `03` says it links to the glossary.
-  - [ ] One line in the notice of each step: ⚠️ one report only, ❓ sources disagree. Give screen readers the words.
+  - [x] A short "words you will meet" box on `/guide/`, from `glossary.ts`.
+  - [x] `GlossaryTip` at first use on the five guide pages. First make it work on touch and keyboard: today it is an `<abbr>` with a `title`, which shows nothing on focus or touch, although `03` says it links to the glossary.
+  - [x] One line in the notice of each step: ⚠️ one report only, ❓ sources disagree. Give screen readers the words.
   - **Done when:** someone outside the project reads `/guide/` and can say which route is theirs and why.
 
 - [x] **#14** Say each thing once (R3 · S)

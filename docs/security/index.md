@@ -154,9 +154,8 @@ starts it.
 Every file this project holds was checked against VirusTotal. **{{ scannedClean }} came back clean** across
 57 to 68 engines: every tweak package, both ID7 packages, the mp3 payload and every failsafe image.
 
-There is one detection, and it is a false positive — the story is on
-[old guides and dead links](/security/link-safety), because chasing it down is what uncovered something
-that is not a false positive at all.
+There is one detection, on the PDF guide by 68wooley, by one scanner out of 65. The PDF was examined and holds nothing
+active. [What it led to](/reference/changelog#august-2026) was worse than a false alarm.
 
 ::: danger What a clean scan does not mean
 **{{ UNSCANNABLE.length }} of the firmware images cannot be scanned by anyone, ever.** They run from

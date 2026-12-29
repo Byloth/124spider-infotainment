@@ -11,12 +11,12 @@ and fast; the gaps are in what it does not check. Milestones are in [13-review.m
   - [x] Close "The development gallery" in `99`.
   - **Done when:** `dist/dev` does not exist and the sitemap does not mention it.
 
-- [~] **#2** Put the project's promises behind the gate (R2 · M)
+- [x] **#2** Put the project's promises behind the gate (R2 · M)
   - `verify:data` runs in neither the hook nor CI. Changing one digit of a SHA-256 in `files.ts` passes every automatic check and would be published. No test reads the citations on the pages. The `<script>` blocks and component props of 23 Markdown pages are not type-checked: `:routes="['mp3only']"` passes.
   - Do the first two items before anything else in R2: they are a few lines, and they protect every later change.
   - [x] Run `bun run verify:data` in `.husky/pre-commit` and in the workflow. It takes under a second. 
   - [x] Test: every id in every `<SourceCite ids>` under `docs/`, except `dev/`, resolves. All 525 do today.
-  - [ ] Test: every internal link with a `#fragment` lands on an id in the built page. VitePress does not check this, and `13c` and `13d #9` move headings.
+  - [x] Test: every internal link with a `#fragment` lands on an id in the built page. VitePress does not check this, and `13c` and `13d #9` move headings.
   - [x] Type-check pages: `"vueCompilerOptions": { "vitePressExtensions": [".md"] }` in `tsconfig/app.json`, and include `../docs/**/*.md`. A trial run over the 30 pages gave no errors.
   - [x] `verify-data.mjs`: read every id in a bracket, not only the first; count the rows of the documents instead of comparing with literals; report registry size and aliases separately (it prints 260, the registry has 225); correct the script name in the header of `files.ts`.
   - [x] MD5 is the only link between a held file and what the community published, and no tool checks it. Record the published values with their source in one tracked file, `downloads/MD5SUMS.community`, with an exception in `.gitignore`
@@ -49,10 +49,10 @@ and fast; the gaps are in what it does not check. Milestones are in [13-review.m
   - [x] `link-safety.md:57` says every external link resolves through one file. Source links do not. Reword it, or let `SourceTable` show the worse of the two statuses.
   - **Done when:** a test fails if a source is `alive` on a host that `links.ts` marks dead or hijacked.
 
-- [ ] **#6** Make each citation land on its source (R3 · M) — with the `/reference/sources` part of `11`
+- [x] **#6** Make each citation land on its source (R3 · M) — with the `/reference/sources` part of `11`
   - The 525 citations on the pages all link to the top of `/reference/sources`, and the plan in `11` does not ask for more. The page is a stub, and its rows have no id.
-  - [ ] An `id` on each row, `scroll-margin-top`, a `:target` highlight. `SourceCite` links to the row with the canonical id. The table ignores its filters when the address names a row.
-  - [ ] Optional, as a separate diff. `SourceCite` loads the whole registry (26 kB gzipped, a quarter of a page's JavaScript) to show a title. Generate a small id → title map at build time; only `/reference/sources` keeps the full module. This settles the open measurement in `02`: every other data module stays bundled.
+  - [x] An `id` on each row, `scroll-margin-top`, a `:target` highlight. `SourceCite` links to the row with the canonical id. The table ignores its filters when the address names a row.
+  - [x] Optional, as a separate diff. `SourceCite` loads the whole registry (26 kB gzipped, a quarter of a page's JavaScript) to show a title. Generate a small id → title map at build time; only `/reference/sources` keeps the full module. This settles the open measurement in `02`: every other data module stays bundled.
   - **Done when:** a test finds a row for every id cited in `docs/`.
 
 - [ ] **#7** Let search find what components show (R4 · M)
@@ -74,11 +74,11 @@ and fast; the gaps are in what it does not check. Milestones are in [13-review.m
   - [ ] Optional. A content security policy as a `<meta>` tag: `default-src 'self'; img-src 'self' data:`, with inline script and style allowed for VitePress. Without `data:` the theme's icons disappear, search and
     theme switch included. `frame-ancestors` has no effect in a `<meta>` tag, so leave it out. Check both after adding it.
 
-- [ ] **#10** Do not tell an offline reader that the page does not exist (R3 · S)
+- [x] **#10** Do not tell an offline reader that the page does not exist (R3 · S)
   - When a page cannot be fetched, VitePress shows its 404: "PAGE NOT FOUND […] you may end up where you are heading". In a garage without signal, that can be the next step of the procedure.
     Going back shows the 404 again if the flash page was opened directly: only its light module was loaded, and Back asks for the full one.
-  - [ ] `themeConfig.notFound`: "This page did not load. If you have no signal, the page you came from may not open again either: use your printed copy. If a flash is running, do not switch the car off."
-  - [ ] After a page opens, load its full module too, so that Back works without signal. Only then may the text say so.
+  - [x] `themeConfig.notFound`: "This page did not load. If you have no signal, the page you came from may not open again either: use your printed copy. If a flash is running, do not switch the car off."
+  - [x] After a page opens, load its full module too, so that Back works without signal. Only then may the text say so.
   - **Done when:** with `/procedure/flash` opened directly and the network off, a link to step 3 shows this text, and Back shows the flash page.
 
 - [ ] **#11** An offline copy (R4 · M) — only if paper turns out not to be enough

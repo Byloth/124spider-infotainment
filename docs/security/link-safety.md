@@ -36,22 +36,6 @@ The surviving copy of the real material is the author's own GitHub repository,
 <LinkStatus url="https://github.com/Trevelopment/mazdatweaks" label="Trevelopment/mazdatweaks" />.
 :::
 
-## How this surfaced
-
-It is worth telling, because it is the clearest illustration of why this project exists at all.
-
-Every file collected here was put through VirusTotal. One came back with a detection: the 68wooley guide
-archive, where **ESET alone out of 65 engines** reported `PDF/Phishing.A.Gen` on Part 1. Part 2 was clean.
-
-So the PDF was examined directly. It contains **no active content whatsoever** — no `/JavaScript`, no
-`/OpenAction`, no `/Launch`, no `/EmbeddedFile`, no `/SubmitForm`, no `/XFA`. Nine plain hyperlinks, and
-nothing else. A generic heuristic had fired on a document whose entire purpose is to point at download
-links, which is a reasonable thing for a heuristic to be suspicious of and, in this case, wrong.
-
-**A false positive on the file. But checking those nine links is what found the real problem.** The
-scanner was wrong about the PDF and right that the PDF was worth looking at — which is not the same thing,
-and is a good argument for treating a lone detection as a reason to investigate rather than a verdict.
-
 ## The register
 
 These are the addresses that the guides in circulation send people to, with what is there now.
@@ -92,8 +76,8 @@ part of an old guide is the procedure, not the URL. If a link does resolve, that
 `mazdatweaks.com` case is precisely a link that still works.
 
 **Check anything you are about to run
-[in your own browser](/firmware/obtaining#check-a-file-in-your-own-browser).** That page lists every file this
-project holds with its SHA-256, and compares yours with them without uploading it anywhere. A file that hashes to a value nobody has published is not necessarily bad,
+[in your own browser](/firmware/obtaining#check-a-file-in-your-own-browser).** That page compares yours with the
+files this project holds, without uploading it anywhere; [the inventory](/reference/inventory) lists them all. A file that hashes to a value nobody has published is not necessarily bad,
 but it is not the file the guide was written about.
 
 **Prefer the author's own copy.** Where a package still exists in the place its author put it —

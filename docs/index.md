@@ -29,7 +29,7 @@ features:
       written years ago and quietly outdated. This collects it, dates it, and says which parts still hold.
   - title: Every claim carries its source
     details: >-
-      231 registered sources, each with its link status and how much it can be trusted. Where sources
+      More than two hundred of them, each with its link status and how much it can be trusted. Where sources
       contradict each other, both are shown rather than one being silently picked.
   - title: Files identified, not just linked
     details: >-
@@ -47,22 +47,12 @@ and Mazda's own documents, not a first-hand account. Treat every procedure as un
 the sources it cites.
 :::
 
-## What is still being written
+## Where to start
 
-Every other page is finished. These are not, and each one says so at the top:
-
-- The reference section: [overview](/reference/), [sources](/reference/sources), [file inventory](/reference/inventory),
-  [open questions](/reference/open-questions) and [glossary](/reference/glossary).
-
-Until they are written, the working documents in the repository hold their content:
-
-| Document | What it holds |
-| --- | --- |
-| `research/PROCEDURE-DRAFT.md` | The reconstructed end-to-end procedure |
-| `research/FIRMWARE-MATRIX.md` | Version × region matrix and the points of no return |
-| `research/INVENTORY.md` | Every file and part, with hashes and status |
-| `research/SOURCES.md` | The 231-source registry |
-| `research/OPEN-QUESTIONS.md` | What is still unknown, contradictory or lost |
+- **Never done this before?** [Start here](/guide/): whether your car qualifies, what you gain and lose, and what can go wrong.
+- **Ready to do it?** [The procedure](/procedure/), in five steps. Print it, or have it on a second device.
+- **Something has gone wrong?** [Troubleshooting](/recovery/). If a flash is running, do not switch the car off.
+- **Following an older guide?** Some of its links now lead [somewhere they should not](/security/link-safety).
 
 ## Scope
 

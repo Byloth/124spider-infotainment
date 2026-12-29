@@ -4,7 +4,6 @@ title: Obtaining and verifying files
 
 <script lang="ts" setup>
 import DownloadSources from "@theme/components/DownloadSources.vue";
-import HashTable from "@theme/components/HashTable.vue";
 import HashVerifier from "@theme/components/HashVerifier.vue";
 import SourceCite from "@theme/components/SourceCite.vue";
 
@@ -58,7 +57,7 @@ one's health as last checked — a dead entry like HiDrive is kept precisely to 
 124spider.org bundles are not among them because they reach owners as shared Google-Drive links, the kind
 that come and go: the [link register](/security/link-safety) already lists several such shares
 (OneDrive, 1fichier, MEGA) that have since died. The bundles themselves are pinned here by their
-**hashes** — in the table below and in the [inventory](/reference/inventory) — which is what lets you
+**hashes**, in the [inventory](/reference/inventory), which is what lets you
 verify a copy no matter which short-lived link you got it from.
 
 <DownloadSources />
@@ -67,7 +66,7 @@ verify a copy no matter which short-lived link you got it from.
 
 Below are the checksums for **70.00.100A**, the [community target](/firmware/#v70-00-100a), one small
 table per region. Each build is two files, the failsafe and the reinstall. The text under each table says who published
-the MD5s. **The SHA-256 of every file the project holds is [further down](#every-file-the-project-holds).**
+the MD5s. **The SHA-256 of every file the project holds is in the [file inventory](/reference/inventory).**
 
 The MD5 is what ties a file to what the community published years ago. It is a weak hash cryptographically,
 but here it is doing archival matching, not defending against a forger — a match tells you your copy is
@@ -128,13 +127,6 @@ Choose a `.up` file, or a tweak package. The page computes its SHA-256 on your m
 site knows. Check the copy that is **on the stick**, not only the download.
 
 <HashVerifier />
-
-## Every file the project holds
-
-The status of each file follows from where the copy came from, who else has published its hash, and whether it could be
-scanned. The list starts with your market if the site knows it, and says so.
-
-<HashTable />
 
 ## Two things a hash cannot tell you
 

@@ -27,9 +27,9 @@ plan files need. Milestones are in [13-review.md](13-review.md).
   - [x] Put the warning and the "delivered with 74.x" exclusion **before** the steps.
   - [x] Read thread 242133 on mazda3revolution ("Stuck in an installation loop from V.59 to V.70"), linked from `F-19` p. 4 and not in the archive. It is the most likely place for a real way out of the loop in `13a #2`.
 
-- [ ] **#2** One licence, stated once (R5 · S) — needs Q2
+- [x] **#2** One licence, stated once (R5 · S) — needs Q2
   - The footer (`config.mts:146`) says CC BY-SA 4.0 and MIT. `LICENSE`, `package.json` and `README.md` say Apache-2.0.
-  - [ ] Apply the author's choice in the four places. If prose and code differ, add the second licence text and say in `README.md` what each covers.
+  - [x] Apply the author's choice in the four places. If prose and code differ, add the second licence text and say in `README.md` what each covers.
   - **Done when:** a test compares the footer with `package.json`.
 
 - [ ] **#3** Decide what the public archive may hold (R5 · M) — needs Q3
