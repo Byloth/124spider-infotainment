@@ -108,7 +108,7 @@
 
 <template>
     <figure class="diagram">
-        <svg :viewBox="`0 0 560 ${height}`"
+        <svg :viewBox="`0 0 580 ${height}`"
              role="img"
              aria-labelledby="trim-title trim-desc">
             <title id="trim-title">The order the interior comes apart in</title>
@@ -137,24 +137,25 @@
                       class="band-label">{{ b.group }}</text>
             </g>
 
+            <!-- First, so that the numbers are drawn over it and not struck through by it. -->
+            <path :d="`M 172 ${TOP + 16} L 172 ${TOP + (STEPS.length - 1) * ROW - 16}`" class="spine" />
+
             <g v-for="s in rows" :key="s.n">
-                <circle cx="152"
+                <circle cx="172"
                         :cy="s.y"
                         r="14"
                         :class="['badge', s.flag]" />
-                <text x="152"
+                <text x="172"
                       :y="s.y + 4"
                       :class="['badge-n', s.flag]">{{ s.n }}</text>
 
-                <text x="178"
+                <text x="198"
                       :y="s.y - 1"
                       class="what">{{ s.what }}</text>
-                <text x="178"
+                <text x="198"
                       :y="s.y + 13"
                       class="detail">{{ s.detail }}</text>
             </g>
-
-            <path :d="`M 152 ${TOP + 16} L 152 ${TOP + (STEPS.length - 1) * ROW - 16}`" class="spine" />
 
             <text x="20"
                   :y="height - 30"

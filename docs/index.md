@@ -51,7 +51,6 @@ the sources it cites.
 
 Every other page is finished. These are not, and each one says so at the top:
 
-- [Recovering a bricked unit](/recovery/brick) gives the choices and their cost, not yet the bench procedure.
 - The reference section: [overview](/reference/), [sources](/reference/sources), [file inventory](/reference/inventory),
   [open questions](/reference/open-questions) and [glossary](/reference/glossary).
 

@@ -53,7 +53,7 @@ bench<SourceCite ids="F-19,F-03,F-23" />:
 | **Used replacement CMU** | **€190–600**, from $125 in the US<SourceCite ids="A-04" /> | Any MZD-1 unit is plug-and-play; you then run the upgrade on it. |
 | **New CMU** | **€1000–1500** | Dealer part. |
 
-**A dealer will replace the unit; a dealer will not un-brick it.** The bench procedure is being written on
+**A dealer will replace the unit; a dealer will not un-brick it.** The bench procedure is on
 [recovering a bricked unit](/recovery/brick).
 
 ## What is reversible, stated fairly

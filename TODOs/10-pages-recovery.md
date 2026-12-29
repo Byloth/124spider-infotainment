@@ -50,24 +50,24 @@ mechanism) · `research/PROCEDURE-DRAFT.md` §7–§8 · `research/FIRMWARE-MATR
 
 ## `/recovery/brick.md` — Recovering a bricked unit
 
-- [ ] **What actually happened**, because understanding it makes the fix obvious: the failsafe package
+- [X] **What actually happened**, because understanding it makes the fix obvious: the failsafe package
       rewrites the bootloader/updater, the reinstall package rewrites the OS. Interrupted between the two,
       the boot-select byte points at a partition that no longer matches, so the unit boots neither.
       The radio keeps playing because that is a different subsystem.
-- [ ] Diagram: **SPI-NOR layout and boot-select**.
-- [ ] What does **not** work, listed early to save the reader an hour: the Nav+Back+Mute reset, pulling the
+- [X] Diagram: **SPI-NOR layout and boot-select**.
+- [X] What does **not** work, listed early to save the reader an hour: the Nav+Back+Mute reset, pulling the
       ROOM fuse, disconnecting the battery, waiting.
-- [ ] **The fix:** open the CMU, clip a programmer onto the NOR flash, write `0x00` at offset `0x010000`,
+- [X] **The fix:** open the CMU, clip a programmer onto the NOR flash, write `0x00` at offset `0x010000`,
       reassemble → the unit boots the failsafe updater and asks for a USB stick → feed it the reinstall
       package.
-  - [ ] Hardware: CH341A + SOIC16 clip (**must be 3.3 V** — many need the trace-cut modification) or a
+  - [X] Hardware: CH341A + SOIC16 clip (**must be 3.3 V** — many need the trace-cut modification) or a
         Raspberry Pi with `flashrom`. Under €50 total.
-  - [ ] Chips seen: `MX25L6445E` (EU units), Spansion `S25FL064A/P` (US/early).
-  - [ ] **Read and save a backup before writing anything.**
-- [ ] The alternative if that fails: any MZD-1 CMU from any Mazda model is plug-and-play — these units are
+  - [X] Chips seen: `MX25L6445E` (EU units), Spansion `S25FL064A/P` (US/early).
+  - [X] **Read and save a backup before writing anything.**
+- [X] The alternative if that fails: any MZD-1 CMU from any Mazda model is plug-and-play — these units are
       **not VIN-locked**. Used €190–600, new €1000–1500. Mazda3 `BJS7669C0K` is documented working in a 124.
-- [ ] What a dealer will do: replace the unit. They do not un-brick.
-- [ ] Be honest about difficulty: this is soldering-adjacent electronics work. It is well documented and
+- [X] What a dealer will do: replace the unit. They do not un-brick.
+- [X] Be honest about difficulty: this is soldering-adjacent electronics work. It is well documented and
       many people have done it, but it is not a five-minute fix, and a reader should know that before
       opening the dash.
 
@@ -75,4 +75,4 @@ mechanism) · `research/PROCEDURE-DRAFT.md` §7–§8 · `research/FIRMWARE-MATR
 
 - [X] The triage question is the first thing on `/recovery/`.
 - [X] All catalogue rows (now 21) are present without JS — `SymptomTree` SSR, tested in `components.test.ts`.
-- [ ] Nothing in this section promises a recovery route that the sources do not actually support.
+- [X] Nothing in this section promises a recovery route that the sources do not actually support.

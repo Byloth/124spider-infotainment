@@ -58,13 +58,13 @@ project, so that it does not become a dependency. The sizes below were measured 
   - [x] `accent-color: var(--vp-c-brand-3)` on `.vp-doc`: ticked boxes are browser blue.
   - **Done when:** tabbing through the wizard, the checklists and the hash check, the focus is always visible.
 
-- [ ] **#7** Correct the diagrams (R2 for the first item, R3 for the rest · M)
-  - [ ] **`NorLayout`, before `/recovery/brick` mounts it.** The "write 0x00 here" arrow is fixed at `x=108`, on the edge between `bootstrap` and `boot-select`. Derive its position from the highlighted box, and put the offset in the label: "write 0x00 at 0x010000". Say that the normal value is `0xFF`: "setting that byte **back** to zero" is wrong. Test that the arrow falls inside the box.
+- [x] **#7** Correct the diagrams (R2 for the first item, R3 for the rest · M)
+  - [x] **`NorLayout`, before `/recovery/brick` mounts it.** The "write 0x00 here" arrow is fixed at `x=108`, on the edge between `bootstrap` and `boot-select`. Derive its position from the highlighted box, and put the offset in the label: "write 0x00 at 0x010000". Say that the normal value is `0xFF`: "setting that byte **back** to zero" is wrong. Test that the arrow falls inside the box.
     The label `jci-boot-diag` is also wider than its box: shorten it or widen the box.
-  - [ ] `RouteComparison`: the line that states the evidence for the mp3 method is wider than its card and the canvas, and its end is cut. Break it in two.
-  - [ ] `TrimOrder`: the vertical line is drawn over the step numbers and strikes them through. Draw it first, and widen the label margin.
-  - [ ] `DowngradeWalls`: shorten the note that touches its box.
-  - [ ] Redraw `FlashSequence` (after `13a #4`) and `RouteComparison` vertically, on a canvas of about 400 units. The 900-unit drawings give text of 7 to 9 px at every width. Exempt these two from the 600 px minimum in `style.css`, which
+  - [x] `RouteComparison`: the line that states the evidence for the mp3 method is wider than its card and the canvas, and its end is cut. Break it in two.
+  - [x] `TrimOrder`: the vertical line is drawn over the step numbers and strikes them through. Draw it first, and widen the label margin.
+  - [x] `DowngradeWalls`: shorten the note that touches its box.
+  - [x] Redraw `FlashSequence` (after `13a #4`) and `RouteComparison` vertically, on a canvas of about 400 units. The 900-unit drawings give text of 7 to 9 px at every width. Exempt these two from the 600 px minimum in `style.css`, which
     would defeat the change, and use type of at least 14 units. Keep the prose under each diagram.
   - **Done when:** a script finds no label wider than its box, and no text under 11 px at 375 px in the two redrawn diagrams.
 

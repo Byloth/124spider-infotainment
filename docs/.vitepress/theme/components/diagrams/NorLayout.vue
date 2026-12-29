@@ -23,7 +23,7 @@
         { name: "ibc2", offset: "0x040000", span: 1 },
         { name: "nv-config", offset: "0x060000", span: 1 },
         { name: "config", offset: "0x070000", span: 1 },
-        { name: "jci-boot-diag", offset: "0x0D0000", span: 1 },
+        { name: "boot-diag", offset: "0x0D0000", span: 1 },
         { name: "fail-safe", offset: "0x0E0000", span: 3 },
         { name: "update", offset: "0x7E0000", span: 1 }
     ];
@@ -37,12 +37,15 @@
         return PARTITIONS.map((p) =>
         {
             const width = (840 * p.span) / total;
-            const box = { ...p, x, width };
+            const box = { ...p, x: x, width: width, centre: x + ((width - 2) / 2) };
             x += width;
 
             return box;
         });
     });
+
+    // The arrow takes its place from the box it points at. Fixed by hand, it once stood between two partitions.
+    const target = computed(() => boxes.value.find((b) => b.key)!);
 </script>
 
 <template>
@@ -52,8 +55,8 @@
              aria-labelledby="nor-title nor-desc">
             <title id="nor-title">The SPI-NOR flash map and the boot-select byte</title>
             <desc id="nor-desc">
-                The unit boots from an 8 MB flash chip. The byte at offset 0x010000 chooses between the
-                normal system and the failsafe updater. Writing zero there forces the failsafe to run,
+                The unit boots from an 8 MB flash chip. The byte at offset 0x010000 chooses between the normal
+                system and the updater. It normally reads FF. Writing 00 there makes the unit start the updater,
                 which is how a bricked unit is revived.
             </desc>
 
@@ -68,25 +71,25 @@
                       height="56"
                       rx="4"
                       :class="['part', { key: b.key }]" />
-                <text :x="b.x + (b.width - 2) / 2"
+                <text :x="b.centre"
                       y="78"
                       :class="['part-name', { key: b.key }]">
                     {{ b.name }}
                 </text>
-                <text :x="b.x + (b.width - 2) / 2"
+                <text :x="b.centre"
                       y="96"
                       class="part-offset">{{ b.offset }}</text>
             </g>
 
-            <path d="M 108 138 L 108 112"
+            <path :d="`M ${target.centre} 138 L ${target.centre} 112`"
                   class="pointer"
                   marker-end="url(#nor-arrow)" />
-            <text x="108"
+            <text :x="target.centre"
                   y="160"
-                  class="callout">write 0x00 here</text>
-            <text x="108"
+                  class="callout">write 0x00 at {{ target.offset }}</text>
+            <text :x="target.centre"
                   y="180"
-                  class="callout-detail">forces a failsafe boot</text>
+                  class="callout-detail">the unit starts the updater</text>
 
             <text x="450"
                   y="218"
@@ -109,16 +112,18 @@
 
         <figcaption>
             <p>
-                The unit starts from an 8 MB flash chip separate from the main storage. One byte, at
-                offset <code>0x010000</code>, decides whether it boots the normal system or the failsafe
-                updater. A flash interrupted between its two files leaves that byte pointing at a system
-                that was never written, and the unit boots nothing.
+                The unit starts from an 8 MB flash chip, separate from the main storage. One byte, at offset
+                <code>0x010000</code>, decides whether it starts the operating system or the updater. It normally reads
+                <code>FF</code>, for the operating system. After a flash interrupted between its two files, that
+                system no
+                longer matches, and the unit starts nothing.
             </p>
             <p>
-                Setting that byte back to zero with a clip-on programmer forces the failsafe to run,
-                which then asks for a USB stick and reinstalls. The chips seen are
-                <code>MX25L6445E</code> in European units and Spansion <code>S25FL064A/P</code> in
-                American and early ones. <strong>Read and save a backup before writing anything.</strong>
+                Writing <code>00</code> there with a clip-on programmer makes the unit start the updater, which
+                asks for a USB stick and finishes the job. The chips seen are <code>MX25L6445E</code> in
+                European units and Spansion
+                <code>S25FL064A/P</code> in American and early ones.
+                <strong>Read and save a backup before writing anything.</strong>
             </p>
         </figcaption>
     </figure>

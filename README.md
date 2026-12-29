@@ -17,8 +17,7 @@ A single, versioned, sourced and hash-verified knowledge base, honest about what
 
 Two things to know before relying on any of it:
 
-- **Two parts are still being written.** The bench procedure for a bricked unit and the reference section.
-  Every unfinished page says so at the top.
+- **The reference section is still being written.** Every unfinished page says so at the top.
 - **Nothing here has been tested on a real car by the author yet.** It is a careful synthesis of
   community reports and Mazda's own documents — not a first-hand account. It *will* be: the maintainer
   owns an EU Abarth 124 Spider intended as the first real-world test, once the documentation is complete.

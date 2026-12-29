@@ -5,7 +5,7 @@ plan files need. Milestones are in [13-review.md](13-review.md).
 
 ---
 
-- [ ] **#1** Complete the plan for `/recovery/brick` (R2 · S)
+- [~] **#1** Complete the plan for `/recovery/brick` (R2 · S)
   - The core of the plan in `10` is right: `0x00` at `0x010000`, the chip types, 3.3 V, a backup first. It lacks the checks that decided success or failure in the threads. Add them to `10` as tasks:
 
     | Add | Source |

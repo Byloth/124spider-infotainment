@@ -20,6 +20,7 @@ import { describe, expect, it } from "vitest";
 
 import DowngradeWalls from "../docs/.vitepress/theme/components/diagrams/DowngradeWalls.vue";
 import FlashSequence from "../docs/.vitepress/theme/components/diagrams/FlashSequence.vue";
+import NorLayout from "../docs/.vitepress/theme/components/diagrams/NorLayout.vue";
 import RouteComparison from "../docs/.vitepress/theme/components/diagrams/RouteComparison.vue";
 import VersionTimeline from "../docs/.vitepress/theme/components/diagrams/VersionTimeline.vue";
 
@@ -43,6 +44,22 @@ describe("FlashSequence", () =>
         // The drawing once ended the zone at the start of the reinstall, which is when units are lost.
         expect(text).toContain("until the reinstall has finished");
         expect(text).not.toMatch(/off between the two files/);
+    });
+});
+
+describe("NorLayout", () =>
+{
+    it("points at the byte to change, inside the box that holds it", async () =>
+    {
+        // Somebody follows this with a programmer clipped to the chip. The arrow once stood on the edge of the
+        // partition before.
+        const html = await render(NorLayout);
+        const arrow = Number((/d="M ([\d.]+) 138/).exec(html)?.[1]);
+        const [, x, width] = (/<rect x="([\d.]+)"[^>]*?width="([\d.]+)"[^>]*?class="part key"/).exec(html) ?? [];
+
+        expect(arrow).toBeGreaterThan(Number(x) + 10);
+        expect(arrow).toBeLessThan(Number(x) + Number(width) - 10);
+        expect(textOf(html)).toContain("write 0x00 at 0x010000");
     });
 });
 
