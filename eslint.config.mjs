@@ -11,9 +11,5 @@ const gitignorePath = path.resolve(__dirname, ".gitignore");
 export default [
   includeIgnoreFile(gitignorePath),
 
-  // Archived third-party pages: tracked on purpose (link rot is this project's adversary),
-  // but they are not our source code and must never be linted.
-  { ignores: ["research/archive/**"] },
-
   ...eslintNuxt
 ];

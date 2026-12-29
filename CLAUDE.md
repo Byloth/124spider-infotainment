@@ -60,7 +60,10 @@ research/
                              done); cite as [MC]; the only place car-specific facts live — never a site default
   raw/                     – the seven per-theme research reports (A,B,C1,C2,D,E,F) these were built
                              from; keep them, they hold the per-post detail the summaries drop
-  archive/                 – ~430 local copies of key pages/PDFs (178 MB), incl. Wayback captures
+  ARCHIVE-MANIFEST.tsv     – path, SHA-256, sources and address of every archived copy; written by a tool
+  archive/                 – git-ignored: the private repository 124spider-infotainment-archive, cloned here
+                             (567 files, 183 MB). Other people's material: never commit it to this repository,
+                             never open its pages in a browser
 downloads/                 – git-ignored binaries; CHECKSUMS.sha256 + README.md are tracked
   firmware/NA/             – 7 NA .up files straight from Mazda's dealer CDN (2.8 GB)
   firmware/EU/, ADR/       – 70.00.100A failsafe+reinstall pairs, hash-checked (+ source bundles)
@@ -84,6 +87,7 @@ tests/                     – Vitest; data invariants, the resolvers, the logic
 TODOs/                     – the backlog, one file per phase + README.md as the index
 tools/
   vt-check.sh              – VirusTotal hash-lookup / URL-scan helper (needs VT_API_KEY)
+  archive-manifest.mjs     – writes ARCHIVE-MANIFEST.tsv, or compares the archive with it (--check)
   verify-data.mjs          – checks the data modules against CHECKSUMS.sha256 and the research docs
 package.json               – docs:dev, docs:build, docs:preview, lint, typecheck, test, verify:data
 ```

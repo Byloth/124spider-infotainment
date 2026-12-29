@@ -16,6 +16,21 @@ page is now its own source with a letter suffix — raw `F-54` became `F-54a` (i
 (issue #135) — and the bare id no longer exists outside `raw/`, whose reports keep their own id space.
 Split: A-32, B-28, D-03, D-11, D-13, D-14, D-21, E-25, E-34, F-38, F-52, F-54.
 
+## Where the local copies are
+
+Paths in the *archive* column are relative to `research/archive/`. That folder is a private repository, because
+the copies belong to their authors and are kept to check citations, not to republish them. What is public is
+[`ARCHIVE-MANIFEST.tsv`](ARCHIVE-MANIFEST.tsv): the path, size, SHA-256, sources and address of every file.
+Whoever has access clones it in place:
+
+```sh
+git clone git@github.com:Byloth/124spider-infotainment-archive.git research/archive
+bun run archive:check       # compare the copies with the manifest
+bun run archive:manifest    # rewrite the manifest after adding a file
+```
+
+Read the saved pages as text. Do not open them in a browser.
+
 ## ID convention
 
 The canonical id is the **raw-file-local id**, kept stable so the five sibling docs (written in

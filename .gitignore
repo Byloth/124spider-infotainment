@@ -3,6 +3,10 @@ downloads/*
 !downloads/CHECKSUMS.sha256
 !downloads/README.md
 
+# Other people's pages, manuals and guides: a private repository of its own, cloned here.
+# research/ARCHIVE-MANIFEST.tsv records every file in it. See research/SOURCES.md.
+research/archive/
+
 node_modules/
 **/.vitepress/cache/
 **/.vitepress/dist/

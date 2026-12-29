@@ -45,6 +45,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "verify:data": "node tools/verify-data.mjs",
+    "archive:manifest": "node tools/archive-manifest.mjs",
+    "archive:check": "node tools/archive-manifest.mjs --check",
     "prepare": "husky"
   },
   "devDependencies": {

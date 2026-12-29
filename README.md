@@ -49,7 +49,7 @@ that Mazda did.
 
 | Path | What it holds |
 | --- | --- |
-| `research/` | The source of truth: the firmware matrix, the 231-source registry, the file inventory, the reconstructed procedure and the open questions — all archived and hashed. |
+| `research/` | The source of truth: the firmware matrix, the 231-source registry, the file inventory, the reconstructed procedure and the open questions. The saved copies of the sources belong to their authors and are kept in a private repository; `research/ARCHIVE-MANIFEST.tsv` records the address and SHA-256 of each. |
 | `docs/` | The VitePress site that distils `research/` into reader-facing pages. |
 | `docs/.vitepress/data/` | Seven typed data modules (firmware, files, sources, parts, links, failures, glossary) the pages and components draw from. |
 | `tests/` | Vitest suite — data invariants, the resolver logic and the diagrams. |
