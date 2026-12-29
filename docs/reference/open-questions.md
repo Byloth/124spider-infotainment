@@ -1,5 +1,6 @@
 ---
 title: Open questions
+description: What nobody knows yet about upgrading a 124 Spider to CarPlay and Android Auto, and how a report from your car would help.
 ---
 
 <script lang="ts" setup>

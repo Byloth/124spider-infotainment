@@ -1,5 +1,6 @@
 ---
 title: Genuine vs clone
+description: Genuine Mazda hub or a clone for your 124 Spider? What owners report about each, the clone codes, and wireless CarPlay.
 ---
 
 <script lang="ts" setup>

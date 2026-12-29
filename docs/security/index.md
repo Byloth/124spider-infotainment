@@ -1,5 +1,6 @@
 ---
 title: What the tweaks leave on your car
+description: What ID7 and the rebranding tool leave on the unit of your 124 Spider, who could reach it, and what the malware scans found.
 ---
 
 <script lang="ts" setup>

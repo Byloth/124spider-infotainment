@@ -1,5 +1,6 @@
 ---
 title: Troubleshooting
+description: "Black screen, stuck update, no sound, no maps: what 124 Spider owners have seen after the upgrade, what caused it and what fixed it."
 ---
 
 <script lang="ts" setup>

@@ -1,5 +1,6 @@
 ---
 title: Choose your route
+description: The five steps of the 124 Spider CarPlay upgrade, in the order that keeps the unit alive, for each of the four routes.
 ---
 
 <script lang="ts" setup>

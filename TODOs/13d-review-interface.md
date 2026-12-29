@@ -98,9 +98,9 @@ project, so that it does not become a dependency. The sizes below were measured 
   - The same rules are copied into six tables and eight diagrams. Do it together with #2 and #3, not as a separate refactor.
   - [x] One `.data-table` class and the shared figure rules in `style.css`, beside the existing `.diagram`.
 
-- [ ] **#13** A card for the car (R4 · M)
+- [x] **#13** A card for the car (R4 · M)
   - One printable page per route, from the same data: the files, the steps in short form, the pedal times to tick, the stop conditions, and states A and B from `13a #1`. Mazda's own procedure has a one-page version for the same reason.
-  - [ ] Build it after #8 and `13b #3`. Replaces the "printable one-page checklist" in `99`.
+  - [x] Build it after #8 and `13b #3`. Replaces the "printable one-page checklist" in `99`.
   - **Done when:** someone who has not read the site follows the card and reports where they had to guess.
 
 - [x] **#14** Small faults (R3 · S)

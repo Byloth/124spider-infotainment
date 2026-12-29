@@ -97,7 +97,7 @@
 
 :root
 {
-    /* Sampled from the home logo (docs/public/logo.png) so the hero name and the glow behind the image
+    /* Sampled from the home logo (design/logo.png) so the hero name and the glow behind the image
        echo the mark itself — the scorpion red and the connectivity cyan. */
     --logo-glow-1: #d11a1f;
     --logo-glow-2: #0fbfd6;

@@ -1,5 +1,6 @@
 ---
 title: Recovering a bricked unit
+description: How owners have brought a bricked infotainment unit back with a flash programmer on the bench, and when to buy another one instead.
 ---
 
 <script lang="ts" setup>

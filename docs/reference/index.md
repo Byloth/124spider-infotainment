@@ -1,5 +1,6 @@
 ---
 title: How to read this site
+description: What the warning signs and source codes on this site mean, and what a file has to pass before it is called verified.
 ---
 
 <script lang="ts" setup>

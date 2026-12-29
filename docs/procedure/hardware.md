@@ -1,5 +1,6 @@
 ---
 title: 4 · Install the hardware
+description: "Fit Mazda's CarPlay and Android Auto USB hub in a 124 Spider: trim removal in order, cables, and testing before you close it up."
 ---
 
 <script lang="ts" setup>

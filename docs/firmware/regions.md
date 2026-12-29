@@ -1,5 +1,6 @@
 ---
 title: Regions and file naming
+description: How to read a firmware version string and an update filename, and why a 124 Spider must only be flashed with its own market's files.
 ---
 
 <script lang="ts" setup>

@@ -4,8 +4,8 @@
  * exists.
  *
  * VitePress fails the build on a link to a missing page, but says nothing about a missing `#anchor`, and neither check
- * covers the links written by components. Here an anchor can be the way from "the update has stopped" to what to do
- * about it, so a link that opens the right page at the top is not good enough.
+ * covers the links written by components or the results of the search. Here an anchor can be the way from "the update
+ * has stopped" to what to do about it, so a link that opens the right page at the top is not good enough.
  *
  * Runs on `docs/.vitepress/dist`, after the build.
  */
@@ -54,6 +54,21 @@ for (const [route, { html }] of pages)
         else if (anchor && !target.ids.has(decodeURIComponent(anchor)))
         {
             problems.add(`/${route}: ${href} leads to no anchor`);
+        }
+    }
+}
+
+// A search result opens on an entry too, and its address comes from the data, not from the page.
+for (const file of globSync("assets/chunks/@localSearchIndexroot.*.js", { cwd: DIST }))
+{
+    for (const [, href] of readFileSync(join(DIST, file), "utf8").matchAll(/"(\/124spider-infotainment\/[^"\\]*)"/g))
+    {
+        const [path, anchor] = href.slice(BASE.length).split("#");
+        checked += 1;
+
+        if (!anchor || pages.get(routeOf(path))?.ids.has(decodeURIComponent(anchor)) !== true)
+        {
+            problems.add(`search: ${href} leads nowhere`);
         }
     }
 }

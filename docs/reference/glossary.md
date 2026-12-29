@@ -1,5 +1,6 @@
 ---
 title: Glossary
+description: "Plain explanations of the words used in this 124 Spider guide: CMU, failsafe, ID7, tweak access, brick, hub and more."
 ---
 
 <script lang="ts" setup>

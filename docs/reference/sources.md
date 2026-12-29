@@ -1,5 +1,6 @@
 ---
 title: Sources
+description: Every forum thread, blog post and Mazda document behind this 124 Spider guide, with its author, state and how far to trust it.
 # The table needs the width.
 aside: false
 ---

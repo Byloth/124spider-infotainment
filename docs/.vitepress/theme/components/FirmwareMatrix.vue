@@ -96,6 +96,7 @@
             </thead>
             <!-- One body per version: its facts, then a full-width row for the words. -->
             <tbody v-for="f in rows"
+                   :id="`fw-${f.id}`"
                    :key="f.id"
                    :class="{ target: f.communityTarget, yours: f.id === yours }">
                 <tr role="row">

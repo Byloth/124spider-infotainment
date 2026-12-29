@@ -1,5 +1,6 @@
 ---
 title: Part numbers by market
+description: Part numbers of the CarPlay hub, cables and kits for a 124 Spider in North America, Europe and Australia, with prices seen.
 ---
 
 <script lang="ts" setup>

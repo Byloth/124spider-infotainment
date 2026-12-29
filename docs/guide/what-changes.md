@@ -1,5 +1,6 @@
 ---
 title: What you gain and lose
+description: "What works, what is lost and what stays Mazda after a 124 Spider runs Mazda firmware 70: CarPlay, navigation, branding, languages."
 ---
 
 <script lang="ts" setup>

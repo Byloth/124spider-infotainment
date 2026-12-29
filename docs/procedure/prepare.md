@@ -1,5 +1,6 @@
 ---
 title: 1 · Prepare
+description: "Files, USB sticks, battery charger and fault codes: everything to have ready before flashing a 124 Spider, with a checklist."
 ---
 
 <script lang="ts" setup>

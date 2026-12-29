@@ -1,6 +1,9 @@
 import { defineConfig } from "vitepress";
+import type { HeadConfig } from "vitepress";
 
+import { edition } from "./build/edition";
 import { stackTables } from "./build/markdown-tables";
+import { searchText } from "./build/search-text";
 import { sourceIndex } from "./build/source-index";
 
 // Deployed to GitHub Pages as a project site at https://byloth.github.io/124spider-infotainment/,
@@ -16,6 +19,16 @@ import { sourceIndex } from "./build/source-index";
 // VitePress does not prefix `base` onto <head> asset URLs, so favicon links have to carry it
 // themselves. Keeping the base in one const avoids it drifting from the `base` option below.
 const BASE = "/124spider-infotainment/";
+const SITE = `https://byloth.github.io${BASE}`;
+const PRODUCTION = process.env.NODE_ENV === "production";
+
+// The site loads nothing from anywhere else, and this keeps it so. VitePress writes its settings into each page as an
+// inline script, and the theme's icons are `data:` images. Not in development, where Vite needs a socket.
+const POLICY: HeadConfig = ["meta", {
+    "http-equiv": "Content-Security-Policy",
+    "content": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; " +
+        "img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'"
+}];
 
 export default defineConfig({
     lang: "en-US",
@@ -27,13 +40,14 @@ export default defineConfig({
 
     // The component gallery is for whoever works on the theme: `docs:dev` serves it, the published site does not.
     // (`vitepress build` sets NODE_ENV before it reads this file.)
-    srcExclude: process.env.NODE_ENV === "production" ? ["dev/**"] : [],
+    srcExclude: PRODUCTION ? ["dev/**"] : [],
 
     cleanUrls: true,
     lastUpdated: true,
-    sitemap: { hostname: "https://byloth.github.io/124spider-infotainment/" },
+    sitemap: { hostname: SITE },
 
     head: [
+        ...(PRODUCTION ? [POLICY] : []),
         ["link", { rel: "icon", type: "image/x-icon", href: `${BASE}favicon.ico` }],
         ["link", { rel: "icon", type: "image/png", sizes: "32x32", href: `${BASE}favicon-32x32.png` }],
         ["link", { rel: "icon", type: "image/png", sizes: "16x16", href: `${BASE}favicon-16x16.png` }],
@@ -43,6 +57,36 @@ export default defineConfig({
     ],
 
     markdown: { config: stackTables },
+
+    // `PageDate.vue` shows the date. Left where it was, the theme would show its own as well.
+    transformPageData: ({ frontmatter, lastUpdated }) => ({
+        frontmatter: { ...frontmatter, changed: lastUpdated },
+        lastUpdated: undefined
+
+    }),
+
+    // What a forum or a chat shows when somebody pastes a link, and the one address each page has.
+    transformHead: ({ pageData, title, description }) =>
+    {
+        if (pageData.isNotFound) { return []; }
+
+        const url = SITE + pageData.relativePath.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, "");
+        const property = (name: string, content: string): HeadConfig => ["meta", { property: name, content: content }];
+
+        return [
+            ["link", { rel: "canonical", href: url }],
+            property("og:type", "article"),
+            property("og:site_name", "124 Spider Infotainment"),
+            property("og:title", title),
+            property("og:description", description),
+            property("og:url", url),
+            property("og:image", `${SITE}share.jpg`),
+            property("og:image:width", "1200"),
+            property("og:image:height", "630"),
+            property("og:image:alt", "124 Spider Infotainment: CarPlay and Android Auto, properly documented"),
+            ["meta", { name: "twitter:card", content: "summary_large_image" }]
+        ];
+    },
 
     themeConfig: {
         // VitePress shows this page for an address that does not exist, and also when it could not fetch one that does.
@@ -58,8 +102,15 @@ export default defineConfig({
 
         search: {
             // Local index: no external service, works offline, fits a reference site.
-            provider: "local"
+            provider: "local",
+            options: {
+                _render: (source, env, md) => md.render(`${source}\n\n${searchText(env.relativePath)}`, env)
+            }
         },
+
+        // Not one of the theme's own settings: `PageDate.vue` reads it.
+        ...{ edition: edition() },
+        socialLinks: [{ icon: "github", link: "https://github.com/Byloth/124spider-infotainment" }],
 
         nav: [
             { text: "Start here", link: "/guide/" },
@@ -95,6 +146,7 @@ export default defineConfig({
                         { text: "3 · Restore Fiat branding and navigation", link: "/procedure/rebrand" },
                         { text: "4 · Install the hardware", link: "/procedure/hardware" },
                         { text: "5 · Verify", link: "/procedure/verify" },
+                        { text: "Card for the car", link: "/procedure/card" },
                         { text: "The serial console", link: "/procedure/serial" }
                     ]
                 }

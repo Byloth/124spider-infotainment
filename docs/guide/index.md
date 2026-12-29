@@ -1,5 +1,6 @@
 ---
 title: Start here
+description: What the CarPlay and Android Auto upgrade is on a Fiat or Abarth 124 Spider, what it costs, how long it takes, and what can go wrong.
 ---
 
 <script lang="ts" setup>

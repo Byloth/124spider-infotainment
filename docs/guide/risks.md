@@ -1,5 +1,6 @@
 ---
 title: Risks and one-way doors
+description: The four steps of the 124 Spider upgrade that cannot be undone, how a unit is bricked, and what it costs to bring one back.
 ---
 
 <script lang="ts" setup>

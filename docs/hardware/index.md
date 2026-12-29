@@ -1,5 +1,6 @@
 ---
 title: The retrofit kit
+description: What Mazda's CarPlay and Android Auto retrofit kit contains, why a 124 Spider needs the new hub, and why the firmware comes first.
 ---
 
 <script lang="ts" setup>

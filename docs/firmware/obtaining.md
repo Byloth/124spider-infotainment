@@ -1,5 +1,6 @@
 ---
 title: Obtaining and verifying files
+description: Where the 70.00.100 firmware for each market can be found, how to check its hash in your browser, and how to test the USB stick.
 ---
 
 <script lang="ts" setup>

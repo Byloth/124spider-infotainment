@@ -4,6 +4,7 @@ import { h } from "vue";
 import type { Theme } from "vitepress";
 import DefaultTheme from "vitepress/theme";
 
+import PageDate from "./components/PageDate.vue";
 import PedalBar from "./components/PedalBar.vue";
 
 import "./style.css";
@@ -18,7 +19,10 @@ export default {
     extends: DefaultTheme,
     // Pages import the components they use from their own `<script lang="ts" setup>` block, even the ones
     // that are everywhere: it keeps each page's bundle to what it shows.
-    Layout: () => h(DefaultTheme.Layout, null, { "layout-bottom": () => h(PedalBar) }),
+    Layout: () => h(DefaultTheme.Layout, null, {
+        "doc-after": () => h(PageDate),
+        "layout-bottom": () => h(PedalBar)
+    }),
 
     enhanceApp: () =>
     {

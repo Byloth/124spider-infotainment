@@ -1,5 +1,6 @@
 ---
 title: Downgrading
+description: Which firmware versions a 124 Spider can go back to, which it cannot, and why going back does not reopen what a newer version closed.
 ---
 
 <script lang="ts" setup>

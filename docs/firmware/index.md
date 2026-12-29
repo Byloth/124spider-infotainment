@@ -1,5 +1,6 @@
 ---
 title: Firmware version matrix
+description: "Every Mazda and Fiat firmware version that matters to a 124 Spider: what it supports, whether tweaks still work, and what it closes."
 ---
 
 <script lang="ts" setup>

@@ -1,5 +1,6 @@
 ---
 title: Is my car eligible?
+description: Does your 124 Spider qualify? Which screen it needs, where to read the firmware version, and what each version means for you.
 ---
 
 <script lang="ts" setup>

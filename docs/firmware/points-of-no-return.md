@@ -1,5 +1,6 @@
 ---
 title: Points of no return
+description: The firmware versions a 124 Spider cannot come back from, what each one closes, and what the 2025 mp3 method changed.
 ---
 
 <script lang="ts" setup>

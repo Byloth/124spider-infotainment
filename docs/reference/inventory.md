@@ -1,5 +1,6 @@
 ---
 title: File inventory
+description: The SHA-256 of every firmware file, tweak package and document this project holds for the 124 Spider, with where it came from.
 ---
 
 <script lang="ts" setup>

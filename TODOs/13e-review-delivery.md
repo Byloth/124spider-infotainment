@@ -55,23 +55,23 @@ and fast; the gaps are in what it does not check. Milestones are in [13-review.m
   - [x] Optional, as a separate diff. `SourceCite` loads the whole registry (26 kB gzipped, a quarter of a page's JavaScript) to show a title. Generate a small id → title map at build time; only `/reference/sources` keeps the full module. This settles the open measurement in `02`: every other data module stays bundled.
   - **Done when:** a test finds a row for every id cited in `docs/`.
 
-- [ ] **#7** Let search find what components show (R4 · M)
+- [x] **#7** Let search find what components show (R4 · M)
   - VitePress indexes Markdown and never expands components. Typing the exact text of a symptom does not bring up the troubleshooting page for 7 of the 21 failures. Six part numbers printed on the hardware page give nothing, nor do the spellings shops use (`00008FZ34`, `TK78669U0C`).
-  - [ ] `search.options._render` in `config.mts` adds a heading and text per failure, part (with a copy of the number without dashes) and file, built from the data by a pure function in `logic/`. Give parts an `id`.
+  - [x] `search.options._render` in `config.mts` adds a heading and text per failure, part (with a copy of the number without dashes) and file, built from the data by a pure function in `logic/`. Give parts an `id`.
   - **Done when:** a test finds every symptom and part number in the generated text. In a prototype, all 21 symptoms returned the right entry first, for 4 kB more.
 
-- [ ] **#8** Give each page its own face when it is shared (R4 · M)
+- [x] **#8** Give each page its own face when it is shared (R4 · M)
   - All pages carry the same description, with no Open Graph data and no canonical address. This site will spread through links pasted on forums, and every one would look the same.
-  - [ ] A one-sentence `description` in the frontmatter of each page.
-  - [ ] `transformHead`: canonical address, Open Graph and Twitter tags. A 1200×630 image.
+  - [x] A one-sentence `description` in the frontmatter of each page.
+  - [x] `transformHead`: canonical address, Open Graph and Twitter tags. A 1200×630 image.
   - **Done when:** a test requires a unique description of 60 to 160 characters on every page.
 
-- [ ] **#9** Small gains on the published pages (R4 · S)
-  - [ ] `logo.png` is 377 kB, 70 % of the first load of the home page, and is shown at 320 px. WebP at 640 px is about 92 kB.
-  - [ ] "Last updated:" is blank without JavaScript. Print a fixed date.
-  - [ ] Add a `Sitemap:` line to a `robots.txt` in the `byloth.github.io` repository: crawlers do not look under a project path. Delete `docs/public/.gitkeep`, which is published.
-  - [ ] Add the repository to `socialLinks`. The home page lists five `research/` paths as plain text: link them.
-  - [ ] Optional. A content security policy as a `<meta>` tag: `default-src 'self'; img-src 'self' data:`, with inline script and style allowed for VitePress. Without `data:` the theme's icons disappear, search and
+- [x] **#9** Small gains on the published pages (R4 · S)
+  - [x] `logo.png` is 377 kB, 70 % of the first load of the home page, and is shown at 320 px. WebP at 640 px is about 92 kB.
+  - [x] "Last updated:" is blank without JavaScript. Print a fixed date.
+  - [x] Add a `Sitemap:` line to a `robots.txt` in the `byloth.github.io` repository: crawlers do not look under a project path. Delete `docs/public/.gitkeep`, which is published.
+  - [x] Add the repository to `socialLinks`. The home page lists five `research/` paths as plain text: link them.
+  - [x] Optional. A content security policy as a `<meta>` tag: `default-src 'self'; img-src 'self' data:`, with inline script and style allowed for VitePress. Without `data:` the theme's icons disappear, search and
     theme switch included. `frame-ancestors` has no effect in a `<meta>` tag, so leave it out. Check both after adding it.
 
 - [x] **#10** Do not tell an offline reader that the page does not exist (R3 · S)
@@ -87,12 +87,12 @@ and fast; the gaps are in what it does not check. Milestones are in [13-review.m
     It must hold the full page modules, not only the light ones (see `#10`). Without the gallery and the fonts for other alphabets, and with the smaller logo, the site is about 0.9 MB compressed (1.8 MB today).
   - **Done when:** after saving, all five steps open in flight mode; after a new version is published, the new text appears on the first load online.
 
-- [ ] **#12** Check external links by hand, with a script (R4 · M)
+- [x] **#12** Check external links by hand, with a script (R4 · M)
   - All 21 entries in `links.ts` were last checked on 2026-08-24.
-  - [ ] `tools/check-links.mjs`: covers `links.ts`, the Mazda CDN files and the sources marked alive. It compares the status **and the page title** with the recorded ones, because a hijacked domain answers 200, and prints only what changed. Run it before each edition.
-  - [ ] `verify:data` prints the age of the oldest check.
-  - [ ] `tools/vt-check.sh`: keep the key out of the process list, and exit with an error when a file is flagged.
+  - [x] `tools/check-links.mjs`: covers `links.ts`, the Mazda CDN files and the sources marked alive. It compares the status **and the page title** with the recorded ones, because a hijacked domain answers 200, and prints only what changed. Run it before each edition.
+  - [x] `verify:data` prints the age of the oldest check.
+  - [x] `tools/vt-check.sh`: keep the key out of the process list, and exit with an error when a file is flagged.
 
-- [ ] **#13** Give the site an edition (R4 · S)
+- [x] **#13** Give the site an edition (R4 · S)
   - A printout or a forum quote cannot say which text it came from.
-  - [ ] Show the date and short commit in the footer. Tag the repository when a section is completed. Write the changelog planned in `11`.
+  - [x] Show the date and short commit in the footer. Tag the repository when a section is completed. Write the changelog planned in `11`.
