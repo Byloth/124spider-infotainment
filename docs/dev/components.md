@@ -126,8 +126,7 @@ This one applies to 70.00.367 and the 74.x builds, where serial access is gone.
 Citations resolve through `sourceById()`, which pads short ids and follows the alias column. An id that
 resolves to nothing is marked rather than dropped — the last one below is deliberately broken.
 
-A canonical id<SourceCite ids="B-04" />, two at once<SourceCite ids="C2-25,B-05" />, an unpadded
-id<SourceCite ids="A-1" />, and one that does not exist<SourceCite ids="ZZ-99" />.
+A canonical id<SourceCite ids="B-04" />, two at once<SourceCite ids="C2-25,B-05" />, and one that does not exist<SourceCite ids="ZZ-99" />.
 
 ## LinkTable
 

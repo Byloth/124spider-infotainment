@@ -1,20 +1,14 @@
 /**
  * `sourceById()` — the id resolver.
  *
- * Worth testing because it is the one piece of real logic in the data layer, and because it exists to
- * paper over two messes that are easy to reintroduce:
- *
- *   1. The research documents write ids inconsistently — `A-3` in one place, `A-02` in another.
- *   2. The registry keeps ONE primary entry per URL. When several research themes found the same page
- *      independently they each gave it their own id, and those live in an `alias` field. Citations in
- *      the older documents use whichever id their author had.
- *
- * Twenty citations failed to resolve before this function existed, so the regression is not theoretical.
+ * Worth testing because it is the one piece of real logic in the data layer. The registry keeps ONE primary entry
+ * per URL. When several research themes found the same page independently they each gave it their own id, and those
+ * live in an `alias` field. Citations in the older documents use whichever id their author had.
  */
 
 import { describe, expect, it } from "vitest";
 
-import { SOURCES, sourceById } from "../docs/.vitepress/data/sources";
+import { aliasesOf, SOURCES, sourceById } from "../docs/.vitepress/data/sources";
 
 describe("sourceById", () =>
 {
@@ -23,11 +17,12 @@ describe("sourceById", () =>
         expect(sourceById("A-01")?.id).toBe("A-01");
     });
 
-    it("resolves an id written without zero-padding", () =>
+    it("does not take `A-3` for `A-03`", () =>
     {
-        // `INVENTORY.md` cites `[A-3]` where the registry says `A-03`.
-        expect(sourceById("A-3")).toBe(sourceById("A-03"));
-        expect(sourceById("A-3")).toBeDefined();
+        // In the research documents `[A-3]` meant section 3 of a report. Padded, it became a citation of a real and
+        // unrelated thread, and nothing could notice.
+        expect(sourceById("A-03")).toBeDefined();
+        expect(sourceById("A-3")).toBeUndefined();
     });
 
     it("resolves an alias to its canonical entry", () =>
@@ -59,7 +54,6 @@ describe("sourceById", () =>
 
     it("keeps a split suffix apart from its siblings", () =>
     {
-        // `normalise` used to run the number through `parseInt`, which would have folded `F-54a` into `F-54`.
         expect(sourceById("F-54a")?.url).toMatch(/issues\/47$/);
         expect(sourceById("F-54b")?.url).toMatch(/issues\/135$/);
     });
@@ -72,5 +66,13 @@ describe("sourceById", () =>
 
         expect(bases.length).toBeGreaterThan(0);
         expect(bases.filter((id) => sourceById(id) !== undefined)).toEqual([]);
+    });
+
+    it("gives every id one row to land on", () =>
+    {
+        const anchors = SOURCES.flatMap((s) => [s.id, ...aliasesOf(s)]);
+        const twice = anchors.filter((id, i) => anchors.indexOf(id) !== i);
+
+        expect(twice).toEqual([]);
     });
 });

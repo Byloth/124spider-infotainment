@@ -1,6 +1,7 @@
 import { defineConfig } from "vitepress";
 
 import { stackTables } from "./build/markdown-tables";
+import { sourceIndex } from "./build/source-index";
 
 // Deployed to GitHub Pages as a project site at https://byloth.github.io/124spider-infotainment/,
 // published by .github/workflows/publish.yml on every push to master. As a project site it lives under
@@ -162,6 +163,7 @@ export default defineConfig({
     // file — around fifty lines per build, enough to bury the output we actually check. Asking for the
     // modern compiler changes nothing about the CSS; `vitest.config.ts` does the same.
     vite: {
+        plugins: [sourceIndex()],
         css: { preprocessorOptions: { scss: { api: "modern-compiler" } } }
     }
 });

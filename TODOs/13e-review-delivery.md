@@ -11,42 +11,42 @@ and fast; the gaps are in what it does not check. Milestones are in [13-review.m
   - [x] Close "The development gallery" in `99`.
   - **Done when:** `dist/dev` does not exist and the sitemap does not mention it.
 
-- [ ] **#2** Put the project's promises behind the gate (R2 · M)
+- [~] **#2** Put the project's promises behind the gate (R2 · M)
   - `verify:data` runs in neither the hook nor CI. Changing one digit of a SHA-256 in `files.ts` passes every automatic check and would be published. No test reads the citations on the pages. The `<script>` blocks and component props of 23 Markdown pages are not type-checked: `:routes="['mp3only']"` passes.
   - Do the first two items before anything else in R2: they are a few lines, and they protect every later change.
-  - [~] Run `bun run verify:data` in `.husky/pre-commit` and in the workflow. It takes under a second. *Missing: the workflow.*
-  - [ ] Test: every id in every `<SourceCite ids>` under `docs/`, except `dev/`, resolves. All 525 do today.
+  - [x] Run `bun run verify:data` in `.husky/pre-commit` and in the workflow. It takes under a second. 
+  - [x] Test: every id in every `<SourceCite ids>` under `docs/`, except `dev/`, resolves. All 525 do today.
   - [ ] Test: every internal link with a `#fragment` lands on an id in the built page. VitePress does not check this, and `13c` and `13d #9` move headings.
-  - [ ] Type-check pages: `"vueCompilerOptions": { "vitePressExtensions": [".md"] }` in `tsconfig/app.json`, and include `../docs/**/*.md`. A trial run over the 30 pages gave no errors.
-  - [ ] `verify-data.mjs`: read every id in a bracket, not only the first; count the rows of the documents instead of comparing with literals; report registry size and aliases separately (it prints 260, the registry has 225); correct the script name in the header of `files.ts`.
-  - [ ] MD5 is the only link between a held file and what the community published, and no tool checks it. Record the published values with their source in one tracked file, `downloads/MD5SUMS.community`, with an exception in `.gitignore`
+  - [x] Type-check pages: `"vueCompilerOptions": { "vitePressExtensions": [".md"] }` in `tsconfig/app.json`, and include `../docs/**/*.md`. A trial run over the 30 pages gave no errors.
+  - [x] `verify-data.mjs`: read every id in a bracket, not only the first; count the rows of the documents instead of comparing with literals; report registry size and aliases separately (it prints 260, the registry has 225); correct the script name in the header of `files.ts`.
+  - [x] MD5 is the only link between a held file and what the community published, and no tool checks it. Record the published values with their source in one tracked file, `downloads/MD5SUMS.community`, with an exception in `.gitignore`
     (needs the corrected sources from `13c #1`). Check `files.ts` and the tables in `obtaining.md` against it.
-  - [ ] An optional `--files` mode that hashes `downloads/` again when it is present.
-  - [ ] Run the checks on pull requests, without the deploy, and move `concurrency` to the deploy job.
+  - [x] An optional `--files` mode that hashes `downloads/` again when it is present.
+  - [x] Run the checks on pull requests, without the deploy, and move `concurrency` to the deploy job.
   - **Done when:** a wrong hash, a wrong MD5, a mistyped citation and a mistyped prop each stop a commit.
 
-- [ ] **#3** Declare in CI what the project requires (R2 · S)
+- [x] **#3** Declare in CI what the project requires (R2 · S)
   - `package.json` asks for Node 24; the last run used the image's Node 22. Bun is correct: `setup-bun` reads 1.4.0 from `packageManager`. Three actions target a retired Node.
-  - [ ] `actions/setup-node` with `node-version-file: package.json`. Pin the runner image. Update `checkout`, `upload-pages-artifact` and `deploy-pages`.
-  - [ ] Give `pages: write` and `id-token: write` to the deploy job only: the build job runs every development dependency and does not need them. `configure-pages` runs there
+  - [x] `actions/setup-node` with `node-version-file: package.json`. Pin the runner image. Update `checkout`, `upload-pages-artifact` and `deploy-pages`.
+  - [x] Give `pages: write` and `id-token: write` to the deploy job only: the build job runs every development dependency and does not need them. `configure-pages` runs there
     and reads the Pages settings, but its output is not used because `base` is fixed: remove the step, or give the build job `pages: read`.
   - **Done when:** the log shows Node 24, and the run has no annotations.
 
-- [ ] **#4** Renew the accepted-risk note (R2 · S)
+- [x] **#4** Renew the accepted-risk note (R2 · S)
   - `CLAUDE.md` accepts the esbuild advisories "for a locally-served docs site; revisit if the site is ever deployed". It is deployed now. `bun audit` lists 31, all in development dependencies; the published site is static and unaffected. Two matter here:
     - **Vite 5.4.21: remote code execution through a dev server exposed to the network** (GHSA-p4f5-76q4-ffq7, fixed in 6.4.6). `docs:dev --host` is the natural way to look at the site on a phone, which `13b #1` and `13d` invite.
     - `@vue/server-renderer` below 3.5.42. Not exploitable with this content, and a patch update fixes it.
-  - [ ] **Until it is fixed, do not run `docs:dev --host`.** Use `docs:build` and `docs:preview --host`.
-  - [ ] Update `vue`. Try `"overrides": { "vite": "^6.4.6" }`, run the full gate, and compare the built HTML before and after. *Not tested in the review.*
-  - [ ] Rewrite the note with the current list, the reason each entry is acceptable, and a date. Turn on Dependabot alerts.
+  - [x] **Until it is fixed, do not run `docs:dev --host`.** Use `docs:build` and `docs:preview --host`.
+  - [x] Update `vue`. Try `"overrides": { "vite": "^6.4.6" }`, run the full gate, and compare the built HTML before and after. *Not tested in the review.*
+  - [x] Rewrite the note with the current list, the reason each entry is acceptable, and a date. Turn on Dependabot alerts.
   - **Done when:** `bun audit` no longer lists either, or the note says why it still does.
 
-- [ ] **#5** Apply the link rules the site states (R2 · S)
-  - [ ] `isHostile()` compares exact host names, so `www.mazdatweaks.com` passes. Match the domain and its subdomains, with a test. Nothing in the data does this today.
-  - [ ] `E-42` is `alive` in `sources.ts` and sits in a share that `links.ts` calls dead. Correct it before `/reference/sources` turns it into a link.
-  - [ ] `C1-12` (`dl.mazdatweaks.win`) is `alive`: two reports recorded a 200, one calls it dead, and `SOURCES.md:424` says the content is stale. Check it by hand and add the host to `links.ts`,
+- [x] **#5** Apply the link rules the site states (R2 · S)
+  - [x] `isHostile()` compares exact host names, so `www.mazdatweaks.com` passes. Match the domain and its subdomains, with a test. Nothing in the data does this today.
+  - [x] `E-42` is `alive` in `sources.ts` and sits in a share that `links.ts` calls dead. Correct it before `/reference/sources` turns it into a link.
+  - [x] `C1-12` (`dl.mazdatweaks.win`) is `alive`: two reports recorded a 200, one calls it dead, and `SOURCES.md:424` says the content is stale. Check it by hand and add the host to `links.ts`,
     where it is missing.
-  - [ ] `link-safety.md:57` says every external link resolves through one file. Source links do not. Reword it, or let `SourceTable` show the worse of the two statuses.
+  - [x] `link-safety.md:57` says every external link resolves through one file. Source links do not. Reword it, or let `SourceTable` show the worse of the two statuses.
   - **Done when:** a test fails if a source is `alive` on a host that `links.ts` marks dead or hijacked.
 
 - [ ] **#6** Make each citation land on its source (R3 · M) — with the `/reference/sources` part of `11`

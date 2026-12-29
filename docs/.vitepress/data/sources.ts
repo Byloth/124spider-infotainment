@@ -2000,7 +2000,7 @@ export const SOURCES: readonly Source[] = [
         type: "mirror",
         author: "Trevelopment",
         category: "github",
-        status: "alive",
+        status: "dead",
         trust: "C",
         archive: "—",
         alias: "—",
@@ -2446,7 +2446,7 @@ export const SOURCES: readonly Source[] = [
         url: "https://my.hidrive.com/share/hsodpqja.l#$/Mazda_Firmware/-CarPlay-AndroidAuto%20INSTALL",
         type: "file share",
         category: "firmware-distribution",
-        status: "alive",
+        status: "dead",
         trust: "B",
         archive: "—",
         alias: "see D-20",
@@ -2989,40 +2989,31 @@ export const SOURCES: readonly Source[] = [
 const ID_RE = /\b([A-F][0-9]?-[0-9]+[a-z]?)\b/g;
 
 /**
- * Ids are written inconsistently across the research documents — `A-3` in one place, `A-03` in another.
- * Normalise the numeric part to two digits so both resolve.
+ * Which entry answers for every id that has none of its own. A few raw ids bundled several pages, so more than
+ * one entry names them; the first one listed answers, and only its row carries the anchor.
  */
-const normalise = (id: string): string =>
+const OWN_IDS = new Set(SOURCES.map((s) => s.id));
+const OWNERS = new Map<string, Source>();
+for (const source of SOURCES)
 {
-    const at = id.lastIndexOf("-");
-    const prefix = id.slice(0, at);
-    const num = Number.parseInt(id.slice(at + 1), 10);
+    for (const [id] of (source.alias ?? "").matchAll(ID_RE))
+    {
+        if (!OWN_IDS.has(id) && !OWNERS.has(id)) { OWNERS.set(id, source); }
+    }
+}
 
-    // Keep the split suffix: `F-54a` and `F-54b` are different pages, and `parseInt` would drop it.
-    const suffix = (/[a-z]$/).exec(id)?.[0] ?? "";
-
-    return `${prefix}-${String(num).padStart(2, "0")}${suffix}`;
-};
-
-/** The other ids this page is cited under, without the ones that have an entry of their own. */
-export const aliasesOf = ({ id, alias }: Source): string[] => [...(alias ?? "").matchAll(ID_RE)]
-    .map((m) => normalise(m[1]))
-    .filter((a) => a !== id && !SOURCES.some((s) => s.id === a));
+/** The other ids that lead to this entry. */
+export const aliasesOf = (source: Source): string[] => [...OWNERS]
+    .filter(([, owner]) => owner === source)
+    .map(([id]) => id);
 
 /**
  * Resolve an id to its source, following aliases.
  *
- * The registry keeps ONE primary entry per URL; when several research themes found the same page
- * independently they each gave it their own id, and those live in the `alias` column. Both the canonical
- * id and any alias must resolve, or citations in the older documents break.
+ * The registry keeps ONE primary entry per URL; when several research themes found the same page independently they
+ * each gave it their own id, and those live in the `alias` column. Both have to resolve.
+ *
+ * The id must be written in full, `A-03`. The research documents also used `[A-3]`, for *section* 3 of a report, and
+ * padding it here once turned seven of those into citations of an unrelated thread.
  */
-export const sourceById = (id: string): Source | undefined =>
-{
-    const wanted = normalise(id);
-    const direct = SOURCES.find((s) => s.id === wanted);
-    if (direct) { return direct; }
-
-    return SOURCES.find((s) =>
-        s.alias !== undefined &&
-        [...s.alias.matchAll(ID_RE)].some((m) => normalise(m[1]) === wanted));
-};
+export const sourceById = (id: string): Source | undefined => SOURCES.find((s) => s.id === id) ?? OWNERS.get(id);

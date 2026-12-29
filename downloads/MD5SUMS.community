@@ -1,0 +1,14 @@
+# MD5 values other people have published for Mazda's firmware files, with the source that holds each one.
+#
+# An MD5 is the only thread between a copy held here and what the community has been flashing for years, so it is
+# recorded once, here, and `bun run verify:data` compares it with files.ts and with the tables on the site.
+# Format: md5, two spaces, file name, two spaces, sources (ids in research/SOURCES.md).
+9324d1907c2c722738b0a389de73e91d  cmu150_NA_70.00.100A_failsafe.up  F-19
+da7667967e62e324c4ef457de4a262bf  cmu150_NA_70.00.100A_reinstall.up  F-19
+648dc7443ba99af8abd483f20673c295  cmu150_NA_70.00.367A_update.up  C2-20
+49c7c7a834ca40cbbbb68f29ee696475  cmu150_NA_74.00.324A_update.up  D-08,E-27
+cc485f4f16541cd803f615df42dc3512  cmu150_EU_70.00.100A_failsafe.up  B-01
+d5c042588b5de7f0d72e02b03ec78590  cmu150_EU_70.00.100A_reinstall.up  B-01
+4980d1e107a37209f4d7fe42803efb3e  cmu150_EU_70.00.335C_update.up  D-26
+46d7a81af84845eea30557146221f303  cmu150_ADR_70.00.100A_failsafe.up  F-19
+afb5cf9ac044459c2a494c6b1eb46dd9  cmu150_ADR_70.00.100A_reinstall.up  F-19

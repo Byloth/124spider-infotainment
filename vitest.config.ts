@@ -1,6 +1,8 @@
 import vue from "@vitejs/plugin-vue";
 import { defineConfig } from "vitest/config";
 
+import { sourceIndex } from "./docs/.vitepress/build/source-index";
+
 // VitePress owns `docs/.vitepress/config.mts` and never reads this file, so the two configurations
 // cannot collide. Vitest is only ever invoked through `bun run test`.
 
@@ -12,7 +14,7 @@ export default defineConfig({
 
   // Only so the diagram tests can import `.vue` files. `@vitejs/plugin-vue@5.2.4` is the exact version
   // VitePress already pulls in, so declaring it added nothing to the tree — verified with `bun pm ls`.
-  plugins: [vue()],
+  plugins: [vue(), sourceIndex()],
 
   test: {
     include: ["tests/**/*.test.ts"],

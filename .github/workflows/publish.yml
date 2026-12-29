@@ -3,36 +3,36 @@ name: Publish on GitHub Pages
 on:
   push:
     branches: [master]
+  # The same checks for a contribution, without the publishing.
+  pull_request:
   workflow_dispatch:
 
-# Least-privilege token, plus what the Pages deployment needs.
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-# One live deployment at a time. Never cancel a publish half-way — let it finish.
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
   build:
     name: Build
-    runs-on: ubuntu-latest
+    # Pinned: `-latest` moves to another system, with another Node, on a day nobody here chooses.
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # `lastUpdated: true` in the VitePress config reads each page's git timestamp,
           # so the full history has to be present.
           fetch-depth: 0
+          persist-credentials: false
 
+      # vitest, vitepress and eslint start through `#!/usr/bin/env node`, so the version matters.
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json
+
+      # Reads the version from `packageManager`.
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
-
-      - name: Configure Pages
-        uses: actions/configure-pages@v6
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -48,23 +48,36 @@ jobs:
       - name: Test
         run: bun run test
 
+      - name: Check hashes, citations and counts
+        run: bun run verify:data
+
       # `docs:build` fails on dead links by design — a broken cross-reference stops the publish.
       - name: Build the site
         run: bun run docs:build
 
       - name: Upload the Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs/.vitepress/dist
 
   deploy:
     name: Deploy
+    if: github.event_name != 'pull_request'
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    # Only this job may publish. The one above runs every development dependency and does not need to.
+    permissions:
+      pages: write
+      id-token: write
+    # One live deployment at a time. Never cancel a publish half-way — let it finish.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

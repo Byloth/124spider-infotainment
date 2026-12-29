@@ -1,24 +1,18 @@
 <script lang="ts" setup>
     import { computed } from "vue";
 
-    import { sourceById } from "../../data/sources";
+    // Ids and titles only: see `build/source-index.ts`.
+    import index from "virtual:source-index";
 
-    // The base-aware href to the sources page. VitePress rewrites markdown links with the configured
-    // `base`, but not component-authored hrefs — so under a project-site base a bare "/reference/sources"
-    // would 404. `import.meta.env.BASE_URL` is Vite's copy of `base` (always trailing-slashed, "/" in
-    // tests), which is exactly what VitePress's own `withBase()` reads, without pulling the client
-    // runtime into a unit-tested component.
+    // The base-aware href to the sources page. VitePress rewrites markdown links with the configured `base`, but not
+    // component-authored hrefs. `import.meta.env.BASE_URL` is Vite's copy of `base` (always trailing-slashed, "/" in
+    // tests), which is what VitePress's own `withBase()` reads, without pulling the client runtime into a unit test.
     const sourcesHref = `${import.meta.env.BASE_URL}reference/sources`;
 
-    // Inline citations. Every factual claim on a reader-facing page names the source it rests on, the
-    // same way the research documents do — this project's value is the verification, so a claim whose
-    // provenance is invisible is worth noticeably less.
+    // Inline citations. Every factual claim on a reader-facing page names the source it rests on: this
+    // project's value is the verification, so a claim whose provenance is invisible is worth noticeably less.
     //
-    // Purely presentational and fully server-rendered: no state, no lifecycle, nothing that needs
-    // JavaScript. Citations must survive with scripts off like everything else on this site.
-    //
-    // Named `SourceCite` rather than `Cite` only because `vue/multi-word-component-names` requires it —
-    // the same rule that turned `Checklist` into `StepChecklist`.
+    // Purely presentational and fully server-rendered: no state, no lifecycle, nothing that needs JavaScript.
 
     const props = defineProps<{
         /** One or more registered ids, comma-separated: `ids="B-04,D-12"`. */
@@ -31,19 +25,13 @@
         .filter((id) => id !== "")
         .map((id) =>
         {
-            // `sourceById` already pads short ids (`A-3` → `A-03`) and follows the alias column, so a
-            // citation written in any of the forms the research documents use still resolves.
-            const source = sourceById(id);
+            const known = index[id];
 
-            return {
-                id: id,
-                // An id that does not resolve is shown as broken rather than dropped. A silently missing
-                // citation is indistinguishable from a claim nobody sourced.
-                title: source === undefined ?
-                    `Unregistered source id — ${id}` :
-                    `${source.title}${source.author === undefined ? "" : ` — ${source.author}`}`,
-                known: source !== undefined
-            };
+            // An id that does not resolve is shown as broken rather than dropped. A silently missing citation is
+            // indistinguishable from a claim nobody sourced.
+            return known === undefined ?
+                { id: id, title: `Unregistered source id — ${id}`, href: sourcesHref, known: false } :
+                { id: id, title: known[1], href: `${sourcesHref}#${known[0]}`, known: true };
         }));
 </script>
 
@@ -55,7 +43,7 @@
             <span v-if="i > 0" class="sep">,&nbsp;</span>
             <a :class="{ unknown: !entry.known }"
                :title="entry.title"
-               :href="sourcesHref">{{ entry.id }}</a>
+               :href="entry.href">{{ entry.id }}</a>
         </template>
     </sup>
 </template>

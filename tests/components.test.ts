@@ -67,15 +67,15 @@ describe("SourceCite", () =>
         expect(html).not.toContain("Unregistered");
     });
 
-    it("resolves an unpadded id, as the older research documents write them", async () =>
+    it("shows an unpadded id as broken, not as its padded namesake", async () =>
     {
-        // `sourceById` pads `A-3` to `A-03`. Citations copied out of `research/raw/` rely on this.
+        // `[A-3]` in the research documents is a section number. See `sourceById`.
         const padded = SOURCES.find((s) => (/^[A-Z]+-0\d$/).exec(s.id));
         expect(padded, "no single-digit source id to test with").toBeDefined();
 
         const html = await render(SourceCite, { ids: padded!.id.replace("-0", "-") });
 
-        expect(html).not.toContain("Unregistered");
+        expect(html).toContain("Unregistered");
     });
 
     it("resolves an alias", async () =>

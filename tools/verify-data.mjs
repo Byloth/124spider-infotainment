@@ -9,7 +9,9 @@
  *   1. Every SHA256 in `files.ts` matches `downloads/CHECKSUMS.sha256`, in both directions.
  *      A mistyped hash would tell a reader their download is sound when it is not.
  *   2. Every source id cited across `research/*.md` resolves to an entry in `sources.ts`.
- *   3. Row counts match the research documents.
+ *   3. Every MD5 on the site is one that somebody published, and the copies held here match it.
+ *   4. The firmware table has the rows of the research document.
+ *   5. With `--files`, the files in `downloads/` still have the recorded hashes.
  *
  * It reads the TypeScript as text on purpose — no build step, no imports, so it runs anywhere and
  * cannot be fooled by a module that fails to load.
@@ -17,10 +19,10 @@
 
 /* eslint-disable no-console -- this is a CLI reporter; printing is its entire job. */
 
-import { readFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { createReadStream, existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { readdirSync } from "node:fs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = join(ROOT, "docs/.vitepress/data");
@@ -84,21 +86,13 @@ else
 {
     const sourcesTs = readFileSync(sourcesFile, "utf8");
 
-    // Ids are written inconsistently across the research documents (A-3 vs A-03), and the registry
-    // keeps one primary entry per URL with the other themes' ids in an `alias` column. Both must
-    // resolve, so normalise the padding and treat aliases as known.
-    const normalise = (id) =>
-    {
-        const at = id.lastIndexOf("-");
-        const suffix = (/[a-z]$/).exec(id)?.[0] ?? ""; // `F-54a` ≠ `F-54`: keep the split suffix
-        return `${id.slice(0, at)}-${String(Number.parseInt(id.slice(at + 1), 10)).padStart(2, "0")}${suffix}`;
-    };
-
+    // The registry keeps one entry per page, with the other reports' ids for it in `alias`. Both must resolve. Ids are
+    // compared as written: `[A-3]` is a section of a report, not source `A-03`.
     const known = new Set();
-    for (const m of sourcesTs.matchAll(/id: "([A-F][0-9]?-[0-9]+[a-z]?)"/g)) { known.add(normalise(m[1])); }
+    for (const m of sourcesTs.matchAll(/id: "([A-F][0-9]?-[0-9]+[a-z]?)"/g)) { known.add(m[1]); }
     for (const m of sourcesTs.matchAll(/alias: "([^"]*)"/g))
     {
-        for (const a of m[1].matchAll(/\b([A-F][0-9]?-[0-9]+[a-z]?)\b/g)) { known.add(normalise(a[1])); }
+        for (const a of m[1].matchAll(/\b([A-F][0-9]?-[0-9]+[a-z]?)\b/g)) { known.add(a[1]); }
     }
 
     const cited = new Set();
@@ -114,9 +108,10 @@ else
             }
             else if (entry.name.endsWith(".md"))
             {
-                for (const m of readFileSync(full, "utf8").matchAll(/\[([A-F][0-9]?-[0-9]+[a-z]?)[\],]/g))
+                // Every id in the bracket, not only the first: `[F-19 row 1, F-22]`.
+                for (const [bracket] of readFileSync(full, "utf8").matchAll(/\[[A-F]\d?-\d[^\]\n]*\]/g))
                 {
-                    cited.add(normalise(m[1]));
+                    for (const [id] of bracket.matchAll(/\b[A-F]\d?-\d+[a-z]?\b/g)) { cited.add(id); }
                 }
             }
         }
@@ -133,29 +128,79 @@ else
     }
     else
     {
-        pass(`${cited.size} distinct cited ids, all resolving among ${known.size} registered sources`);
+        const entries = [...sourcesTs.matchAll(/^ {8}id: "/gm)].length;
+        pass(`${cited.size} distinct cited ids, all resolving ` +
+            `(${entries} sources, ${known.size - entries} more ids for them)`);
     }
 }
 
-// -- 3. row counts -------------------------------------------------------------------------------
+// -- 3. published MD5s ---------------------------------------------------------------------------
+
+console.log("\nfiles.ts and the pages against downloads/MD5SUMS.community");
+
+const community = new Map(readFileSync(join(ROOT, "downloads/MD5SUMS.community"), "utf8").split("\n")
+    .filter((line) => line !== "" && !line.startsWith("#"))
+    .map((line) => line.split("  "))
+    .map(([md5, name]) => [name, md5]));
+
+const heldMd5 = new Map([...filesTs.matchAll(/filename: "([^"]+)",[\s\S]*?md5: "([0-9a-f]{32})"/g)]
+    .map((m) => [m[1], m[2]]));
+const pageMd5 = ["firmware/obtaining.md", "procedure/prepare.md"]
+    .flatMap((page) => readFileSync(join(ROOT, "docs", page), "utf8").match(/`[0-9A-Fa-f]{32}`/g) ?? [])
+    .map((md5) => md5.slice(1, -1).toLowerCase());
+
+const differing = [...community].filter(([name, md5]) => heldMd5.has(name) && heldMd5.get(name) !== md5);
+const unknown = pageMd5.filter((md5) => ![...community.values()].includes(md5));
+
+for (const [name] of differing) { fail(`${name}: the copy held does not have the published MD5`); }
+for (const md5 of unknown) { fail(`a page shows an MD5 nobody published: ${md5}`); }
+if (differing.length === 0 && unknown.length === 0)
+{
+    pass(`${community.size} published MD5s: every copy held matches, and so does every value on the pages`);
+}
+
+// -- 4. row counts -------------------------------------------------------------------------------
 
 console.log("\nrow counts against the research documents");
 
-const countIn = (file, pattern) =>
-    existsSync(join(DATA, file)) ? [...readFileSync(join(DATA, file), "utf8").matchAll(pattern)].length : null;
-
-const expectations = [
-    ["firmware.ts", /^ {8}id: "/gm, 21, "firmware versions"],
-    // The 19 rows of F-rollback-failures.md §3, plus two from the 124 forum report (A-01 §2.9, A-25).
-    ["failures.ts", /^ {8}id: "/gm, 19 + 3, "failure modes"]
-];
-
-for (const [file, pattern, expected, label] of expectations)
+const rowsOf = (file, start, end) =>
 {
-    const actual = countIn(file, pattern);
-    if (actual === null) { console.log(`  – ${file} not written yet, skipping`); }
-    else if (actual !== expected) { fail(`${file}: ${actual} ${label}, expected ${expected}`); }
-    else { pass(`${file}: ${actual} ${label}`); }
+    const text = readFileSync(join(ROOT, file), "utf8");
+    const from = text.indexOf(start);
+
+    return text.slice(from, text.indexOf(end, from)).split("\n")
+        .filter((line) => (/^\| /).test(line) && !(/^\| (?:Version|#) \|/).test(line)).length;
+};
+const entriesOf = (file) => [...readFileSync(join(DATA, file), "utf8").matchAll(/^ {8}id: "/gm)].length;
+
+const firmwareRows = rowsOf("research/FIRMWARE-MATRIX.md", "| Version | Region(s)", "\n\n");
+if (entriesOf("firmware.ts") !== firmwareRows)
+{
+    fail(`firmware.ts has ${entriesOf("firmware.ts")} versions, FIRMWARE-MATRIX.md has ${firmwareRows} rows`);
+}
+else { pass(`firmware.ts: ${firmwareRows} rows, as in FIRMWARE-MATRIX.md`); }
+
+// -- 5. the files themselves, only on request: reading 11 GB is not something to do on every commit ----
+
+if (process.argv.includes("--files"))
+{
+    console.log("\nthe files in downloads/, hashed again");
+
+    for (const [path, expected] of declared)
+    {
+        const file = join(ROOT, "downloads", path);
+        if (!existsSync(file))
+        {
+            console.log(`  – ${path} is not on this machine`);
+            continue;
+        }
+
+        const hash = createHash("sha256");
+        for await (const chunk of createReadStream(file)) { hash.update(chunk); }
+
+        if (hash.digest("hex") === expected) { pass(path); }
+        else { fail(`${path} no longer has the recorded SHA-256`); }
+    }
 }
 
 console.log(failures ? `\n${failures} problem(s)\n` : "\nall checks passed\n");

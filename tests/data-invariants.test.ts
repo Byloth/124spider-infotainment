@@ -22,7 +22,7 @@ import { FAILURES } from "../docs/.vitepress/data/failures";
 import { ARTIFACTS, statusOf } from "../docs/.vitepress/data/files";
 import { DOWNGRADE_PATHS, FIRMWARE, POINTS_OF_NO_RETURN } from "../docs/.vitepress/data/firmware";
 import { GLOSSARY } from "../docs/.vitepress/data/glossary";
-import { LINKS } from "../docs/.vitepress/data/links";
+import { isHostile, LINKS } from "../docs/.vitepress/data/links";
 import { PARTS } from "../docs/.vitepress/data/parts";
 import { SOURCES, sourceById } from "../docs/.vitepress/data/sources";
 
@@ -164,6 +164,31 @@ describe("firmware filenames", () =>
 
         expect(adr.length).toBeGreaterThan(0);
         expect(adr.filter((a) => !a.filename.includes("_ADR_"))).toEqual([]);
+    });
+});
+
+describe("sources and links agree", () =>
+{
+    it("no source is called alive on a host the link register knows to be gone", () =>
+    {
+        // `/reference/sources` turns a living source into a link. The two lists were checked at different times, and
+        // one of them had a share marked alive inside a share the other had marked dead.
+        const gone = new Set(LINKS.filter((l) => l.status === "hijacked").map((l) => new URL(l.url).hostname));
+        const dead = LINKS.filter((l) => l.status === "dead").map((l) => l.url.replace(/\/$/, ""));
+        const wrong = SOURCES
+            .filter((s) => s.url !== undefined && s.status === "alive")
+            .filter((s) => gone.has(new URL(s.url!).hostname) || dead.some((d) => s.url!.startsWith(d)))
+            .map((s) => s.id);
+
+        expect(wrong).toEqual([]);
+    });
+
+    it("a hostile domain takes its subdomains with it", () =>
+    {
+        expect(isHostile("https://mazdatweaks.com/anything")).toBe(true);
+        expect(isHostile("https://www.mazdatweaks.com/")).toBe(true);
+        expect(isHostile("https://notmazdatweaks.com/")).toBe(false);
+        expect(isHostile("https://github.com/Trevelopment/mazdatweaks")).toBe(false);
     });
 });
 

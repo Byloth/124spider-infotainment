@@ -11,6 +11,8 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
+import { sourceById } from "../docs/.vitepress/data/sources";
+
 const DOCS = join(dirname(fileURLToPath(import.meta.url)), "../docs");
 
 const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -56,5 +58,17 @@ describe("unfinished pages", () =>
         const list = (/## What is still being written([\s\S]*?)(?=\n## |$)/).exec(home)?.[1] ?? "";
 
         expect(linksIn(list).sort()).toEqual(unfinished.map((p) => p.route).sort());
+    });
+});
+
+describe("citations on the pages", () =>
+{
+    it("all name a registered source", () =>
+    {
+        const cited = PAGES.flatMap((p) => [...p.text.matchAll(/<SourceCite ids="([^"]*)"/g)]
+            .flatMap(([, ids]) => ids.split(",").map((id) => ({ page: p.route, id: id.trim() }))));
+
+        expect(cited.length).toBeGreaterThan(100);
+        expect(cited.filter(({ id }) => sourceById(id) === undefined)).toEqual([]);
     });
 });

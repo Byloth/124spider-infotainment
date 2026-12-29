@@ -1,6 +1,7 @@
 # Binaries collected locally (firmware, tweaks packages) — not committed (size + licensing TBD)
 downloads/*
 !downloads/CHECKSUMS.sha256
+!downloads/MD5SUMS.community
 !downloads/README.md
 
 # Other people's pages, manuals and guides: a private repository of its own, cloned here.

@@ -8,8 +8,10 @@ appears under several ids. This is the lookup table the other research docs (`IN
 
 **Date of registry:** 2026-08-23 (all link-status checks were done on that date).
 
-**Total sources registered:** 260 — A-01…A-34 (35), B-01…B-29 (32), C1-01…C1-15 (15),
-C2-01…C2-26 (26), D-01…D-26 (31), E-01…E-48 (55), F-01…F-63 (66).
+**How many.** This registry has one row per id. Where several reports found the same page, the later ids are aliases
+and the site keeps **one entry per page**: `SOURCES.length` in `docs/.vitepress/data/sources.ts` is the number to quote,
+and `bun run verify:data` prints both. Older notes that say 198, 231, 237, 256 or 260 counted ids at different
+moments.
 
 **Split ids (2026-09-23).** Twelve raw ids bundled several distinct pages under one URL cell. Each
 page is now its own source with a letter suffix — raw `F-54` became `F-54a` (issue #47) and `F-54b`
@@ -317,7 +319,7 @@ wrapper. URLs abbreviated to `m3r.com/threads/…<id>`.
 | C1-09 | MZD-AIO latest release asset (spot-check) | …/releases/download/v2.8.6/MZD-AIO-TI_Setup_2.8.6.exe | binary | Trevelopment | live (200) | — | A | v2.8.6 installer, 191,084,384 B; spot-checked present | — |
 | C1-10 | MZD-AIO wiki | https://github.com/Trevelopment/MZD-AIO/wiki | wiki | — | live (200, empty) | — | C | "Create the first page" — no pages; docs live on mazdatweaks.com / Ameridan's blog | — |
 | C1-11 | mazdatweaks.com (project homepage) | https://mazdatweaks.com | website | Trevelopment | live 200 (but hijacked, see F-52a) | `mazdatweaks-home.html` | B | Project homepage; "FW V55–V70 supported; .502+ serial; .335+ id7"; ID7_Recovery Pack changelog | **C2-07** |
-| C1-12 | AIO download mirror | http://dl.mazdatweaks.win | mirror | Trevelopment | live (200) | — | C | Redirect shown in README badge; patched Speedometer for AIO 2.8.4 | — |
+| C1-12 | AIO download mirror | http://dl.mazdatweaks.win | mirror | Trevelopment | dead (empty reply, 2026-12-29; 200 in August) | — | C | Redirect shown in README badge; patched Speedometer for AIO 2.8.4 | — |
 | C1-13 | Ameridan derivative `MazdaToFiatV70AIO.zip` | http://www.mediafire.com/file/zj0cp690a7x5rq1/MazdaToFiatV70AIO.zip/file | tweak zip | ameridan/68wooley | live (200) | `downloads/ameridan/MazdaToFiatV70AIO.zip` (SHA256 9d8fe6d8…, 37,724,156 B) | B | Master repackage: Mazda→Fiat/Abarth branding + boot logos + NNG nav for v70; AIO 2.8.3 base | see B-01/§3.3, C2-06 |
 | C1-14 | Ameridan "Universal V70 Fiat AIO Tweak" article | …/2019/02/18/universal-version-70-fiat-tweak/ | blog | ameridan | live | (see B) | B | (blog content covered by theme B) | **= B-01** |
 | C1-15 | Ameridan "Fix Navigation for v70" article | …/2019/01/31/fix-navigation-for-version-70-firmware/ | blog | ameridan | live | (see B) | B | (blog content covered by theme B) | **= B-02** |
@@ -357,7 +359,7 @@ wrapper. URLs abbreviated to `m3r.com/threads/…<id>`.
 | D-21b | MEGA links to the same files (various) | — | free mirror | dead | — | C | No specific link recorded under this id; MEGA folders load but are reported empty | split from raw D-21; see SOURCES.md dead-mirror table |
 | D-22 | mazdas247-posted NA CDN object (Bingoy 2021) | s3.amazonaws.com/tsd.mazdausa.com/…/cmu150_NA_74.00.230A_update.up | CDN object | live (same as D-01) | — | A | 74.00.230A NA posted openly; resolves on the live NA CDN | **= D-01** |
 | D-23 | Scribd "EU N CMU HASH Value" (doc 838112560) | scribd.com/document/838112560 | hash doc | live but login-gated | — | C | Would hold EU firmware hashes; body not extractable without login | — |
-| E-42 | HiDrive `-CarPlay-AndroidAuto INSTALL` folder (official PDFs/videos) | https://my.hidrive.com/share/hsodpqja.l#$/Mazda_Firmware/-CarPlay-AndroidAuto%20INSTALL | file share | not fetched (JS app); host decaying | — | B | Mazda trim-removal PDFs, cable-install PDFs, full-install mp4s, update-procedure PDF — canonical official-PDF location | see D-20 |
+| E-42 | HiDrive `-CarPlay-AndroidAuto INSTALL` folder (official PDFs/videos) | https://my.hidrive.com/share/hsodpqja.l#$/Mazda_Firmware/-CarPlay-AndroidAuto%20INSTALL | file share | **dead**, with the share it belongs to (D-20) | — | B | Mazda trim-removal PDFs, cable-install PDFs, full-install mp4s, update-procedure PDF — canonical official-PDF location | see D-20 |
 
 ### 2.8 Hardware vendors & listings (retrofit hub / cables)
 
@@ -482,4 +484,4 @@ copy, or login-walled). A human with a browser (or the car owner saving the page
 
 ---
 
-*End of registry. 237 sources. Written 2026-08-23 from `research/raw/{A,B,C1,C2,D,E,F}`.*
+*End of registry. Written 2026-08-23 from `research/raw/{A,B,C1,C2,D,E,F}`.*

@@ -216,6 +216,14 @@ export const LINKS: readonly ExternalLink[] = [
         lastChecked: CHECKED,
         replacement: "https://github.com/Trevelopment/cmu-autorun",
         warning: "DNS no longer resolves. The pack moved to GitHub."
+    },
+    {
+        url: "http://dl.mazdatweaks.win",
+        label: "dl.mazdatweaks.win — MZD-AIO downloads",
+        status: "dead",
+        lastChecked: "2026-12-29",
+        replacement: "https://github.com/Trevelopment/MZD-AIO",
+        warning: "The server accepts the connection and sends nothing back. In August 2026 it still answered."
     }
 ];
 
@@ -234,10 +242,15 @@ export const HOSTILE_HOSTS = new Set(LINKS
     .filter((l) => l.status === "hijacked")
     .map((l) => new URL(l.url).hostname));
 
-/** Whether it is safe to put this URL behind an `href` at all. */
+/** Whether it is safe to put this URL behind an `href` at all. Whoever holds a domain holds its subdomains too. */
 export const isHostile = (url: string): boolean =>
 {
-    try { return HOSTILE_HOSTS.has(new URL(url).hostname); }
+    try
+    {
+        const host = new URL(url).hostname;
+
+        return [...HOSTILE_HOSTS].some((h) => host === h || host.endsWith(`.${h}`));
+    }
     catch { return false; }
 };
 
