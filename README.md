@@ -3,7 +3,8 @@
 [![Publish on GitHub Pages](https://github.com/Byloth/124spider-infotainment/actions/workflows/publish.yml/badge.svg)](https://github.com/Byloth/124spider-infotainment/actions/workflows/publish.yml)
 [![Live site](https://img.shields.io/badge/live-byloth.github.io-8c1007)](https://byloth.github.io/124spider-infotainment/)
 [![Built with VitePress](https://img.shields.io/badge/built%20with-VitePress-5c73e7)](https://vitepress.dev/)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
+[![Text: CC BY-SA 4.0](https://img.shields.io/badge/text-CC_BY--SA_4.0-blue.svg)](./LICENSE-CONTENT)
+[![Code: Apache 2.0](https://img.shields.io/badge/code-Apache_2.0-blue.svg)](./LICENSE)
 
 Everything needed to bring **Apple CarPlay and Android Auto** to the infotainment unit of a
 **Fiat / Abarth 124 Spider (2016–2019)** — by flashing the Mazda firmware the shared Johnson Controls
@@ -13,15 +14,11 @@ A single, versioned, sourced and hash-verified knowledge base, honest about what
 
 > 📖 **Read it here → <https://byloth.github.io/124spider-infotainment/>**
 
-## ⚠️ Work in progress — and untested on hardware
+## ⚠️ Untested on hardware
 
-Two things to know before relying on any of it:
-
-- **The reference section is still being written.** Every unfinished page says so at the top.
-- **Nothing here has been tested on a real car by the author yet.** It is a careful synthesis of
-  community reports and Mazda's own documents — not a first-hand account. It *will* be: the maintainer
-  owns an EU Abarth 124 Spider intended as the first real-world test, once the documentation is complete.
-  Until then, treat every procedure as unproven and cross-check it against the sources it cites.
+**Nothing here has been tested on a real car by the author yet.** It is a careful synthesis of community reports
+and Mazda's own documents, not a first-hand account. The maintainer owns an EU Abarth 124 Spider that is meant to be
+the first real-world test. Until then, treat every procedure as unproven and check it against the sources it cites.
 
 ## Why this exists
 
@@ -29,7 +26,7 @@ The knowledge is scattered across forum threads, a personal blog and file hosts 
 dead, much of it written years ago and quietly outdated. This project collects it, dates it, says which
 parts still hold — and, crucially:
 
-- 🔗 **Every claim carries its source.** 231 registered sources, each with its link status and how far it
+- 🔗 **Every claim carries its source.** More than two hundred of them, each with its link status and how far it
   can be trusted. Where sources contradict, both are shown rather than one being silently chosen.
 - #️⃣ **Files are identified, not just linked.** Firmware and tweak packages are recorded by SHA-256 with
   their provenance, so a genuine Mazda image can be told from a re-host of unknown history.
@@ -48,7 +45,7 @@ that Mazda did.
 
 | Path | What it holds |
 | --- | --- |
-| `research/` | The source of truth: the firmware matrix, the 231-source registry, the file inventory, the reconstructed procedure and the open questions. The saved copies of the sources belong to their authors and are kept in a private repository; `research/ARCHIVE-MANIFEST.tsv` records the address and SHA-256 of each. |
+| `research/` | The source of truth: the firmware matrix, the source registry, the file inventory, the reconstructed procedure and the open questions. The saved copies of the sources belong to their authors and are kept in a private repository; `research/ARCHIVE-MANIFEST.tsv` records the address and SHA-256 of each. |
 | `docs/` | The VitePress site that distils `research/` into reader-facing pages. |
 | `docs/.vitepress/data/` | Seven typed data modules (firmware, files, sources, parts, links, failures, glossary) the pages and components draw from. |
 | `tests/` | Vitest suite — data invariants, the resolver logic and the diagrams. |
@@ -90,7 +87,13 @@ firmware version is worth more than any amount of reconstruction. Open an
 
 ## License
 
-Released under the [Apache-2.0](./LICENSE) license.
+Two licences, because this is a text and a program:
+
+- **The writing**, which is the pages in `docs/`, the documents in `research/` and the diagrams, is under
+  [CC BY-SA 4.0](./LICENSE-CONTENT). Copy it, translate it, correct it; say where it came from, and share your version
+  under the same terms.
+- **The code**, which is everything else (the theme, the components, the data modules, the tools and the tests), is under
+  [Apache-2.0](./LICENSE).
 
 Mazda firmware and Johnson Controls software referenced here remain the property of their respective
 owners; this project redistributes none of it and only records how to identify and verify what you obtain

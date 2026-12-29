@@ -52,12 +52,11 @@ describe("unfinished pages", () =>
         expect(traps).toEqual([]);
     });
 
-    it("are all named on the home page, and nothing finished is", () =>
+    it("do not exist", () =>
     {
-        const home = PAGES.find((p) => p.route === "/")!.text;
-        const list = (/## What is still being written([\s\S]*?)(?=\n## |$)/).exec(home)?.[1] ?? "";
-
-        expect(linksIn(list).sort()).toEqual(unfinished.map((p) => p.route).sort());
+        // Every page is written. One that goes back to being unfinished says so in its frontmatter, and this is where
+        // to decide whether the site may be published like that.
+        expect(unfinished.map((p) => p.route)).toEqual([]);
     });
 });
 
@@ -70,5 +69,21 @@ describe("citations on the pages", () =>
 
         expect(cited.length).toBeGreaterThan(100);
         expect(cited.filter(({ id }) => sourceById(id) === undefined)).toEqual([]);
+    });
+});
+
+describe("the licence", () =>
+{
+    it("is the same in the footer, in the package and in the repository", () =>
+    {
+        // For months the footer said MIT and every other file said Apache.
+        const root = join(import.meta.dirname, "..");
+        const footer = readFileSync(join(root, "docs/.vitepress/config.mts"), "utf8");
+        const { license } = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as { license: string };
+
+        expect(license).toBe("(Apache-2.0 AND CC-BY-SA-4.0)");
+        expect(footer).toContain("Content under CC BY-SA 4.0 · code under Apache 2.0");
+        expect(readFileSync(join(root, "LICENSE"), "utf8")).toContain("Apache License");
+        expect(readFileSync(join(root, "LICENSE-CONTENT"), "utf8")).toContain("Attribution-ShareAlike 4.0");
     });
 });

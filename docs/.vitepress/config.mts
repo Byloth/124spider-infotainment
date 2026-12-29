@@ -45,6 +45,17 @@ export default defineConfig({
     markdown: { config: stackTables },
 
     themeConfig: {
+        // VitePress shows this page for an address that does not exist, and also when it could not fetch one that does.
+        // In a garage without signal the second is far more likely, and "page not found" would be false.
+        notFound: {
+            code: "",
+            title: "THIS PAGE DID NOT LOAD",
+            quote: "If you have no signal, go back, and do not reload: the page you came from is still here. If " +
+                "you do have signal, the address may be wrong. If a flash is running, do not switch the car off.",
+            linkText: "Go to the home page",
+            linkLabel: "Go to the home page"
+        },
+
         search: {
             // Local index: no external service, works offline, fits a reference site.
             provider: "local"
@@ -83,7 +94,8 @@ export default defineConfig({
                         { text: "2 · Flash the firmware", link: "/procedure/flash" },
                         { text: "3 · Restore Fiat branding and navigation", link: "/procedure/rebrand" },
                         { text: "4 · Install the hardware", link: "/procedure/hardware" },
-                        { text: "5 · Verify", link: "/procedure/verify" }
+                        { text: "5 · Verify", link: "/procedure/verify" },
+                        { text: "The serial console", link: "/procedure/serial" }
                     ]
                 }
             ],
@@ -136,11 +148,12 @@ export default defineConfig({
                 {
                     text: "Reference",
                     items: [
-                        { text: "Overview", link: "/reference/" },
+                        { text: "How to read this site", link: "/reference/" },
                         { text: "Sources", link: "/reference/sources" },
                         { text: "File inventory", link: "/reference/inventory" },
                         { text: "Open questions", link: "/reference/open-questions" },
-                        { text: "Glossary", link: "/reference/glossary" }
+                        { text: "Glossary", link: "/reference/glossary" },
+                        { text: "What has changed", link: "/reference/changelog" }
                     ]
                 }
             ]
@@ -153,7 +166,7 @@ export default defineConfig({
         footer: {
             message: "Community research. Unofficial and unaffiliated with Mazda, FCA, Fiat or " +
                 "Abarth. Every procedure here can damage your car — read the risks first.",
-            copyright: "Content under CC BY-SA 4.0 · code under MIT"
+            copyright: "Content under CC BY-SA 4.0 · code under Apache 2.0"
         },
 
         docFooter: { prev: "Previous", next: "Next" }
