@@ -17,6 +17,8 @@
 
     const { profile, ready } = useProfile();
 
+    const explanation = `${import.meta.env.BASE_URL}firmware/regions#the-on-screen-string`;
+
     const input = ref("");
     const parsed = computed(() => (input.value.trim() === "" ? undefined : parseVersion(input.value)));
     const entry = computed(() => (parsed.value === undefined ? undefined : firmwareFor(parsed.value.version)));
@@ -57,7 +59,7 @@
     <div class="version-decoder">
         <p v-if="!ready" class="hint">
             Decoding a version needs JavaScript. Without it, compare your string with
-            <a href="#the-on-screen-string">the explanation of its parts</a> on the regions page.
+            <a :href="explanation">the explanation of its parts</a> on the regions page.
         </p>
 
         <label for="vd-input">Type what your car shows, or a firmware filename</label>

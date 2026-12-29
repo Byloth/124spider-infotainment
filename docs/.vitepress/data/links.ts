@@ -78,9 +78,8 @@ export const LINKS: readonly ExternalLink[] = [
         label: "HiDrive — the old canonical firmware index",
         status: "dead",
         lastChecked: CHECKED,
-        warning: "Gone for good, not merely rearranged: the share API answers " +
-            "`{\"msg\":\"Not Found: share\"}`. The HTTP 200 on the share root is only the JavaScript " +
-            "shell loading. It held every regional file plus a checksum folder, and took Mazda's own " +
+        warning: "Gone for good, not merely rearranged: the page opens, but the service answers that the share " +
+            "does not exist. It held every regional file plus a checksum folder, and took Mazda's own " +
             "trim-removal PDFs and install videos with it."
     },
     {

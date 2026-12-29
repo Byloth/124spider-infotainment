@@ -2,6 +2,7 @@
     import { computed } from "vue";
 
     import { FIRMWARE } from "../../../data/firmware";
+    import { versionOrdinal } from "../../../logic/version";
 
     // Generated from `firmware.ts`, never hand-drawn. A hand-drawn timeline would silently fall behind the
     // moment a firmware version is added to the data — exactly the drift this project exists to prevent.
@@ -12,28 +13,16 @@
     const RIGHT = WIDTH - 40;
     const AXIS_Y = 132;
 
-    const ordinal = (id: string): number =>
-    {
-        const m = (/^(\d{2})\.(\d{2})\.([\dx]{3})/i).exec(id);
-        if (!m) { return 0; }
-
-        return (Number(m[1]) * 1_000_000) + (Number(m[2]) * 10_000) + Number(m[3].replace(/x/gi, "0"));
-    };
-
     const points = computed(() =>
     {
-        const sorted = [...FIRMWARE].sort((a, b) => ordinal(a.id) - ordinal(b.id));
-        const lo = ordinal(sorted[0].id);
-        const hi = ordinal(sorted[sorted.length - 1].id);
-        const span = hi - lo || 1;
+        const sorted = [...FIRMWARE].sort((a, b) => versionOrdinal(a.id) - versionOrdinal(b.id));
 
         return sorted.map((f, i) => ({
             entry: f,
             // A linear scale would bunch the 70.00.1xx builds into a smudge, so position by rank and keep
             // the real ordering rather than the real spacing. The axis is a sequence, not a measurement.
             x: LEFT + ((RIGHT - LEFT) * i) / (sorted.length - 1),
-            rank: i,
-            value: (ordinal(f.id) - lo) / span
+            rank: i
         }));
     });
 
@@ -102,8 +91,8 @@
 
         <figcaption>
             <p>
-                The versions in order, oldest on the left. Four thresholds cannot be walked back once
-                crossed:
+                The versions in order, oldest on the left. The marked ones ({{ walls.length }}) cannot be walked
+                back once crossed:
             </p>
             <ol>
                 <li v-for="w in walls" :key="w.entry.id">

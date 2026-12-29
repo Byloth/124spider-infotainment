@@ -84,7 +84,7 @@ export const SOURCES: readonly Source[] = [
         author: "Mazda USA",
         dates: "checked 2026-08-23",
         category: "official",
-        status: "bot-blocked",
+        status: "alive",
         trust: "A",
         archive: "downloads/firmware/NA/ (5 files)",
         alias: "—",

@@ -19,10 +19,10 @@
         switch (entry.value?.status)
         {
             case "hijacked": return "danger";
-            case "dead": return "warning";
+            case "dead": return "warn";
             case "paywalled":
             case "login-walled":
-            case "bot-blocked": return "info";
+            case "bot-blocked": return "";
             default: return "none";
         }
     });
@@ -45,7 +45,7 @@
         <span v-else class="dead-url">{{ text }}</span>
 
         <span v-if="tone !== 'none'"
-              class="badge"
+              class="tag"
               :class="tone">{{ entry?.status }}</span>
 
         <span v-if="entry?.warning" class="why">
@@ -76,35 +76,6 @@
 {
     color: var(--vp-c-text-2);
     text-decoration: line-through;
-}
-
-.badge
-{
-    display: inline-block;
-    margin-left: 6px;
-    padding: 0 8px;
-    border-radius: 12px;
-
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 20px;
-
-    // Status is never conveyed by colour alone — the badge always carries the word too.
-    &.danger
-    {
-        background-color: var(--vp-c-danger-soft);
-        color: var(--vp-c-danger-1);
-    }
-    &.warning
-    {
-        background-color: var(--vp-c-warning-soft);
-        color: var(--vp-c-warning-1);
-    }
-    &.info
-    {
-        background-color: var(--vp-c-default-soft);
-        color: var(--vp-c-text-2);
-    }
 }
 
 .why

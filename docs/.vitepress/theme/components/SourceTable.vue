@@ -49,11 +49,14 @@
 
     const hostOf = (url: string): string => new URL(url).hostname;
 
+    // By code, which is how somebody holding a printed page looks one up.
+    const BY_ID = [...SOURCES].sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
+
     const rows = computed(() =>
     {
         const needle = search.value.trim().toLowerCase();
 
-        return SOURCES.filter((s) =>
+        return BY_ID.filter((s) =>
         {
             if (category.value !== "" && s.category !== category.value) { return false; }
             if (trust.value !== "" && s.trust !== trust.value) { return false; }

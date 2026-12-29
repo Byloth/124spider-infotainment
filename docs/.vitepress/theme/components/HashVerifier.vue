@@ -5,6 +5,8 @@
     import { sha256OfStream } from "../../logic/sha256";
     import { verdictFor } from "../../logic/verdict";
 
+    const inventory = `${import.meta.env.BASE_URL}reference/inventory`;
+
     const { profile, ready } = useProfile();
 
     const file = ref<{ name: string, size: number } | null>(null);
@@ -82,7 +84,8 @@
         </div>
 
         <p v-if="!ready" class="table-note">
-            This check needs JavaScript. Without it, compute the SHA-256 yourself and compare it with the list below: on
+            This check needs JavaScript. Without it, compute the SHA-256 yourself and compare it with the
+            <a :href="inventory">file inventory</a>: on
             Windows <code>certutil -hashfile FILE SHA256</code>, on a Mac <code>shasum -a 256 FILE</code>.
         </p>
 
@@ -185,7 +188,8 @@
                         This site has never seen this file
                     </p>
                     <p>
-                        That is not necessarily bad: plenty of legitimate firmware is not in the list below. But
+                        That is not necessarily bad: plenty of legitimate firmware is not in the
+                        <a :href="inventory">file inventory</a>. But
                         this page cannot vouch for it. Compare it with a hash published by someone other than
                         whoever gave you the file.
                     </p>

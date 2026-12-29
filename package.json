@@ -30,14 +30,14 @@
     "email": "me@byloth.dev",
     "url": "https://www.byloth.dev/"
   },
-  "license": "Apache-2.0",
+  "license": "(Apache-2.0 AND CC-BY-SA-4.0)",
   "engines": {
     "node": ">=24"
   },
   "packageManager": "bun@1.4.0",
   "scripts": {
     "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
+    "docs:build": "vitepress build docs && node tools/check-anchors.mjs",
     "docs:preview": "vitepress preview docs",
     "typecheck": "vue-tsc --build --force",
     "lint": "eslint .",

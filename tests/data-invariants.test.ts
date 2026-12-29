@@ -362,7 +362,14 @@ describe("rendered text", () =>
     const MARKUP = /\*\*|(^|[\s(])\*[^\s*][^*]*\*|`/;
 
     const fields: [string, string][] = [
-        ...PARTS.flatMap((p) => [[`part ${p.id}`, p.label], [`part ${p.id}`, p.notes ?? ""]] as [string, string][]),
+        ...PARTS.flatMap((p) => [
+            p.label,
+            p.notes ?? "",
+            ...(p.contents ?? []),
+            ...(p.prices ?? []).flatMap((price) => [price.amount, price.note ?? ""])
+
+        ].map((text) => [`part ${p.id}`, text] as [string, string])),
+        ...LINKS.flatMap((l) => [l.label, l.warning ?? ""].map((text) => [`link ${l.url}`, text] as [string, string])),
         ...GLOSSARY.map((g) => [`glossary ${g.term}`, g.definition] as [string, string]),
         ...FAILURES.flatMap((f) => [f.symptom, ...f.causes, ...f.fixes, f.caveat ?? ""]
             .map((text) => [`failure ${f.id}`, text] as [string, string])),
