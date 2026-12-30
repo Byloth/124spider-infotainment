@@ -257,3 +257,15 @@ average, the other three never change. A fault was suspected.
 reset**: a bar is added only when the average is reset (*Resetta media*, or with Trip A if *Sincronizza la media con il Trip A*
 is on). In a start of the car the unit sent the UI three past values, 16.1, 10.2 and 8.4 l/100 km, and a current average of
 7.2: three resets in the life of the car, and four bars. To confirm: reset the average once and look for a fifth bar.
+
+### 2026-12-30 — turbo pressure: a correction
+
+The entry above says that turbo pressure is not among the car's data. That is true of the stored values only.
+
+- **What the car's network brings also travels as signals** on the unit's two message buses: 553 of them, on twelve interfaces
+  `com.jci.vbs.*`, declared inside `/jci/vbs/modules/`.
+- **`BoostPressure` is one of them**, from the engine's computer, in the message the unit calls `PCM_Warning_Status`. The unit
+  keeps it as a number of one byte and passes it on as `uint16`, while most warning lights are true or false.
+- ❓ **It may still not be a pressure.** Some warnings are numbers too (`OilPressureWarning` only takes 0 and 1), nothing in the
+  UI shows it, and none of the saved logs mentions it.
+- **Oil temperature is in neither place.** For the oil there are only the low pressure warning, the level and the change interval.

@@ -11,7 +11,7 @@ import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 
 // @ts-expect-error -- a plain script for one car, without types.
-import { decode, layout, pieces, values } from "../tools/car/recorder/read.mjs";
+import { decode, layout, pieces, signals, values } from "../tools/car/recorder/read.mjs";
 
 const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
 const KEY = "00112233445566778899aabbccddeeff";
@@ -67,6 +67,21 @@ describe("the car recorder's reader", () =>
 
         expect(found.map((p: { name: string }) => p.name)).toEqual(["db:vdm", "sys"]);
         expect(found[0].body.toString()).toBe("ab\n@@ \u0001cd");
+    });
+
+    it("reads the signals of the car, also when a reading ends inside one", () =>
+    {
+        const first = "signal sender=:1.5 -> dest=(null destination) serial=9 path=/com/jci/vbs/vwm; " +
+            "interface=com.jci.vbs.vwm; member=BoostPressure\n   uint";
+        const rows = signals([
+            { name: "signals", at: 1, body: Buffer.from(`${first}16 87\n`) },
+            { name: "log", at: 1, body: Buffer.from("   uint16 5\n") }
+        ]);
+
+        expect(rows).toEqual([
+            ["seconds", "interface", "name", "values"],
+            [1, "com.jci.vbs.vwm", "BoostPressure", "87"]
+        ]);
     });
 
     it("reads the values of a shared-memory database", () =>

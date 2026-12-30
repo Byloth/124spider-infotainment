@@ -85,7 +85,8 @@ Order and reasons: design §6 (CAR-18). Design first; the code lives in the priv
       replay.
 - [ ] **#23** Measure what the recorder does not see: frame rate, response times, and the messages from the UI to the unit.
       Through the UI's own hook, parked.
-- [ ] **#26** From the recordings, list which of the car's values are real on a 124, how often they change and in what unit.
+- [ ] **#26** From the recordings, list which of the car's values and signals are real on a 124, how often they change and in
+      what unit. First of all `BoostPressure`: compare it with the accelerator and the engine speed.
       It decides what §6.3 can show.
 - [ ] **#24** A minimal Rust program on the unit: first that it runs, then that it draws through Wayland. Parked, and beside
       Opera, never in its place.

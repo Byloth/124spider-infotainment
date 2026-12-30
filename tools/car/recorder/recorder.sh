@@ -70,7 +70,8 @@ find_stick()
 
 note() { echo "start $start, $sec s: $2" >> "$stick/$1" 2>/dev/null && fsync "$stick/$1" 2>/dev/null; }
 
-leave() { rm -rf "$RAM"; exit 0; }
+helpers=                 # programs of ours that run beside this one
+leave() { [ -z "$helpers" ] || kill $helpers 2>/dev/null; rm -rf "$RAM"; exit 0; }
 
 uninstall()
 {
@@ -159,7 +160,8 @@ drain()
 # Recording is over but the start is not: wait until it counts as a good one, using no memory.
 leave_later()
 {
-    rm -f "$RAM"/*
+    [ -z "$helpers" ] || kill $helpers 2>/dev/null; helpers=
+    rm -rf "$RAM"/*
     while [ "$sec" -lt "$T_GOOD" ]; do sleep 2; now; done
     good
     leave
@@ -170,7 +172,9 @@ finish()
     trap '' TERM INT HUP
     now
     next_log
-    { [ "$log_open" = 0 ] || { mark log; cat <&3; }; mark end; } >> "$B" 2>/dev/null
+    { [ "$log_open" = 0 ] || { mark log; cat <&3; }
+      [ "$sig_open" = 0 ] || { mark signals; cat <&5; }
+      mark end; } >> "$B" 2>/dev/null
     close_block; drain
     good
     leave
@@ -191,6 +195,32 @@ next_log()
     { mark log; cat <&3; exec 3< "$LOGS/log"; } >> "$B"
 }
 
+# The signals of the car. The unit turns what it hears on the car's network into messages on its buses, and many
+# values, the turbo pressure among them, exist only there. We listen to those and to nothing else, all the time;
+# the unit's own process-log keeps them in a file that turns over, read like the running log.
+CAR_SIGNALS="type='signal',path_namespace='/com/jci/vbs'"
+sig_open=0
+open_signals()
+{
+    [ "$sig_open" = 0 ] || return
+    if [ ! -p "$RAM/sig.pipe" ]; then
+        [ -S "${SERVICE_BUS#*=}" ] && [ -S "${HMI_BUS#*=}" ] && [ -x /usr/bin/dbus-monitor ] || return
+        mkfifo "$RAM/sig.pipe" || return
+        /jci/tools/process-log "$RAM/sig/" 256 < "$RAM/sig.pipe" > /dev/null 2>&1 &
+        helpers="$helpers $!"
+        for b in $SERVICE_BUS $HMI_BUS; do
+            nice -n -19 dbus-monitor --address "$b" "$CAR_SIGNALS" > "$RAM/sig.pipe" 2>/dev/null &
+            helpers="$helpers $!"
+        done
+    fi
+    [ -f "$RAM/sig/log" ] && exec 5< "$RAM/sig/log" && sig_open=1
+}
+next_signals()
+{
+    [ "$sig_open" = 1 ] && [ -f "$RAM/sig/log" ] && ! [ "$RAM/sig/log" -ef /proc/$$/fd/5 ] || return
+    { mark signals; cat <&5; exec 5< "$RAM/sig/log"; } >> "$B"
+}
+
 line() { [ -r "$2" ] && read -r l < "$2" && echo "$1 $l"; }
 
 sample_system()
@@ -208,18 +238,26 @@ $c
 $d"; } < /proc/meminfo
 }
 
-# Processes, threads of Bluetooth and of the UI, the car's live data and the new log lines, with one `cat`.
-# The headings are small files written by the shell. The live data are copied whole, names included: it costs
-# less than a program that cuts them, and repeated names compress to almost nothing.
+# Processes, threads of Bluetooth and of the UI, and the new log lines, with one `cat`. The headings are small
+# files written by the shell. The live data are copied whole, names included: it costs less than a program that
+# cuts them, and repeated names compress to almost nothing.
 LIVE="$SHM/smdb_vdm_vdt_current_data"
 sample_files()
 {
-    mark proc > "$RAM/m1"; mark threads > "$RAM/m2"; mark "db:${LIVE##*/smdb_}" > "$RAM/m3"; mark log > "$RAM/m4"
+    mark proc > "$RAM/m1"; mark threads > "$RAM/m2"; mark log > "$RAM/m4"
     set --
     [ $((t % 2)) -ne 0 ] ||
         set -- "$RAM/m1" /proc/[0-9]*/stat "$RAM/m2" /proc/$bds/task/[0-9]*/stat /proc/$opera/task/[0-9]*/stat
-    [ -f "$LIVE" ] && set -- "$@" "$RAM/m3" "$LIVE"
     if [ "$log_open" = 1 ]; then cat "$@" "$RAM/m4" - <&3; else [ $# = 0 ] || cat "$@"; fi 2>/dev/null
+}
+
+# The values that change fast: the live data and the new signals, again with one `cat`.
+sample_fast()
+{
+    set --
+    [ -f "$LIVE" ] && { mark "db:${LIVE##*/smdb_}" > "$RAM/m3"; set -- "$RAM/m3" "$LIVE"; }
+    mark signals > "$RAM/m5"
+    if [ "$sig_open" = 1 ]; then cat "$@" "$RAM/m5" - <&5; else [ $# = 0 ] || cat "$@"; fi 2>/dev/null
 }
 
 sample_databases()
@@ -257,14 +295,14 @@ watch_buses()
     for b in service:$SERVICE_BUS hmi:$HMI_BUS; do
         [ -S "${b##*=}" ] || continue
         n=${b%%:*}
-        nice -n -19 dbus-monitor --address "${b#*:}" 2>/dev/null | head -c 3000000 > "$RAM/bus.$n" &
+        ( ulimit -f 6000; exec nice -n -19 dbus-monitor --address "${b#*:}" > "$RAM/bus.$n" 2>/dev/null ) &
+        bus_pids="$bus_pids $!"
     done
     bus_until=$((sec + 20))
 }
 stop_buses()
 {
-    killall dbus-monitor 2>/dev/null
-    sleep 1
+    kill $bus_pids 2>/dev/null; bus_pids=
     for n in service hmi; do
         [ -f "$RAM/bus.$n" ] || continue
         { mark "bus:$n"; cat "$RAM/bus.$n"; } >> "$B"
@@ -279,7 +317,7 @@ make_key || leave
 mkfifo "$RAM/clock" && exec 4<> "$RAM/clock" || leave       # nobody writes to it: reading it is a way to wait
 trap finish TERM INT HUP
 
-bds=none; opera=none; OUT=; bus_until=0; next_bus=$T_BUS; t=0; calm=0
+bds=none; opera=none; OUT=; bus_until=0; bus_pids=; next_bus=$T_BUS; t=0; calm=0
 { mark start; echo "start $start"; echo "bad $bad"; cat /proc/cmdline; grep JCI_SW /jci/version.ini; ls -la "$SHM"; } >> "$B" 2>/dev/null
 
 while :; do
@@ -287,15 +325,16 @@ while :; do
     [ "$ended_well" = 1 ] || [ "$sec" -lt "$T_GOOD" ] || good
     [ "$calm" = 1 ] || [ "$sec" -lt "$T_CALM" ] || { calm=1; { mark dmesg; dmesg; } >> "$B"; }
 
-    open_log
+    open_log; open_signals 2>/dev/null
     { sample_system
       sample_files
+      sample_fast
       if [ $((t % 2)) -eq 1 ]; then sample_position GetPosition; fi
       if [ $((t % 30)) -eq 5 ]; then sample_slow; sample_position GetSatelliteInfo; fi
       if [ $((t % 60)) -eq 12 ]; then sample_databases; fi
     } >> "$B" 2>/dev/null
     # Braces above, not parentheses: sample_slow has to set the process ids in this shell.
-    [ $((t % 4)) -ne 3 ] || next_log 2>/dev/null
+    [ $((t % 4)) -ne 3 ] || { next_log; next_signals; } 2>/dev/null
 
     if [ $((t % 10)) -eq 9 ]; then
         close_block
@@ -319,7 +358,7 @@ while :; do
 
     t=$((t + 1))
     if [ "$calm" = 1 ]; then
-        for _ in 1 2 3; do usleep 220000; now; { mark "db:${LIVE##*/smdb_}"; cat "$LIVE"; } >> "$B" 2>/dev/null; done
+        for _ in 1 2 3; do usleep 220000; now; sample_fast >> "$B"; done
         usleep 220000
     else
         read -r -t 1 _ <&4

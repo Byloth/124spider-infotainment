@@ -166,3 +166,11 @@ Pulled the whole `/jci` live over the hotspot (`jci-live.tar`, 5964 files, verif
 
 - **Asked by:** the author, for the future: oil temperature, turbo pressure, G forces, a game to save fuel.
 - **Found:** the material for the G forces and the game is there by name; oil temperature and turbo pressure are not.
+
+## 2026-12-30 — The recorder listens to every signal of the car (CAR-20, CAR-21, `#25`)
+
+- **Was:** it copied the stored values, and listened to the buses for twenty seconds every ten minutes. Turbo pressure was
+  written down as missing.
+- **Now:** it also listens all the time to the car's own signals, `com.jci.vbs.*`, and to nothing else on the buses.
+- **Why:** the author asked again whether turbo pressure was really missing. `BoostPressure` exists, but only as a signal: the
+  first version would have missed almost all of them.

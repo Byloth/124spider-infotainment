@@ -165,7 +165,7 @@ unused services come after, one at a time.
 ### 6.2 The recorder
 
 **[Decided]** **A recorder stays in the car and saves everything the unit knows, position included** (CAR-20): load, logs, the
-car's data, the traffic on the internal buses. What to do with each value is decided later, on the recordings. It is the first
+car's data, every signal that comes from the car's network. What to do with each value is decided later, on the recordings. It is the first
 thing of ours that survives a restart.
 
 - It uses the factory boot hook, not the signed package, which starts late and adds work in the minute to be measured.
@@ -182,8 +182,11 @@ experts, a graph of the G forces for the track, a playful view that rewards savi
 
 - **In the unit's data, by name:** speed, engine speed, gear, accelerator, brake pressure, steering angle, lateral and
   longitudinal acceleration, yaw, coolant and intake air temperature, engine load, fuel, position.
-- ❓ **Not found there:** oil temperature and turbo pressure. The unit knows only a warning about the boost. They would need
-  another source, such as an adapter on the diagnostic socket, and whether this engine gives them there is to be verified.
+- ❓ **Turbo pressure, perhaps.** It is not among the stored values, but the engine's computer sends the unit a number named
+  `BoostPressure`, which travels as a signal. Whether a 124 fills it, and whether it is a pressure or only a level, will be
+  known from the recordings.
+- **Oil temperature is nowhere** in the unit: not among the values, not among the 553 signals. It would need another source,
+  such as an adapter on the diagnostic socket, and whether this engine gives it there is to be verified.
 
 **[Open]** **CAR-Q8 — is the native application worth building?** The structure allows it. The answer waits for a minimal Rust
 program that runs on the unit and draws through Wayland.

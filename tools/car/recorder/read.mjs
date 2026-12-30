@@ -6,7 +6,7 @@
  *   node tools/car/recorder/read.mjs <file.rec | folder> [--key <private.pem>] [--out <folder>]
  *
  * One folder for each start, with the pieces as they were recorded and the tables made from them:
- * `system.csv`, `processes.csv`, `vehicle.csv`, `position.csv`, `log.txt`. The recordings hold calls,
+ * `system.csv`, `processes.csv`, `vehicle.csv`, `signals.csv`, `position.csv`, `log.txt`. The recordings hold calls,
  * contacts and places: they stay in `downloads/`, which git ignores.
  */
 
@@ -155,6 +155,31 @@ const vehicle = (all) =>
     return rows;
 };
 
+/** One row for each signal of the car: the unit's buses carry values that its databases do not have. */
+export const signals = (all) =>
+{
+    const rows = [["seconds", "interface", "name", "values"]];
+    let row = null;
+
+    for (const { at, body } of all.filter((p) => p.name === "signals"))
+    {
+        for (const text of body.toString("utf8").split("\n"))
+        {
+            const [, from, name] = /^signal .*; interface=(\S+); member=(\S+)/.exec(text) ?? [];
+            const value = /^\s+(?:u?int\d+|byte|boolean|double|string) (.*)$/.exec(text)?.[1];
+
+            if (name)
+            {
+                row = [at, from, name, []];
+                rows.push(row);
+            }
+            else if (value !== undefined && row) { row[3].push(value.replaceAll(",", ";")); }
+        }
+    }
+
+    return rows.map((r, i) => (i === 0 ? r : [...r.slice(0, 3), r[3].join(" ")]));
+};
+
 const system = (all) =>
 {
     const rows = [["seconds", "load", "MHz", "temp", "cpu0", "cpu1", "freeMB"]];
@@ -243,9 +268,10 @@ const write = ({ start, blocks, damaged }, out) =>
     writeFileSync(join(folder, "system.csv"), table(system(all)));
     writeFileSync(join(folder, "processes.csv"), table(processes(all)));
     writeFileSync(join(folder, "vehicle.csv"), table(vehicle(all)));
+    writeFileSync(join(folder, "signals.csv"), table(signals(all)));
     writeFileSync(join(folder, "position.csv"), table(position(all)));
 
-    const other = all.filter((p) => !/^(?:log|sys|proc|(?:db|position):.*)$/.test(p.name))
+    const other = all.filter((p) => !/^(?:log|sys|proc|signals|(?:db|position):.*)$/.test(p.name))
         .flatMap((p) => [Buffer.from(`\n@@ ${p.name} ${p.at}\n`), p.body]);
     writeFileSync(join(folder, "other.txt"), Buffer.concat(other));
 
