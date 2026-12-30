@@ -82,6 +82,8 @@ Order and reasons: design §6 (CAR-18). Design first; the code lives in the priv
 - [x] **#27** Greenlight, mzd-kit and its simulator read in depth (`MAINTAINER-CAR.md`, design §6.4). They replace the whole
       system, do not start on 56.00.530, and their simulator cannot run Mazda's UI: `#21` is still needed. We build on
       Mazda's system (CAR-22).
+- [x] **#28** The catalogue of the unit: 9,268 elements explained, in the private repository (`catalogue/`). How far to trust it is in
+      `MAINTAINER-CAR.md`, 2026-12-30.
 - [ ] **#21** Design document of the simulator: the engine, the server that plays the unit, the inputs, the costs measured on
       the car, how a backup is run in isolation (CAR-16).
 - [ ] **#22** Extract the messages of the saved starts from the backup and remove the personal data, for the simulator to

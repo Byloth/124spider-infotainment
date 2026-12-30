@@ -198,3 +198,11 @@ Pulled the whole `/jci` live over the hotspot (`jci-live.tar`, 5964 files, verif
 - **Why:** the second try showed that the unit stays on between two ignitions, while the USB sockets go off. The hook does not run then.
 - **Also:** the dialog's messages are short lines, because the maintainer saw them cut. A stick found read-only is made writable
   again, and what cannot be written on it is written in the car.
+
+## 2026-12-30 — The catalogue is private, and says how far to trust it (CAR-15, `#28`)
+
+- **Asked by:** the author, as a complete and decoded list of whatever the unit counts.
+- **Where:** `124spider-cmu-lab/catalogue/`. Here only the facts that serve the car, without code and without personal data.
+- **A check that was not accepted:** one agent marked 101 entries as checked all at once, with no correction. They were checked again
+  from the start, and 49 needed one. Since other agents had marked whole files after reading a part, 120 random entries were
+  verified independently, and the result is published with the catalogue.

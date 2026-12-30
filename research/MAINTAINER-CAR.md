@@ -265,7 +265,7 @@ The entry above says that turbo pressure is not among the car's data. That is tr
 - **What the car's network brings also travels as signals** on the unit's two message buses: 553 of them, on twelve interfaces
   `com.jci.vbs.*`, declared inside `/jci/vbs/modules/`.
 - **`BoostPressure` is one of them**, from the engine's computer, in the message the unit calls `PCM_Warning_Status`. The unit
-  keeps it as a number of one byte and passes it on as `uint16`, while most warning lights are true or false.
+  receives it as a number of one byte and declares a `uint16` signal for it. ⚠️ It never sends that signal: see the second drive below.
 - ❓ **It may still not be a pressure.** Some warnings are numbers too (`OilPressureWarning` only takes 0 and 1), nothing in the
   UI shows it, and none of the saved logs mentions it.
 - **Oil temperature is in neither place.** For the oil there are only the low pressure warning, the level and the change interval.
@@ -361,3 +361,30 @@ this GPU; the log of failed experiments. The licence is GPL-3.0-or-later, the li
 - **The busy start, measured once:** core 0 at 95 to 100 % from 19 s to about 104 s, core 1 at 6 to 30 % meanwhile; then about
   40 % and 3 %. ⚠️ One start only, and from 58 s on the stick and its package were part of the load.
 - **The unit's dialog** shows at most 5 lines, separated by a literal `\n`, and cuts each at 63 letters (`jci-dialog`, `parse_lines`).
+
+### 2026-12-30 — every element of the unit explained: the catalogue
+
+- **What it is:** 9,268 elements, one by one: services, bus methods and signals, values, car messages, settings, screens, alerts, programs,
+  files. It is in the private repository, `124spider-cmu-lab/catalogue/`, because it describes Mazda's programs in detail.
+- **How far to trust it:** read in the code and in 114 saved logs, tried on nothing. Of 120 entries drawn at random, 109 were right,
+  10 had a wrong detail, 1 was wrong. The mistakes found were corrected wherever they repeated.
+- **The Bluetooth service of this car ends itself on an internal check**, in 19 of the 114 logs (`l2cap_e.c:1705`, `l2cap_e.c:4153`,
+  `avdevice.c:702`). It is started again, and in the cases with a time Bluetooth was away for 12 to 19 s. ⚠️ The unit saves many of these
+  logs when something goes wrong, so this is not how often it happens. Neither of the two recorded drives has it.
+- **The logs of the unit hold secrets in clear:** the chassis number, the Bluetooth pairing keys, and any Wi-Fi password typed on the
+  screen. **Never share a saved log as it is.**
+- **`BoostPressure` stops inside the unit:** the function that would send it exists, and nothing calls it.
+
+### 2026-12-30 — the P3 hub, seen: sold as wireless only
+
+Seven photos of the hub and its box (`downloads/maintainer-car/hub-photos-2026-12-30/`, not published). It is not fitted.
+
+- **Label on the box (verbatim):** "MZD-USB-A-Wireless. Function: Wireless Carplay, Wireless Android auto. Connection method: Use your
+  mobile phone's Bluetooth connection. Bluetooth name: smart box-****. Please do not enter the password to connect Wifi". Below,
+  "UNIT, AU", "TK78-66-9U0C", "Made in China", "SUITABLE FOR MAZDA". **Neither wired CarPlay nor wired Android Auto is named.**
+- **The hub:** two USB-A ports, the upper one marked with a telephone and radio waves, SD slot, AUX. It looks like the hub in the
+  listing's picture, the one described as the "new P3".
+- **No switch is visible** on any side, and no sticker that could hide one. A small window in the case shows only the circuit board.
+  ❓ It could be inside.
+- ❓ **So wired use is unknown, and not promised.** One owner's table has a close relative, P3B, with wireless Android Auto and
+  *no wired* Android Auto [E-45]. The earlier note "both wireless and wired mode" was the seller's claim, not the label's.
