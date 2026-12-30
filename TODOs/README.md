@@ -8,7 +8,8 @@ What is left to do, and in which order. The design documents (`design/`) say **w
 **The site is complete and online**, and the **maintainer's car** ([`14`](14-maintainer-car.md)) is now the active area: the
 CMU is backed up and verified, SSH works on demand, and the UI has been read. Two things come next:
 
-- **In the car:** the two tests of the slow first minute, contacts first, then Wi-Fi (`14` `#17`, `#18`).
+- **In the car:** install the recorder and drive normally for a few days (`14` `#25`), then the two tests of the slow first
+  minute, contacts first, then Wi-Fi (`#17`, `#18`).
 - **On the PC:** the design of the simulator (`14` `#21`), to be discussed first. It will live in the private repository
   `124spider-cmu-lab`, still empty.
 

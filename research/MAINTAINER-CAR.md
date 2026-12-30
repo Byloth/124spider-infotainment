@@ -237,3 +237,23 @@ as typical. Medians:
 
 **The same archives record the UI's traffic:** 68,239 whole messages from MMUI to the UI (`GUIIFM_SendDataToGUI`), 1,209 cut by
 the logger's limit of 1,024 bytes, none in the other direction. They can hold personal data and are never committed.
+
+### 2026-12-30 — the car's data inside the unit, and the consumption chart explained
+
+Still from the backup: read, and run on the PC in a virtual machine without a network.
+
+- **The unit's own programs can be recovered from `ffx01-os.img`.** Its files are stored in one piece: 1,876 whole ARM binaries
+  were found, among them busybox 1.19.2, glibc 2.11.1, OpenSSL 1.0.0e and the D-Bus tools. They run in an emulator.
+- **The car's data are in shared memory**, `/dev/shm/smdb_*`: 21 databases, 771 values as the factory files define them. Which of
+  them are filled in on this car is not known. Among the names: speed, engine speed, gear, pedals, steering, accelerations, yaw,
+  coolant and intake temperature, fuel, latitude and longitude. **Not among them:** oil temperature and turbo pressure.
+- **The factory's reader `smdb-read` takes a lock shared by the services** (`sem_wait` on a named semaphore). If it is killed
+  while it holds it, they wait for ever. Our scripts must not use it.
+
+**The maintainer's report:** in the consumption view, the lower chart always shows four bars; the newest follows the current
+average, the other three never change. A fault was suspected.
+
+**It is very likely not a fault.** The chart is titled *Media consumi (storico)*, and in the code it is the average **at each
+reset**: a bar is added only when the average is reset (*Resetta media*, or with Trip A if *Sincronizza la media con il Trip A*
+is on). In a start of the car the unit sent the UI three past values, 16.1, 10.2 and 8.4 l/100 km, and a current average of
+7.2: three resets in the life of the car, and four bars. To confirm: reset the average once and look for a fifth bar.

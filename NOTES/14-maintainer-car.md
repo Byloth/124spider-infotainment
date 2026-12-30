@@ -148,3 +148,21 @@ Pulled the whole `/jci` live over the hotspot (`jci-live.tar`, 5964 files, verif
 - **Why an exception to "append, don't rewrite":** this repository is public, and a MAC address identifies the car. Nothing
   technical was lost.
 - **Decided by:** the author.
+
+## 2026-12-30 — A recorder that stays in the car (CAR-20, CAR-17, `#25`)
+
+- **Asked by:** the author: leave a stick in the car for some days and save everything, load, logs and the car's data. Every
+  value, not only the ones named: what to do with them is decided later. Position included.
+- **Decided with it:** the factory boot hook is used, and something of ours survives a restart for the first time. SSH
+  persistence through the same hook is still a proposal, to follow once the recorder has proven it.
+- **Changed from the author's idea:** not the signed package at every start, as for the probe. It starts late and adds work in
+  the very minute to be measured.
+- **Rejected while writing it:** the unit's own `smdb-read`, because of its shared lock. The memory is copied directly.
+- **Three abrupt starts, not two,** before it turns itself off: two short trips in a row are ordinary.
+- **Tried** on a virtual machine with the unit's own busybox, OpenSSL and log writer: installation, trial, power cut, no stick,
+  someone else's stick, stick pulled out, full stick, clean shutdown, removal. Never yet on the car.
+
+## 2026-12-30 — Views for experts, as an idea (CAR-21)
+
+- **Asked by:** the author, for the future: oil temperature, turbo pressure, G forces, a game to save fuel.
+- **Found:** the material for the G forces and the game is there by name; oil temperature and turbo pressure are not.

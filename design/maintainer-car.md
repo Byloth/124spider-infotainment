@@ -162,6 +162,29 @@ separate the contacts, the radio and the CPU. If it is the CPU, the first correc
 both cores, from the boot hook: no system file changes, and deleting the file undoes it. Fewer log lines and a later start for
 unused services come after, one at a time.
 
+### 6.2 The recorder
+
+**[Decided]** **A recorder stays in the car and saves everything the unit knows, position included** (CAR-20): load, logs, the
+car's data, the traffic on the internal buses. What to do with each value is decided later, on the recordings. It is the first
+thing of ours that survives a restart.
+
+- It uses the factory boot hook, not the signed package, which starts late and adds work in the minute to be measured.
+- It works only with its own stick in, at the lowest priority, and shows nothing on the screen.
+- **It never takes the lock of the car's data.** The unit's own `smdb-read` does; a reader stopped halfway would leave every
+  service waiting, and the board would reset. The shared memory is copied without it.
+- Recordings are encrypted for the author's PC: they hold calls, contacts and places, and the stick stays in the car.
+- The first start after the installation only proves the hook, and three abrupt starts in a row turn it off.
+
+### 6.3 What a new UI could show
+
+**[Proposal]** Ideas of the author, to be weighed when the recordings say which values are real on a 124 (CAR-21): views for
+experts, a graph of the G forces for the track, a playful view that rewards saving fuel.
+
+- **In the unit's data, by name:** speed, engine speed, gear, accelerator, brake pressure, steering angle, lateral and
+  longitudinal acceleration, yaw, coolant and intake air temperature, engine load, fuel, position.
+- ❓ **Not found there:** oil temperature and turbo pressure. The unit knows only a warning about the boost. They would need
+  another source, such as an adapter on the diagnostic socket, and whether this engine gives them there is to be verified.
+
 **[Open]** **CAR-Q8 — is the native application worth building?** The structure allows it. The answer waits for a minimal Rust
 program that runs on the unit and draws through Wayland.
 
@@ -188,6 +211,8 @@ program that runs on the unit and draws through Wayland.
 | CAR-17 | *Proposal:* SSH persistence through the factory boot hook | §5 |
 | CAR-18 | *Proposal:* measure, simulate, rework, then try native | §6 |
 | CAR-19 | *Proposal:* two tests before any correction of the slow start | §6.1 |
+| CAR-20 | A recorder stays in the car and saves everything, position included | §6.2 |
+| CAR-21 | *Proposal:* views for experts, G forces, saving fuel as a game | §6.3 |
 
 ## 8. Open questions
 
