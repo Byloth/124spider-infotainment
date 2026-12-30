@@ -212,3 +212,13 @@ Pulled the whole `/jci` live over the hotspot (`jci-live.tar`, 5964 files, verif
 - **Was:** their tasks were here, in phase 4.
 - **Now:** plan, design and journal are in the private repository. Here stay the tasks done in the car, `#23` and `#26` among them.
 - **Decided by:** the author, in session.
+
+## 2026-12-30 — A native system on mzd-kit (CAR-23)
+
+- **Was:** a native UI on Mazda's system, mzd-kit kept under watch (CAR-22).
+- **Now:** a whole system of its own, started by mzd-kit, first a replica of today's, one function at a time. It has a private repository, `124spider-os`.
+- **Why:** the two main reasons of CAR-22 have fallen. The behaviour of the 38 applications is carried over from the decompiled code, so Mazda's programs are no longer needed to decide; and on 56.00.530 the start of
+  mzd-kit needs one address changed, not another firmware. The author wants the whole system fast and right, not only its picture.
+- **Still true:** the map is lost, there is no Android Auto for the author's telephone, and nobody reports mzd-kit on a 124.
+- **Replaces:** CAR-22. It also settles CAR-12 (rework or replace) and CAR-18 (the order), which leave the design.
+- **Decided by:** the author.

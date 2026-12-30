@@ -74,16 +74,12 @@ changes pitch, and when the UI starts to respond well.
 
 ## Phase 4 — the UI: simulator, rework, native (C3)
 
-Order and reasons: design §6 (CAR-18). **The plan of the simulator and of the native interface is in the private repository**
-`124spider-cmu-lab`, with its own roadmap and journal. Here stays what is done in the car.
+Reasons: design §6 (CAR-23). **The plans are in two private repositories**, each with its own roadmap and journal: the simulator in `124spider-cmu-lab`, the native system in
+`124spider-os`. Here stays what is done in the car.
 
-- [~] **#14** Survey the middleware and decide between reworking `/jci` and the native application (CAR-Q8). Surveyed: the UI
-      is a thin client and the middleware can stay. Missing: the decision, which waits for
-      `02` `#2` of the private repository.
+- [x] **#14** Survey the middleware and decide between reworking `/jci` and the native application (CAR-Q8). Decided: a system of our own, on mzd-kit (CAR-23).
 - [x] **#20** The private repository exists: `Byloth/124spider-cmu-lab`, cloned beside this one.
-- [x] **#27** Greenlight, mzd-kit and its simulator read in depth (`MAINTAINER-CAR.md`, design §6.4). They replace the whole
-      system, do not start on 56.00.530, and their simulator cannot run Mazda's UI: ours is still needed. We build on
-      Mazda's system (CAR-22).
+- [x] **#27** Greenlight, mzd-kit and its simulator read in depth (`MAINTAINER-CAR.md`, design §6.4). Their simulator cannot run Mazda's UI: ours is still needed.
 - [x] **#28** The catalogue of the unit: 9,268 elements explained, in the private repository (`catalogue/`). How far to trust it is in
       `MAINTAINER-CAR.md`, 2026-12-30.
 - [ ] ~~**#21** Design document of the simulator~~ — moved to the private repository, `TODOs/01-simulator.md`.
@@ -94,4 +90,4 @@ Order and reasons: design §6 (CAR-18). **The plan of the simulator and of the n
       what unit. `BoostPressure` never comes: the unit receives it in message `0x106` and drops it. Next, read that message where it
       leaves `vim_app`.
       It decides what §6.3 can show.
-- [ ] ~~**#24** A minimal Rust program on the unit~~ — moved there too, `TODOs/02-native-ui.md`.
+- [ ] ~~**#24** A minimal Rust program on the unit~~ — it is the first light of `124spider-os`, `TODOs/02-into-the-car.md`.

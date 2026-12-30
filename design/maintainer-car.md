@@ -123,34 +123,17 @@ the account is **`cmu`** (UID 0 = root on this unit — CAR-Q7 answered). Authen
 
 ## 6. The customization horizon
 
-**[Proposal]** Two directions, both served by the backup, neither decided (CAR-12): **rework the existing UI**, or **replace it
-with a native application** written in Rust, first identical to today's and only then redesigned.
-
-- **Rework.** The UI is in `/jci`, and the branding tool already edits it. Bounded, and reversible from the backup.
-- **Replace.** The middleware stays as it is: a new UI has to speak the three WebSocket protocols and draw 26 templates, not
-  reimplement audio, Bluetooth or CAN. What is hard is elsewhere: building Rust for glibc 2.11 and kernel 3.0, both older than
-  its supported minimum; matching every detail; and falling back to Opera when the new application fails, because a dead UI
-  resets the board. The reversing camera seems to be drawn outside Opera: to be verified before anything is replaced, since it
-  is a safety function.
+**[Decided]** **Mazda's system is replaced by one of our own** (CAR-23, §6.4), first identical to today's and only then redesigned. Reworking the existing UI, in `/jci`, stays possible for small
+corrections that are wanted before it is ready.
 
 **[Decided]** **The work is done on 56.00.530, for now** (CAR-14). The update to 70.00.100A comes later and rewrites `/jci`, so
 the tools take the folder of the UI as a parameter and assume no version.
 
-**[Decided]** **The simulator and any new UI live in a separate, private repository**, `124spider-cmu-lab` (CAR-15). They need
-Mazda's images and fonts, and logs that can hold personal data; this repository is public.
+**[Decided]** **The simulator and the new system live in private repositories**, `124spider-cmu-lab` and `124spider-os` (CAR-15). The first
+holds Mazda's images and fonts, and logs that can hold personal data; this repository is public.
 
 **[Decided]** **What was copied from this car's CMU may be executed on the PC** (CAR-16), in isolation and without a network.
 It covers the backup in `downloads/maintainer-car/` and nothing else in `downloads/`.
-
-**[Proposal]** **The order: measure, simulate, rework, then try native** (CAR-18).
-
-1. **Measure** on the car, and record the traffic in both directions.
-2. **Simulate.** The real UI in desktop Opera 12, against a server of ours that plays MMUI, AppSDK and DBAPI and simulates the
-   knob, the buttons and the car's data. The unit's saved logs already give the messages of more than a hundred starts.
-   Emulating the speed of the unit faithfully is not realistic, above all for the GPU: the simulator applies costs measured on
-   the car and marks the screens at risk, without promising a frame rate.
-3. **Rework** the current UI where the measurements say so, and try it on the car through `Navigate`, without touching `/jci`.
-4. **Try native**: a minimal Rust program on the unit, then dialogs and lists, then the rest.
 
 ### 6.1 The slow first minute
 
@@ -190,24 +173,18 @@ experts, a graph of the G forces for the track, a playful view that rewards savi
 - **Oil temperature is nowhere** in the unit: not among the values, not among the 553 signals. It would need an adapter on the
   diagnostic socket. A plugin for Fiat engines lists a *VVT oil temperature* there: to be verified on this car.
 
-### 6.4 On what a native UI would be built
+### 6.4 A system of its own, on mzd-kit
 
 | | On Mazda's system | On mzd-kit |
 | --- | --- | --- |
-| What we write | The screens. MMUI goes on deciding, and telephone, DAB, navigation and languages stay | The screens and everything behind them that its interface does not cover |
-| An identical UI first | Possible: same messages, same states | Not in practice: MMUI is gone |
+| What we write | The screens. Mazda's programs go on deciding | The screens and everything behind them that its interface does not cover |
 | Start | Mazda's, about 23 s | About 3 s, by its author's measure |
 | Building Rust | Hard: glibc 2.11, kernel 3.0 | Easy: current versions |
-| Risk | An application that can be removed | A second system beside the first, with new partitions |
-| Today, on this car | To be proven | Does not start on 56.00.530; never reported on a 124 |
+| The map | Stays | Is lost |
+| Today, on this car | To be proven | Needs one change to start on 56.00.530; never reported on a 124 |
 
-**[Decided]** **Mazda's system now, mzd-kit kept under watch** (CAR-22). The author asked for an identical UI first, and that needs
-MMUI. The drawing code is kept apart from what feeds it, so the same screens could move to mzd-kit later. It is looked at again
-when it is declared ready and has run on a 124, or when this car leaves 56.00.530. Its simulator cannot run Mazda's UI, so ours
-is still needed. The author's telephone is an Android, and Greenlight has dropped Android Auto. If its code is used, what we distribute with it takes its licence, GPL-3.0-or-later.
-
-**[Open]** **CAR-Q8 — is the native application worth building?** The structure allows it. The answer waits for a minimal Rust
-program that runs on the unit and draws through Wayland.
+**[Decided]** **A native system on mzd-kit, first a 1:1 replica of today's** (CAR-23). Its plan, its design and its journal are in a private repository of its own, `124spider-os`. Mazda's system stays inside, whole. Here
+remain the facts about the car, and what the author does on it.
 
 ## 7. Decisions
 
@@ -224,17 +201,15 @@ program that runs on the unit and draws through Wayland.
 | CAR-9 | Remote SSH is a separate, later module, the safe inverse of ID7 | §5 |
 | CAR-10 | Prefer an outbound tunnel over a listening service | §5 |
 | CAR-11 | Phase 2 cannot be finalized before Phase 1 | §5 |
-| CAR-12 | The backup serves both customization directions; neither is decided | §6 |
 | CAR-13 | SSH is key-only, the author's public key, no passwords, no root | §5 |
 | CAR-14 | The work is done on 56.00.530 for now; the tools assume no version | §6 |
-| CAR-15 | The simulator and any new UI live in the private repository `124spider-cmu-lab` | §6 |
+| CAR-15 | The simulator and the new system live in private repositories, `124spider-cmu-lab` and `124spider-os` | §6 |
 | CAR-16 | What was copied from this CMU may be executed on the PC, isolated | §6 |
 | CAR-17 | *Proposal:* SSH persistence through the factory boot hook | §5 |
-| CAR-18 | *Proposal:* measure, simulate, rework, then try native | §6 |
 | CAR-19 | *Proposal:* two tests before any correction of the slow start | §6.1 |
 | CAR-20 | A recorder stays in the car and saves everything, position included | §6.2 |
 | CAR-21 | *Proposal:* views for experts, G forces, saving fuel as a game | §6.3 |
-| CAR-22 | A native UI on Mazda's system first, mzd-kit kept under watch | §6.4 |
+| CAR-23 | A native system on mzd-kit, in a repository of its own | §6.4 |
 
 ## 8. Open questions
 
@@ -245,8 +220,8 @@ program that runs on the unit and draws through Wayland.
 - **CAR-Q5** Garage-only versus from-anywhere SSH.
 - **CAR-Q6** The remote transport: reverse tunnel, mesh VPN, or AP.
 - **CAR-Q7** The SSH account and key management.
-- **CAR-Q8** Whether the native application is worth building.
+- ~~CAR-Q8~~ Whether the native application is worth building: yes, as a system of its own (CAR-23).
 - **CAR-Q9** Why the music buffer drains during the first minute: CPU, contacts or radio.
 - **CAR-Q10** Whether `tools/car/` moves to the private repository.
-- ~~CAR-Q12~~ On what the native UI is built: Mazda's system (CAR-22).
-- **CAR-Q11** Whether to buy a used CMU for the bench: real performance, and a unit that can be broken.
+- ~~CAR-Q12~~ On what the native UI is built: mzd-kit (CAR-23).
+- **CAR-Q11** Whether to buy a used CMU for the bench. Not needed to begin, needed before anything is installed in the car (`124spider-os`, safety).

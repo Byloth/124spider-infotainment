@@ -388,3 +388,12 @@ Seven photos of the hub and its box (`downloads/maintainer-car/hub-photos-2026-1
   ❓ It could be inside.
 - ❓ **So wired use is unknown, and not promised.** One owner's table has a close relative, P3B, with wireless Android Auto and
   *no wired* Android Auto [E-45]. The earlier note "both wireless and wired mode" was the seller's claim, not the label's.
+
+### 2026-12-30 — the jump into another Linux, checked on this car's kernel
+
+Read from the backup on the PC, nothing run. It completes the entry *Greenlight and mzd-kit, read in depth*.
+
+- mzd-kit leaves Mazda's Linux through nine functions of its kernel, at fixed addresses. **On 56.00.530 eight are at the addresses it expects**; only `printk`, which writes messages, is elsewhere (`0x80352d40`). Three were
+  confirmed by the kernel's own table of names, five by reading their instructions.
+- So the crash foreseen in that entry has one cause, and it can be corrected. ⚠️ That the rest works on this car is not known.
+- **Two cores is what the hardware has.** mzd-kit's author says the same of theirs: a four-core chip with two turned off by fuses.
