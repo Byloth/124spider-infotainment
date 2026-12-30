@@ -80,3 +80,32 @@ for errors.
 
 **On the PC afterwards:** the images are raw `.img` (loop-mountable directly, no decompression); `files.tar` opens as-is.
 Verify `MD5SUMS.txt`; then I re-hash everything with SHA-256 and record the manifest in `MAINTAINER-CAR.md`.
+
+## Step 3 — the recorder (`recorder/`)
+
+Records what the unit does from the first seconds of every start: load, all the logs, the car's data, the position. It stays
+in the car, in the factory's own boot hook, and works only while its stick is in. Design: `design/maintainer-car.md` §6.2.
+
+| File | Runs on | What it is |
+| --- | --- | --- |
+| `install.sh` | the car, once | Copies the other two into `data_persist`. Deployed as `tweaks.sh` |
+| `hook.sh` | the car | Installed as `/data_persist/dev/bin/autorun`; starts the recorder |
+| `recorder.sh` | the car | The recorder. Its header holds the rules it keeps |
+| `read.mjs` | the PC | Decrypts the recordings and makes tables of them |
+
+**Install it**, parked, with the engine off:
+
+1. Copy the **contents** of `downloads/maintainer-car/recorder-stick/` to the root of an empty FAT32 stick.
+2. Start as for the probe, and wait for **"INSTALLED"**. If it says **"NOT INSTALLED"**, the reason follows and nothing changed.
+3. Turn the car off and leave the stick in. The installer has already put its package out of the way.
+
+**The first start is a trial**: nothing is recorded, and `CAR-RECORDER/NOTES.txt` gets one line that says the hook works. From
+the second start there is one `S<number>.rec` for each.
+
+**Read it:** copy `CAR-RECORDER` into `downloads/maintainer-car/` and run `node tools/car/recorder/read.mjs <folder>`. The
+private key is in `downloads/maintainer-car/recorder-key/`: without it the recordings cannot be read, so keep a copy.
+
+**Remove it:** create an empty file named `UNINSTALL` in the stick's `CAR-RECORDER` folder and start the car.
+
+**It turns itself off** after three starts in a row that end abruptly within two minutes, and says so in `NOTES.txt`. Three
+very short starts can do that too: install it again.
