@@ -19,7 +19,7 @@ Rules:
 | item | value | status |
 |---|---|---|
 | Model | Abarth 124 Spider, EU | known |
-| CMU firmware version at start | — | **not yet read** |
+| CMU firmware version at start | **56.00.530 EU N** | read 2026-12-29 [MC] |
 | Retrofit kit fitted | no | — |
 | Upgrade attempted | no | — |
 
@@ -75,7 +75,31 @@ Rules:
 
 ## 3. Observations and tests
 
-*(none yet)*
+### 2026-12-29 — the car task is opened: backup first, then SSH
+
+- The site being finished, this becomes an active area: `TODOs/14-maintainer-car.md`, designed in
+  `design/maintainer-car.md`. The decision and the reasons are in `NOTES/14-maintainer-car.md`.
+- **Plan agreed:** (1) a complete *software* backup of the CMU — `tar` of `/jci`, `/mnt/data_persist`, `/etc` and the app
+  trees, plus `dd` block images — obtained through a root shell from the **mp3 method**, with the serial console as the
+  fallback; verified and stored off the car, hashes in this file. (2) The hardware SPI-NOR dump (the real anti-brick image)
+  is kept for later, for whenever the dashboard is open. (3) Then persistent SSH (Phase 2), **key-only with the maintainer's
+  own public key**, no passwords, no root — done the safe way, the opposite of ID7, and designed only after the backup shows
+  what the Wi-Fi and the stock `sshd` do on this car.
+- **Stated plainly to the maintainer:** a file backup restores writable files over a root shell while the unit still boots;
+  it is not a one-click undo, not a version rollback, and the `dd` images are a reference, not a turnkey restore.
+### 2026-12-29 — version read, and USB input works on the original hub
+
+- **Version: `56.00.530 EU N`** (Settings → System → About → Version information). Iteration D, the Abarth EU build. It is
+  **below the side-load boundary** (USB tweaking was removed only *after* 59.00.449 / Fiat 59.00.524 `[B-01]`), so the car can
+  still run a script from a USB stick directly — no mp3 method, no serial, no dashboard.
+- **A USB keyboard and a USB mouse both work** on the **original** hub, in the normal menus. One data point `[MC]` for the
+  site's open question #7 (does the original hub enumerate USB input): here, yes — though that is HID in the UI, not proof the
+  mp3-method terminal reads it. For this car it is moot: the backup uses the USB autorun, not the mp3 method.
+- **Consequence for the plan (supersedes the mp3 choice, which assumed 59.x):** access is the **signed `cmu_dataretrieval.up`
+  autorun** — `dataRetrieval_config.txt` carries `CMD_LINE=sh /mnt/sd*/tweaks.sh`, so a `tweaks.sh` of ours runs as root, once,
+  copying nothing to the car. First a read-only **probe** (`tools/car/probe.sh`) to measure the unit, then the real backup
+  designed on its output.
+- **Nothing done on the car yet.** Next hands-on step: run the probe.
 
 ## 4. Open items for this car
 
@@ -84,3 +108,132 @@ Rules:
   Microchip USB84604.
 - First test: wired CarPlay **and** Android Auto, before any firmware change, on the stock firmware — establishes
   a baseline for the vendor claim.
+
+### 2026-12-29 — probe ran: the CMU measured (read-only)
+
+The signed `cmu_dataretrieval.up` autorun ran `tweaks.sh` as root — **the USB front door works on this car** (the first try
+failed only because the stick was trimmed to three files; the full package, with the 1-byte `jci-autoupdate` marker, triggers
+it). Output in `downloads/maintainer-car/probe-stick/CAR-PROBE/` (git-ignored). Key facts `[MC]`:
+
+- **`MAZ_CMU-150_56.00.530` patch D, flavor `cmu150_J12F_A_EU`.** i.MX6 Quad, Linux 3.0.35 armv7l, 772 MB RAM, busybox 1.19.2.
+- **Storage.** SPI-NOR ~8 MB as `/dev/mtdblock0..8` (0 bootstrap, 1 boot-select, 2/3 ibc1/ibc2, 4 nv-config, 5 config,
+  6 jci-boot-diag, **7 fail-safe 7 MB**, 8 update). OS on `/dev/ffx01` ~931 MB (relfs; p1 = `/` ro). `data_persist` =
+  `/dev/mmcblk0p2` ~586 MB. internal resources (TTS voices, UI assets, Gracenote — **not** the nav maps, which are on the SD card) = `/dev/mmcblk0p1` ~3.25 GB (ro). `/jci` 264 MB, `/etc` <1 MB.
+- **Target filesystems: vfat/msdos/squashfs/relfs only — no ext/exfat/ntfs.** So a backup target is FAT32, 4 GiB per-file cap
+  (handled with gzip + split). Whole backup ≈ 2.7 GB compressed; an 8 GB FAT32 stick is enough.
+- **The fail-safe and all flash partitions are readable from software** (`/dev/mtdblock*`): the anti-brick images can be
+  captured now, no CH341A needed to read them (CAR-8 — a programmer is still needed to *write* them to a dead unit).
+- **Tools present:** tar, dd, gzip, nanddump, flash_erase, split, md5sum, openssl, scp, **sshd**. Missing: sha256sum (use md5
+  on-car + sha256 on the PC), rsync.
+- **Network / SSH — bears on Phase 2.** `wlan0 = <home LAN address>` on the home LAN (TI WL12xx Wi-Fi). **sshd (stock Mazda) is
+  already listening on `0.0.0.0:36000`.** So Phase 2 installs no server: it adds the maintainer's public key and hardens the
+  config. Auth is settled (key-only, his key — CAR-13).
+
+Next: run `tools/car/backup.sh` (staged ready at `downloads/maintainer-car/backup-stick/`).
+
+### 2026-12-30 — backup done, verified, stored; SSH facts for Phase 2
+
+- **Backup complete and verified** (fast no-compression version). In `downloads/maintainer-car/backup-2026-12-30/`
+  (git-ignored), 1.8 GB: all 9 MTD partitions incl. `nor-mtd7` = the 7 MB **fail-safe**; `ffx00`/`ffx01-os` (the OS, 909 MB);
+  `data_persist` (572 MB); the eMMC boot areas; and `files.tar` (272 MB = `/jci` + `/etc` + `/mnt/data_persist`, 6238 files =
+  **the whole UI**). `backup-log.txt` clean. **All 15 MD5 re-checked on the PC: match.** SHA-256 recorded in
+  `SHA256SUMS-2026-12-30.txt`. The internal-resources partition (TTS/UI assets, not nav maps) was skipped — 4 GB stick.
+- **Phase 2 facts, from the backup's `/etc`:**
+  - `/etc/passwd` is a symlink to `/config-mfg/passwd` (read-only squashfs). The UID-0 account is **`cmu`** (home `/root`,
+    shell `/bin/sh`); `sshd` runs as `cmu`. **Login as `cmu` = root.** (CAR-Q7 answered: the key goes on `cmu`.)
+  - Stock `sshd` on `0.0.0.0:36000`: `PubkeyAuthentication yes`, `PasswordAuthentication no`, but
+    `AuthorizedKeysFile /config-mfg/authorized_keys` — a read-only squashfs holding only **Mazda's factory RSA key**. We
+    cannot add a key there. (A backup copy of it is at `jci/integration/config-mfg-bak/authorized_keys`.) The factory sshd on
+    :36000 is a pre-existing Mazda exposure; we leave it alone (needs their private key).
+  - **Phase 2 design (CAR-9/CAR-13):** start **our own sshd** reading `AuthorizedKeysFile` from a writable file in
+    `data_persist` holding the maintainer's key; login `cmu`, key-only, no passwords. Written as `tools/car/ssh-enable.sh`,
+    **non-persistent first** (writes only to data_persist, no rootfs edit, no boot hook, cleared by reboot) — to prove the
+    connection before adding persistence. Staged at `downloads/maintainer-car/ssh-stick/` (the key file is git-ignored).
+- **Network:** the CMU was on home Wi-Fi and is now on the phone hotspot. For SSH *sessions* use home
+  Wi-Fi (hotspots usually isolate clients and NAT the car); enabling the key via USB does not depend on the network.
+
+### 2026-12-30 — SSH: sshd starts, but the CMU firewall blocks port 22
+
+- Phase 2a ran. First fix: the config used `PermitRootLogin prohibit-password` (OpenSSH 7+), which this older sshd
+  rejected → "sshd did not start". Changed to `PermitRootLogin yes` (still key-only: `PasswordAuthentication no`). sshd then
+  started, dialog "SSH READY".
+- Connection to `cmu@<ip>:22` **hung** (TCP SYN unanswered). Cause confirmed from ID7's `jci-fw.sh`: the CMU firewall is
+  **policy INPUT DROP**, and stock opens **only port 36000** (the factory diagnostic sshd). Port 22 is dropped. So Phase 2
+  must open its port in iptables. `ssh-enable.sh` now does `iptables -I INPUT -p tcp --dport 22 -j ACCEPT` and logs
+  `iptables -L` to `SSH-RESULT.txt`. (Runtime only; the stock firewall is restored on reboot — ID7 re-opened it twice at
+  boot because the CMU re-applies the firewall ~100 s after boot. Persistence, Phase 2b, must account for this.)
+- Network confirmed reachable device-to-device on the phone hotspot: `arp -a` resolved the car's MAC to
+  its address there, so the hotspot is NOT isolating — the only blocker was the firewall.
+
+### 2026-12-30 — SSH working end-to-end; UI pulled live
+
+Phase 2a succeeded. The full working recipe on this car:
+- **Enable (per session):** run the `ssh-stick` (signed autorun → our `tweaks.sh` = `ssh-enable.sh`). It writes the key +
+  sshd_config to `data_persist/ssh`, starts **our sshd on :22** (HostKey = the unit's **ECDSA** key; `PermitRootLogin yes`
+  but key-only since passwords are off), and opens **:22 in the firewall** (`iptables -I INPUT`). Non-persistent: a reboot
+  restores the stock firewall and drops our sshd.
+- **Connect:** `ssh -i ~/.ssh/id_ecdsa_cmu cmu@<ip> -p 22` (login `cmu` = UID 0 = root).
+- **Why the key had to change:** the unit runs **OpenSSH 5.9 (2011)** — predates ed25519 (6.5) and offers an `ssh-rsa`
+  host key that modern clients reject. Fix: ECDSA user key + our sshd offers its ECDSA host key.
+- **Verified:** `ssh … "tar -C / -cf - jci" | pv > jci-live.tar` pulled the whole UI (5964 files, 254 MB), tar intact.
+- Over the phone hotspot; the hotspot did not isolate.
+
+Phase 1 (backup) + Phase 2a (on-demand key-only SSH) are done. Open: Phase 2b (persistence across reboots — must re-open
+the firewall and restart our sshd after boot, since the CMU re-applies its firewall ~100 s after boot) and, if wanted,
+from-anywhere access (reverse tunnel / Tailscale).
+
+### 2026-12-30 — the backup read on the PC: what the UI is made of
+
+Static reading of `files.tar`, `ffx01-os.img` and the probe output; nothing was executed, nothing was done on the car.
+
+- **Two cores, not four.** The kernel names the board "i.MX 6Quad" but brings up **2 processors**. This corrects the
+  2026-12-29 entry above. The GPU is a Vivante with OpenGL ES 2, below a Wayland compositor with the IVI shell.
+- **The browser is the Opera Devices SDK 5420, Presto 2.12.362**, the engine family of desktop Opera 12. The UI's own code
+  says it was developed on desktop Opera 12.10 or later.
+- **The UI is a thin client.** It talks JSON over three local WebSockets: `2700` (MMUI, which decides the screens), `2800`
+  (AppSDK), `2766` (DBAPI). MMUI sends six kinds of message: `transition`, `ctxtChg`, `focusStack`, `msg`, `alert`, `noGoBack`.
+- **Its size:** 37 apps, 448 screens, 26 templates; dialogs and lists alone are 360 of the 448.
+- **Two factory hooks on writable partitions.** `start_normal_mode.sh` runs `/data_persist/dev/bin/autorun` if it exists: the
+  file carries the date of the build (2016-04-27), so the call is the factory's, and `dev/bin`, `dev/lib`, `dev/sbin` exist,
+  empty. `index.html` loads `/data/integration/developer_mode_GuiConfig.js` if it exists. ⚠️ Read in the code, not tried.
+- **Opera can be sent to another page** over D-Bus (`com.jci.opera_IHU_PRIMARY`, method `Navigate`). ⚠️ Not tried.
+- **Supervision** (`/jci/sm/sm.conf`): 103 services, **67 of which reset the board if they die**, Opera included. 88 are pinned
+  to core 0 and 15 to core 1, where Opera runs with the navigation.
+- **For native code:** glibc 2.11.1, kernel 3.0.35, soft-float ABI (`/lib/ld-linux.so.3`), GCC 4.5 era.
+- **Suspects for a slow UI, from the code and not measured:** screen slides animate `left` instead of a transform; every
+  `info` log line builds a stack trace (1,178 calls in the code); scripts are not minified and load the first time an app
+  opens; the cache of decoded images is 8 MB, and one full-screen background takes 1.5.
+
+### 2026-12-30 — why the first minute is slow
+
+**The maintainer's description.** At start the UI responds badly. Bluetooth reconnects, the telephone first, then the audio,
+and the music starts. At about the same time the contacts synchronise in the background: the music skips, sometimes slows
+down and changes pitch slightly. When all of it is over, the UI and the music work properly.
+
+**Evidence.** 114 log archives that the unit saved by itself (`data_persist/log/saved_logs`), each covering roughly the last
+minute before a fault, plus the error log of the last 198 starts. The clock starts from zero at power-on, so the times are
+seconds from the start. ⚠️ The archives exist only for starts in which something failed; the part before the fault is taken
+as typical. Medians:
+
+| Seconds | What happens |
+| --- | --- |
+| ~23 | The UI is up |
+| 25–55 | 40 of the 79 services with a recorded time become ready, 37 of them on core 0 |
+| ~45–50 | Bluetooth music starts, handled by `bds`, on core 0 |
+| from ~57 | Call history and contacts are downloaded |
+
+- The unit writes about **220 log lines a second** in that window. One `top` saved during a fault shows a load of 5.21 on two
+  cores, with a third of the CPU idle.
+- **The change of pitch is designed.** `bds` has an adaptive resampler (`enable_asrc` in `/jci/bds/BdsAudioBufferConfig.xml`):
+  with less than about 0.7 s of music buffered it plays slower until the buffer refills. The log line `buffer duration below
+  LWM` appears in 77 of the 105 archives that end within 200 s. Many are simply the start of playback; 29 fall between 55 and
+  60 s.
+- ❓ **Why the buffer drains is not known.** Three candidates: core 0 is overloaded; contacts and music share one Bluetooth
+  link; Wi-Fi and Bluetooth share one radio chip. Tasks `14 #17` and `#18` tell them apart.
+- **An occasional fault, not the daily cause.** In 82 of the 114 archives the service `jciaudiosettings` stops answering at
+  about 45 s, as the music takes the audio, and is killed about ten seconds later; the service manager then collects reports
+  and compresses the logs, in the middle of the busy window. It is absent from the last 198 starts.
+- The average hides all this: over the first 11 minutes the CPU was about 12% busy.
+
+**The same archives record the UI's traffic:** 68,239 whole messages from MMUI to the UI (`GUIIFM_SendDataToGUI`), 1,209 cut by
+the logger's limit of 1,024 bytes, none in the other direction. They can hold personal data and are never committed.
