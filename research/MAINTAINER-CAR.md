@@ -269,3 +269,31 @@ The entry above says that turbo pressure is not among the car's data. That is tr
 - ❓ **It may still not be a pressure.** Some warnings are numbers too (`OilPressureWarning` only takes 0 and 1), nothing in the
   UI shows it, and none of the saved logs mentions it.
 - **Oil temperature is in neither place.** For the oil there are only the low pressure warning, the level and the change interval.
+
+### 2026-12-30 — what others have built for this unit
+
+Read as text, nothing installed or run. All of it is made for Mazda's **74.00.324** family, not for 56.00.530, and nobody reports
+trying it on a 124: ⚠️ every line is the claim of its author about another car.
+
+| Project | What it does | What it gives us |
+| --- | --- | --- |
+| [Miatafy Meters](https://miatafy.com/meters/), commercial | Gauges on the factory screen, **boost and manifold pressure** included; an estimated oil temperature through an OBD adapter | The turbo pressure can reach the screen on an MX-5 ND. The source of the value is not published |
+| [mazda-cmu-tune](https://github.com/junoh-moon/mazda-cmu-tune), MIT | Turns off 14 services, profiles the start, gauges | Scales, rates and the paths of the values; a worked example for `#19` |
+| [MiatOff](https://github.com/CeyssensHelder/MiatOff), GPL-3.0 | Gauges, lap timer, fewer services | Has a profile for the 124, untried. No boost |
+| [nd-gauges](https://github.com/gabrik/nd-gauges), GPL-3.0 | Gauges over the UI | Names and guessed scales of the signals |
+| [Greenlight](https://github.com/aeharding/greenlight) with [mzd-kit](https://github.com/aeharding/mzd-kit), GPL-3.0 | Replaces the whole system: new Linux, a UI in Rust at 60 frames a second, a simulator of the unit | The closest thing to our goal. Its author says it is not ready for public testing, and the 124 is not mentioned |
+
+- **The lock of the car's data is a real danger.** mazda-cmu-tune reports a unit that restarted by itself on the road; the suspect is
+  a `smdb-read` killed while it held the lock. MiatOff gives the same warning. The recorder uses neither.
+- **Listening to `com.jci.vbs.*` with `dbus-monitor` works on a real car**, at about 10 readings a second, which is also the most
+  the unit receives (MiatOff, mazda-cmu-tune).
+- **Turbo pressure has a second way in.** mazda-cmu-tune finds the intake manifold pressure in the network message `0x0FD`, passed
+  on to the unit, but has not found it among the signals or the stored values. ❓ If a 124 sends it only there, the recorder
+  does not see it.
+- **Oil temperature** is not on the network of the MX-5, according to the same project. For the 124, Ameridan's page on
+  [OBD-II](https://21stcenturyfiat124spider.wordpress.com/2016/11/18/obd2/) lists a *VVT Oil Temperature* among the values of
+  Torque's Fiat plugin. ⚠️ Read through a summary of the page, not word for word.
+- **Scales reported for the MX-5**, to be checked here: speed raw / 100 km/h; engine speed raw × 2; accelerator 0.1 % a step;
+  coolant raw − 40 °C; brake raw × 0.328 − 50 bar. The gear is always 0 on their manual car.
+- On the 124, a reader of Ameridan's blog proposed a turbo display in July 2017 and was told that the refresh was too slow. No
+  finished tweak of that kind was found for the 124.

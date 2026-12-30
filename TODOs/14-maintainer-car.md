@@ -79,6 +79,8 @@ Order and reasons: design §6 (CAR-18). Design first; the code lives in the priv
 - [~] **#14** Survey the middleware and decide between reworking `/jci` and the native application (CAR-Q8). Surveyed: the UI
       is a thin client and the middleware can stay. Missing: the decision, which waits for `#24`.
 - [x] **#20** The private repository exists, empty: `Byloth/124spider-cmu-lab`, cloned beside this one.
+- [ ] **#27** Read Greenlight, mzd-kit and its simulator in depth: what they replace, whether they can run on a 124, what we could
+      reuse and under which licence (CAR-Q12). Before `#21`, because the answer can change it.
 - [ ] **#21** Design document of the simulator: the engine, the server that plays the unit, the inputs, the costs measured on
       the car, how a backup is run in isolation (CAR-16).
 - [ ] **#22** Extract the messages of the saved starts from the backup and remove the personal data, for the simulator to
@@ -86,7 +88,8 @@ Order and reasons: design §6 (CAR-18). Design first; the code lives in the priv
 - [ ] **#23** Measure what the recorder does not see: frame rate, response times, and the messages from the UI to the unit.
       Through the UI's own hook, parked.
 - [ ] **#26** From the recordings, list which of the car's values and signals are real on a 124, how often they change and in
-      what unit. First of all `BoostPressure`: compare it with the accelerator and the engine speed.
+      what unit. First of all `BoostPressure`: compare it with the accelerator and the engine speed. If it is empty, look for
+      the manifold pressure in the raw messages of `vim_app` (`0x0FD` on the MX-5).
       It decides what §6.3 can show.
 - [ ] **#24** A minimal Rust program on the unit: first that it runs, then that it draws through Wayland. Parked, and beside
       Opera, never in its place.

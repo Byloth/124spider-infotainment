@@ -10,7 +10,8 @@ CMU is backed up and verified, SSH works on demand, and the UI has been read. Tw
 
 - **In the car:** install the recorder and drive normally for a few days (`14` `#25`), then the two tests of the slow first
   minute, contacts first, then Wi-Fi (`#17`, `#18`).
-- **On the PC:** the design of the simulator (`14` `#21`), to be discussed first. It will live in the private repository
+- **On the PC:** read Greenlight, a replacement in Rust that already exists (`14` `#27`), then the design of the simulator
+  (`#21`), to be discussed first. It will live in the private repository
   `124spider-cmu-lab`, still empty.
 
 What is still left on the site needs a person or a car, and none of it blocks `14`:

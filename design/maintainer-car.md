@@ -184,9 +184,10 @@ experts, a graph of the G forces for the track, a playful view that rewards savi
   longitudinal acceleration, yaw, coolant and intake air temperature, engine load, fuel, position.
 - ❓ **Turbo pressure, perhaps.** It is not among the stored values, but the engine's computer sends the unit a number named
   `BoostPressure`, which travels as a signal. Whether a 124 fills it, and whether it is a pressure or only a level, will be
-  known from the recordings.
-- **Oil temperature is nowhere** in the unit: not among the values, not among the 553 signals. It would need another source,
-  such as an adapter on the diagnostic socket, and whether this engine gives it there is to be verified.
+  known from the recordings. The pressure of the intake manifold may also arrive in a raw message that the unit does not turn
+  into a signal: an app for the MX-5 shows a boost value on this same screen.
+- **Oil temperature is nowhere** in the unit: not among the values, not among the 553 signals. It would need an adapter on the
+  diagnostic socket. A plugin for Fiat engines lists a *VVT oil temperature* there: to be verified on this car.
 
 **[Open]** **CAR-Q8 — is the native application worth building?** The structure allows it. The answer waits for a minimal Rust
 program that runs on the unit and draws through Wayland.
@@ -229,4 +230,6 @@ program that runs on the unit and draws through Wayland.
 - **CAR-Q8** Whether the native application is worth building.
 - **CAR-Q9** Why the music buffer drains during the first minute: CPU, contacts or radio.
 - **CAR-Q10** Whether `tools/car/` moves to the private repository.
+- **CAR-Q12** Whether to build our own native UI, or to build on Greenlight and mzd-kit, which replace the whole system in
+  Rust and already have a simulator. To be read in depth before the simulator is designed.
 - **CAR-Q11** Whether to buy a used CMU for the bench: real performance, and a unit that can be broken.
