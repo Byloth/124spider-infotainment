@@ -3,11 +3,17 @@
 Out of scope for now. Recorded here so it stops coming back in every planning conversation: each is a real decision, just
 not one for now.
 
-## The maintainer's own car
+## The maintainer's own car — started
 
-- [ ] A separate task, now possible because the site is finished. Read the exact version string, choose the route from the
-      guide, and treat it as the first real test: the results feed back into the pages, above all into the open questions.
-      What is known about the car is in `research/MAINTAINER-CAR.md`. No page is written for it.
+Now an active area: [`14-maintainer-car.md`](14-maintainer-car.md), with its design in
+[`design/maintainer-car.md`](../design/maintainer-car.md). A complete backup of the CMU first, then persistent SSH, then
+customization. What is known about the car stays in `research/MAINTAINER-CAR.md`; no page is written for it.
+
+## Benchmarks of our own on the CMU
+
+- [ ] Small benchmark applications written by us to run on the maintainer's car, of both kinds: **web**, inside the unit's
+      Opera, and **native**, as a Wayland client. Asked for by the author as something to weigh later, not now. Belongs to
+      the customization phase of [`14`](14-maintainer-car.md).
 
 ## Italian
 

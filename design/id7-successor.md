@@ -1,7 +1,9 @@
 # A security-first successor to ID7 for locked CMU firmware (74.x)
 
-> **Parked.** Not to be started before the site is finished and the task about the maintainer's car has begun
-> ([`TODOs/99-deferred.md`](../TODOs/99-deferred.md)). The six points of section 11 are to be settled before any code.
+> **Parked, with one live thread.** The tool as a whole waits; but its **hardened remote-access module** (§6.3) is now the
+> maintainer car's Phase 2 — persistent SSH, key-only — designed in [`maintainer-car.md`](maintainer-car.md) (CAR-9, CAR-13)
+> and to be settled there after the backup (`TODOs/14-maintainer-car.md` `#13`). The six points of section 11 are to be
+> settled before any code; open point #5 (remote access is a separate, later deliverable) is exactly that module.
 >
 > **Section 2.1 is out of date.** It describes ID7 as it was understood in August 2026. The corrected reading of the scripts is in
 > `research/PROCEDURE-DRAFT.md` §4b: no command injection into a signed tool, no second `sshd` started, no

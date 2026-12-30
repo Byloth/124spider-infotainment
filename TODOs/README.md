@@ -5,16 +5,21 @@ What is left to do, and in which order. The design documents (`design/`) say **w
 
 ## Where we are
 
-**The site is complete and online.** Every page is written, and the review of December 2026 ([`13`](13-review.md)) is
-carried out. What is left needs a person or a car:
+**The site is complete and online**, and the **maintainer's car** ([`14`](14-maintainer-car.md)) is now the active area: the
+CMU is backed up and verified, SSH works on demand, and the UI has been read. Two things come next:
+
+- **In the car:** the two tests of the slow first minute, contacts first, then Wi-Fi (`14` `#17`, `#18`).
+- **On the PC:** the design of the simulator (`14` `#21`), to be discussed first. It will live in the private repository
+  `124spider-cmu-lab`, still empty.
+
+What is still left on the site needs a person or a car, and none of it blocks `14`:
 
 1. **Try the pedal timer on two real phones**, one iPhone and one Android, on the live site: let the phone sleep for more
    than two minutes and compare with a watch ([`13b`](13b-review-tools.md) `#1`).
 2. **The author reviews the design documents** written from what exists (`design/`), and settles their open questions.
 3. **Someone who has not read the site follows the card for the car** and says where they had to guess (`12`).
 
-After that, what comes next is chosen from [`99-deferred.md`](99-deferred.md): the maintainer's own car, Italian, the ID7
-successor.
+The rest stays in [`99-deferred.md`](99-deferred.md): Italian, the ID7 successor, an offline copy, hosting the firmware.
 
 ## How to read it
 
@@ -43,4 +48,5 @@ successor.
 | [11](11-pages-reference.md) | Pages: reference | `[x]` | [content](../design/content.md) |
 | [12](12-verification.md) | Verification, before each edition | `[~]` | all |
 | [13](13-review.md) | Review and remediation, `13a` to `13f` | `[~]` | all |
+| [14](14-maintainer-car.md) | The maintainer's car: backup, SSH, slow start, UI | `[~]` | [maintainer-car](../design/maintainer-car.md) |
 | [99](99-deferred.md) | Deferred | — | [vision](../design/vision.md) |

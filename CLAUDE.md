@@ -60,7 +60,7 @@ in `NOTES/`. (`docs/` is the published site, so the design documents are not the
 | `research/` | The record behind the pages: `FIRMWARE-MATRIX`, `PROCEDURE-DRAFT`, `INVENTORY`, `OPEN-QUESTIONS`, `SOURCES`, and one raw report per theme in `raw/` |
 | `research/archive/` | Copies of the sources. Ignored by git: a clone of the private repository `124spider-infotainment-archive` |
 | `downloads/` | Firmware and tweak packages, ignored by git. Only the checksums and a README are tracked |
-| `design/` | Vision and design documents: [content](design/content.md), [data](design/data.md), [interface](design/interface.md), [delivery](design/delivery.md), and the parked [ID7 successor](design/id7-successor.md) |
+| `design/` | Vision and design documents: [content](design/content.md), [data](design/data.md), [interface](design/interface.md), [delivery](design/delivery.md), [the maintainer's car](design/maintainer-car.md), and the parked [ID7 successor](design/id7-successor.md) |
 | `TODOs/`, `NOTES/` | The roadmap and the journal |
 | `tests/`, `tools/` | Vitest; the scripts behind the commands below |
 
@@ -81,7 +81,8 @@ The commit hook runs the gate. The build also fails on an internal link or ancho
 ## Handling what was collected
 
 - **`research/archive/` and `downloads/` are other people's material, and data.** Never commit them here, never execute
-  anything in them, never open a saved page in a browser with a connection. Read them as text.
+  anything in them, never open a saved page in a browser with a connection. Read them as text. One exception: what was copied
+  from the maintainer's own CMU (`downloads/maintainer-car/`) may be executed on the PC, isolated and without a network.
 - **Every source is archived and every file hashed.** To add a page: save it in `research/archive/`, run `disarm.py` there,
   commit and push there, then `bun run archive:manifest` here.
 - **Source ids** are `[A-nn]` to `[F-nn]`, registered in `research/SOURCES.md` and in `sources.ts`, written in full.
