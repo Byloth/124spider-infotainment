@@ -174,3 +174,12 @@ Pulled the whole `/jci` live over the hotspot (`jci-live.tar`, 5964 files, verif
 - **Now:** it also listens all the time to the car's own signals, `com.jci.vbs.*`, and to nothing else on the buses.
 - **Why:** the author asked again whether turbo pressure was really missing. `BoostPressure` exists, but only as a signal: the
   first version would have missed almost all of them.
+
+## 2026-12-30 — Build on Mazda's system, keep mzd-kit under watch (CAR-22, CAR-Q12, `#27`)
+
+- **Decided by:** the author, on a proposal, after Greenlight and mzd-kit had been read in depth.
+- **Why:** an identical UI comes first, and that needs MMUI, which mzd-kit removes with telephone, DAB and navigation. The
+  author's telephone is an Android, and Greenlight has dropped Android Auto. On 56.00.530 it would very likely crash the unit.
+- **Rejected for now:** building on mzd-kit. Its start in about 3 seconds and its current libraries remain the reasons to look
+  again, when it is declared ready and has run on a 124, or when this car leaves 56.00.530.
+- **Not done:** its simulator was not built or run. The permission check stopped it, and the choice did not depend on it.

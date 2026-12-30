@@ -189,6 +189,22 @@ experts, a graph of the G forces for the track, a playful view that rewards savi
 - **Oil temperature is nowhere** in the unit: not among the values, not among the 553 signals. It would need an adapter on the
   diagnostic socket. A plugin for Fiat engines lists a *VVT oil temperature* there: to be verified on this car.
 
+### 6.4 On what a native UI would be built
+
+| | On Mazda's system | On mzd-kit |
+| --- | --- | --- |
+| What we write | The screens. MMUI goes on deciding, and telephone, DAB, navigation and languages stay | The screens and everything behind them that its interface does not cover |
+| An identical UI first | Possible: same messages, same states | Not in practice: MMUI is gone |
+| Start | Mazda's, about 23 s | About 3 s, by its author's measure |
+| Building Rust | Hard: glibc 2.11, kernel 3.0 | Easy: current versions |
+| Risk | An application that can be removed | A second system beside the first, with new partitions |
+| Today, on this car | To be proven (`#24`) | Does not start on 56.00.530; never reported on a 124 |
+
+**[Decided]** **Mazda's system now, mzd-kit kept under watch** (CAR-22). The author asked for an identical UI first, and that needs
+MMUI. The drawing code is kept apart from what feeds it, so the same screens could move to mzd-kit later. It is looked at again
+when it is declared ready and has run on a 124, or when this car leaves 56.00.530. Its simulator cannot run Mazda's UI, so ours
+is still needed. The author's telephone is an Android, and Greenlight has dropped Android Auto. If its code is used, what we distribute with it takes its licence, GPL-3.0-or-later.
+
 **[Open]** **CAR-Q8 — is the native application worth building?** The structure allows it. The answer waits for a minimal Rust
 program that runs on the unit and draws through Wayland.
 
@@ -217,6 +233,7 @@ program that runs on the unit and draws through Wayland.
 | CAR-19 | *Proposal:* two tests before any correction of the slow start | §6.1 |
 | CAR-20 | A recorder stays in the car and saves everything, position included | §6.2 |
 | CAR-21 | *Proposal:* views for experts, G forces, saving fuel as a game | §6.3 |
+| CAR-22 | A native UI on Mazda's system first, mzd-kit kept under watch | §6.4 |
 
 ## 8. Open questions
 
@@ -230,6 +247,5 @@ program that runs on the unit and draws through Wayland.
 - **CAR-Q8** Whether the native application is worth building.
 - **CAR-Q9** Why the music buffer drains during the first minute: CPU, contacts or radio.
 - **CAR-Q10** Whether `tools/car/` moves to the private repository.
-- **CAR-Q12** Whether to build our own native UI, or to build on Greenlight and mzd-kit, which replace the whole system in
-  Rust and already have a simulator. To be read in depth before the simulator is designed.
+- ~~CAR-Q12~~ On what the native UI is built: Mazda's system (CAR-22).
 - **CAR-Q11** Whether to buy a used CMU for the bench: real performance, and a unit that can be broken.

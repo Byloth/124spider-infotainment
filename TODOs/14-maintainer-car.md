@@ -79,8 +79,9 @@ Order and reasons: design §6 (CAR-18). Design first; the code lives in the priv
 - [~] **#14** Survey the middleware and decide between reworking `/jci` and the native application (CAR-Q8). Surveyed: the UI
       is a thin client and the middleware can stay. Missing: the decision, which waits for `#24`.
 - [x] **#20** The private repository exists, empty: `Byloth/124spider-cmu-lab`, cloned beside this one.
-- [ ] **#27** Read Greenlight, mzd-kit and its simulator in depth: what they replace, whether they can run on a 124, what we could
-      reuse and under which licence (CAR-Q12). Before `#21`, because the answer can change it.
+- [x] **#27** Greenlight, mzd-kit and its simulator read in depth (`MAINTAINER-CAR.md`, design §6.4). They replace the whole
+      system, do not start on 56.00.530, and their simulator cannot run Mazda's UI: `#21` is still needed. We build on
+      Mazda's system (CAR-22).
 - [ ] **#21** Design document of the simulator: the engine, the server that plays the unit, the inputs, the costs measured on
       the car, how a backup is run in isolation (CAR-16).
 - [ ] **#22** Extract the messages of the saved starts from the backup and remove the personal data, for the simulator to

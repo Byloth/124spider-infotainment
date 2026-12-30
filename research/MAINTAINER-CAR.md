@@ -297,3 +297,39 @@ trying it on a 124: ⚠️ every line is the claim of its author about another c
   coolant raw − 40 °C; brake raw × 0.328 − 50 bar. The gear is always 0 on their manual car.
 - On the 124, a reader of Ameridan's blog proposed a turbo display in July 2017 and was told that the refresh was too slow. No
   finished tweak of that kind was found for the 124.
+
+### 2026-12-30 — Greenlight and mzd-kit, read in depth
+
+Read at commits `5e737fe` (Greenlight) and `3839c09` (mzd-kit). **Read only: nothing was built or run.** ⚠️ Performance and
+safety figures are the author's, on their own unit.
+
+**What it is.** mzd-kit replaces the whole system, not the UI: its own boot program, Linux 7, one service that talks to the car, and a
+documented interface on which anyone can write an interface in any language. Greenlight is the one its author writes, in Rust.
+
+**State.** Begun on 5 December 2026, one author, about 450,000 lines of Rust, several releases a week, 1,579 marked tests. Both
+projects say they are not ready for public testing. Of 48 capabilities, 22 are marked as verified on a car, 6 on a bench, 17
+only in the simulator. The car is a 2016 Mazda3; a 2018 Mazda6 (EU, 70.00.367) ran it from a USB stick.
+
+**On this car's unit, checked on the backup:**
+
+| Check | Result |
+| --- | --- |
+| Boot chip, by SHA-256 (`mtd0`, `mtd2`, `mtd3`) | ✅ Identical to one they accept: IBS 1.68.10 / IBC 1.68.17, first seen on 70.00.367 EU |
+| Kernel | ❌ Not the one they expect. Three of the four addresses that could be checked match; `printk` is at `0x80352d40`, and they know only those of 70.00.367 and 74.00.324 |
+| Refusal of an unknown firmware | ❌ None found: the version is written to a log, then the address of 74 is used. **On 56.00.530 a trial would very likely crash the unit** |
+| The 124 | ❓ Not named anywhere |
+
+**What is promised:** a first image about 3 seconds after power-on, where Mazda's takes about 23; 60 frames a second; wireless
+CarPlay without the hub; the factory system kept beside it.
+
+**What was not found in it:** telephone calls and contacts without CarPlay, DAB, Mazda's navigation, any language but English.
+Android Auto was dropped. Turbo pressure is not decoded: the byte our firmware calls `BoostPressure` (message `0x0106`) is listed
+among those ignored.
+
+**What it touches.** *Try* boots from USB, but it first needs a small change to a start script of the factory system. *Install*
+shrinks a partition, adds two, and rewrites the first sector of the partition that starts Linux. The boot chip is never written.
+
+**Its simulator** (`mzd-vm`) imitates its own interface to the car, not Mazda's three WebSockets: it cannot run Mazda's UI.
+
+**Useful to us in any case:** `docs/VIP_SPI_MAP.md`, a map of 310 messages between the car and the unit; the measured limits of
+this GPU; the log of failed experiments. The licence is GPL-3.0-or-later, the libraries included.
