@@ -83,8 +83,9 @@ Verify `MD5SUMS.txt`; then I re-hash everything with SHA-256 and record the mani
 
 ## Step 3 — the recorder (`recorder/`)
 
-Records what the unit does from the first seconds of every start: load, all the logs, the car's data, the position. It stays
-in the car, in the factory's own boot hook, and works only while its stick is in. Design: `design/maintainer-car.md` §6.2.
+Records what the unit does: load, all the logs, the car's data, the position. It stays in the car, in the factory's own boot
+hook, and works only while its stick is in. With the ignition off the unit can stay on and only the USB sockets go off: the
+recorder then waits, and begins a new recording when the stick is back. Design: `design/maintainer-car.md` §6.2.
 
 | File | Runs on | What it is |
 | --- | --- | --- |
@@ -96,11 +97,15 @@ in the car, in the factory's own boot hook, and works only while its stick is in
 **Install it**, parked, with the engine off:
 
 1. Copy the **contents** of `downloads/maintainer-car/recorder-stick/` to the root of an empty FAT32 stick.
-2. Start as for the probe, and wait for **"INSTALLED"**. If it says **"NOT INSTALLED"**, the reason follows and nothing changed.
-3. Turn the car off and leave the stick in. The installer has already put its package out of the way.
+2. Start as for the probe, and wait for the message **"CAR RECORDER 3"**. If it says **"NOT INSTALLED"**, the reason follows and nothing changed.
+3. The message says **"RECORDING"**, and whether the automatic start has been seen to work. Leave the stick in.
 
-**The first start is a trial**: nothing is recorded, and `CAR-RECORDER/NOTES.txt` gets one line that says the hook works. From
-the second start there is one `S<number>.rec` for each.
+**It records from that moment.** The first start by the hook is a trial: it records nothing and writes one line in
+`CAR-RECORDER/NOTES.txt`. From the next one there is one `S<number>.rec` for each time the stick comes on. Once the hook is seen to work, the
+installer puts its package out of the way by itself; until then, taking the stick out and in starts the recorder.
+
+**If something is missing**, `CAR-RECORDER/CHECK.txt` holds what the installer found, and `hook.log` in the car's
+`/data_persist/car-recorder/` has a line for each start, also without a stick.
 
 **Read it:** copy `CAR-RECORDER` into `downloads/maintainer-car/` and run `node tools/car/recorder/read.mjs <folder>`. The
 private key is in `downloads/maintainer-car/recorder-key/`: without it the recordings cannot be read, so keep a copy.

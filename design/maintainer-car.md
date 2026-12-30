@@ -174,6 +174,8 @@ thing of ours that survives a restart.
   service waiting, and the board would reset. The shared memory is copied without it.
 - Recordings are encrypted for the author's PC: they hold calls, contacts and places, and the stick stays in the car.
 - The first start after the installation only proves the hook, and three abrupt starts in a row turn it off.
+- **An ignition is not always a start of the unit:** it can stay on while the USB sockets go off. The recorder waits for the
+  stick, and begins a new recording when it is back.
 
 ### 6.3 What a new UI could show
 
@@ -182,10 +184,9 @@ experts, a graph of the G forces for the track, a playful view that rewards savi
 
 - **In the unit's data, by name:** speed, engine speed, gear, accelerator, brake pressure, steering angle, lateral and
   longitudinal acceleration, yaw, coolant and intake air temperature, engine load, fuel, position.
-- ❓ **Turbo pressure, perhaps.** It is not among the stored values, but the engine's computer sends the unit a number named
-  `BoostPressure`, which travels as a signal. Whether a 124 fills it, and whether it is a pressure or only a level, will be
-  known from the recordings. The pressure of the intake manifold may also arrive in a raw message that the unit does not turn
-  into a signal: an app for the MX-5 shows a boost value on this same screen.
+- ❓ **Turbo pressure, perhaps, with work.** The engine's computer sends the unit a number named `BoostPressure` (message `0x106`),
+  but the unit drops it: in two recorded drives it never came as a signal. It has to be read where the message leaves
+  `vim_app` (`#26`). Its scale on a 124 is unknown.
 - **Oil temperature is nowhere** in the unit: not among the values, not among the 553 signals. It would need an adapter on the
   diagnostic socket. A plugin for Fiat engines lists a *VVT oil temperature* there: to be verified on this car.
 

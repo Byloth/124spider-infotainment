@@ -333,3 +333,31 @@ shrinks a partition, adds two, and rewrites the first sector of the partition th
 
 **Useful to us in any case:** `docs/VIP_SPI_MAP.md`, a map of 310 messages between the car and the unit; the measured limits of
 this GPU; the log of failed experiments. The licence is GPL-3.0-or-later, the libraries included.
+
+### 2026-12-30 — the recorder, first try on the car: installed, but nothing recorded
+
+- **Observed by the maintainer:** the installer said INSTALLED. Then five starts, with some time between them and the stick always in:
+  the stick's light never blinked, and `CAR-RECORDER` stayed empty, without even the note of the trial start.
+- **Explained by the next entry**, except the missing note of the trial start ❓.
+- **Known from the backup:** the factory script that calls the hook runs at every start. Sticks are mounted by the USB music service,
+  ready at about 32 s, not by Linux. The navigation card takes the name `sda1`, so the stick should be `sdb1`.
+
+### 2026-12-30 — the recorder, second try: two drives recorded, and the unit does not start at every ignition
+
+- **The factory hook works.** It started the first version of the recorder 7 s after the unit's own start.
+- **The unit does not restart at every ignition.** Between the maintainer's two ignitions its clock never stopped: the USB sockets lost
+  their power at 350.8 s and had it back at 545 s, with the unit on all the time. How long it stays on is not known ❓.
+- **So the first try is explained:** from the installation to the second try the unit had really started only twice. The first of
+  the two was the trial, which records nothing by design; the second is the one of this entry.
+- **The missing note** ❓: the maintainer confirms that the folder was empty after the first try. The trial ended between 120 and 180 s
+  after the start; without a stick it would have waited until 180 s. So it probably found the stick and could not write on it.
+  A stick mounted read-only after the USB power cut would explain it: not verified. It was not the navigation
+  service, which mounts only the unit's own card reader (`isExpectedNaviDevice`, `0424:4040`).
+- **Two recordings:** 335 s and 342 s, no damaged block, 7 to 10 % of one core. A stick put in is mounted about 9 s after the
+  kernel sees it.
+- **The turbo pressure is not on the buses.** `BoostPressure` never came in either drive, with the accelerator fully down several times.
+  Coming live, up to ten times a second: speed, engine speed, accelerator, steering angle, lateral and longitudinal
+  acceleration, fuel pulses. The coolant temperature comes too, more slowly (raw 95 when cold, 118 to 121 when warm).
+- **The busy start, measured once:** core 0 at 95 to 100 % from 19 s to about 104 s, core 1 at 6 to 30 % meanwhile; then about
+  40 % and 3 %. ⚠️ One start only, and from 58 s on the stick and its package were part of the load.
+- **The unit's dialog** shows at most 5 lines, separated by a literal `\n`, and cuts each at 63 letters (`jci-dialog`, `parse_lines`).

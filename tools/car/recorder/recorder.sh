@@ -2,9 +2,14 @@
 # ---------------------------------------------------------------------------------------------------
 # recorder.sh — records what the maintainer's CMU does, from the first seconds of every start.
 #
-# Started by hook.sh. It only READS the unit: /proc, the running log, the shared memory with the car's
-# data, the position service, the message buses. It writes to our stick, and a few bytes of state in its
-# own folder. It never touches the root filesystem and never shows anything on the screen.
+# Started by hook.sh at every start of the unit, or by install.sh from the stick (FROM=stick). It only READS the
+# unit: /proc, the running log, the shared memory with the car's data, the position service, the message buses.
+# It writes to our stick, and a few bytes of state in its own folder. It never touches the root filesystem and
+# never shows anything on the screen.
+#
+# THE UNIT DOES NOT START AT EVERY IGNITION. With the ignition off it can stay on, and only the USB sockets lose
+# their power. So a stick that goes away is a pause, not the end: this program waits for it, using no memory, and
+# begins a new recording when it is back.
 #
 # THE RULES IT KEEPS
 #   - No stick of ours, no recording: it looks for a folder named CAR-RECORDER, and never writes elsewhere.
@@ -12,11 +17,12 @@
 #     the services share. The factory's smdb-read takes it, and being stopped halfway would leave every
 #     service waiting and reset the board. So the memory is copied as it is, without the semaphore.
 #   - Lowest priority, no logging of its own, a fixed limit on the RAM it uses.
-#   - The first start after the installation records nothing: it only proves that the hook works.
+#   - The first start by the hook after the installation records nothing: it only proves that the hook works.
+#   - What it did is written in its own folder, in hook.log, also when there was no stick to write to.
 #   - Three starts in a row that end abruptly within two minutes, and it stays off until reinstalled.
 #
-# THE FILE: CAR-RECORDER/S<start>.rec on the stick, one for each start. Every ten seconds a block is
-# compressed, encrypted with a key of that start and appended, so a power cut loses the last block only.
+# THE FILE: CAR-RECORDER/S<number>.rec on the stick, one for each recording. Every ten seconds a block is
+# compressed, encrypted with a key of that recording and appended, so a power cut loses the last block only.
 # The key is in the file, readable only with the private key on the PC. read.mjs is the reader.
 #
 # Written for the unit's busybox 1.19.2. On this CPU starting a program costs more than what it reads, so the
@@ -35,9 +41,10 @@ HMI_BUS=unix:path=/tmp/dbus_hmi_socket
 # Seconds since power-on, unless said otherwise. The tests shorten them.
 : "${T_GOOD:=120}"       # a start that lasts this long is a good one
 : "${T_CALM:=180}"       # the busy part of the start is over: sample faster
-: "${T_STICK:=180}"      # no stick by now: give up
+: "${T_STICK:=180}"      # no stick by now: stop recording and wait for one
 : "${T_BUS:=240}"        # first look at the message buses
 : "${MAX_BAD:=3}"
+: "${FROM:=hook}"
 : "${MAX_QUEUE_KB:=12288}"
 : "${MIN_FREE_KB:=51200}"
 
@@ -53,22 +60,41 @@ get() { v=0; [ -f "$HOME_DIR/$1" ] && read -r v < "$HOME_DIR/$1"; case "$v" in '
 put() { echo "$2" > "$HOME_DIR/$1.new" && mv "$HOME_DIR/$1.new" "$HOME_DIR/$1" && fsync "$HOME_DIR/$1" 2>/dev/null; }
 
 get starts; start=$((v + 1)); put starts "$start"
+trace() { echo "$up start $start: $1" >> "$HOME_DIR/hook.log" && fsync "$HOME_DIR/hook.log" 2>/dev/null; }
+tail -n 60 "$HOME_DIR/hook.log" > "$RAM/hook.log" 2>/dev/null && cat "$RAM/hook.log" > "$HOME_DIR/hook.log"
+trace "recorder, from the $FROM"
 get bad; bad=$v
 
 # -- the stick ----------------------------------------------------------------------------------------
-stick=
+# The unit mounts a stick with errors=remount-ro, and cuts its power at every ignition off: a stick left with an error
+# would become read-only and stay silent. Ours is made writable again, and the attempt is written down.
+stick=; ro_told=
+make_writable()
+{
+    mount -o remount,rw "$dev" "$mp" 2>/dev/null && w=yes || w=no
+    [ "$ro_told" = "$w" ] || { ro_told=$w; trace "the stick was read-only; writable again: $w"; }
+}
 find_stick()
 {
     stick=
-    while read -r _ mp type opts _; do
+    while read -r dev mp type opts _; do
         case "$mp" in
-            /tmp/mnt/sd*|/mnt/sd*) [ "$type" = vfat ] && [ -d "$mp/CAR-RECORDER" ] && stick="$mp/CAR-RECORDER" && stick_mp="$mp" && return 0 ;;
+            */sd_nav*) ;;       # the navigation card: never touched
+            /tmp/mnt/sd*|/mnt/sd*) [ "$type" = vfat ] && [ -b "$dev" ] && [ -d "$mp/CAR-RECORDER" ] && {
+                stick="$mp/CAR-RECORDER"; stick_mp="$mp"
+                case ",$opts," in *,ro,*) make_writable ;; esac
+                return 0
+            } ;;
         esac
     done < /proc/mounts
     return 1
 }
 
-note() { echo "start $start, $sec s: $2" >> "$stick/$1" 2>/dev/null && fsync "$stick/$1" 2>/dev/null; }
+note()
+{
+    { echo "start $start, $sec s: $2" >> "$stick/$1"; } 2>/dev/null && fsync "$stick/$1" 2>/dev/null ||
+        trace "could not write on the stick: $2"
+}
 
 helpers=                 # programs of ours that run beside this one
 leave() { [ -z "$helpers" ] || kill $helpers 2>/dev/null; rm -rf "$RAM"; exit 0; }
@@ -84,6 +110,12 @@ uninstall()
     leave
 }
 
+no_stick()
+{
+    trace "no stick with a CAR-RECORDER folder until $sec s"
+    { cat /proc/partitions /proc/mounts; dmesg | grep -iE 'usb|sd[a-z]|fat' | tail -n 60; } > "$HOME_DIR/no-stick.txt" 2>/dev/null
+}
+
 # -- not allowed to record: say so on the stick, if there is one, and stop -----------------------------
 wait_stick()
 {
@@ -91,10 +123,12 @@ wait_stick()
         find_stick && return 0
         sleep 2; now
     done
+    no_stick
     return 1
 }
 
-if [ "$bad" -ge "$MAX_BAD" ]; then
+if [ "$bad" -ge "$MAX_BAD" ] && [ "$FROM" = hook ]; then
+    trace "off, after $bad abrupt starts"
     if wait_stick; then
         [ -e "$stick/UNINSTALL" ] && uninstall
         note NOTES.txt "OFF: $bad starts in a row ended abruptly. Install again to turn it on."
@@ -105,17 +139,17 @@ put bad $((bad + 1))
 ended_well=0
 good() { [ "$ended_well" = 1 ] || { ended_well=1; put bad 0; }; }
 
-if [ ! -f "$HOME_DIR/proven" ]; then
+if [ ! -f "$HOME_DIR/proven" ] && [ "$FROM" = hook ]; then
     trap 'good; leave' TERM INT HUP
     wait_stick && note NOTES.txt "the hook works: this start is a trial, recording begins with the next one"
     while [ "$sec" -lt "$T_GOOD" ]; do sleep 2; now; done
     put proven 1
+    trace "trial done"
     good
     leave
 fi
 
 # -- blocks: written in RAM, then compressed, encrypted and queued ------------------------------------
-seq=0
 KEY=
 B="$RAM/block"
 : > "$B"
@@ -152,19 +186,31 @@ drain()
     [ -n "$OUT" ] || OUT="S$(printf %05d "$start").rec"
     set -- "$RAM"/q.*
     [ -e "$1" ] || return 0
+    [ -n "$told" ] || { told=1; trace "recording on $stick/$OUT"; }
     cat "$@" >> "$stick/$OUT" 2>/dev/null || return 1
     fsync "$stick/$OUT" 2>/dev/null || return 1
     rm -f "$@"
 }
 
-# Recording is over but the start is not: wait until it counts as a good one, using no memory.
-leave_later()
+# The stick is gone, or never came: keep only the blocks it has not received, wait for it, and begin again.
+pause()
 {
-    [ -z "$helpers" ] || kill $helpers 2>/dev/null; helpers=
-    rm -rf "$RAM"/*
-    while [ "$sec" -lt "$T_GOOD" ]; do sleep 2; now; done
-    good
-    leave
+    trap 'good; leave' TERM INT HUP
+    if [ -n "$OUT" ]; then trace "paused: the stick is gone"; else no_stick; rm -f "$RAM"/q.*; fi
+    [ -z "$helpers$bus_pids" ] || kill $helpers $bus_pids 2>/dev/null
+    helpers=; bus_pids=; sig_open=0; exec 5<&-
+    rm -rf "$RAM"/sig "$RAM"/sig.pipe "$RAM"/bus.* "$RAM"/m[0-9]
+    : > "$B"
+    while :; do
+        sleep 5; now
+        [ "$ended_well" = 1 ] || [ "$sec" -lt "$T_GOOD" ] || good
+        find_stick || continue
+        [ -z "$OUT" ] || drain || continue
+        break
+    done
+    get starts; start=$((v + 1)); put starts "$start"
+    trace "the stick is back"
+    begin
 }
 
 finish()
@@ -313,12 +359,17 @@ stop_buses()
 }
 
 # -- the loop -----------------------------------------------------------------------------------------
-make_key || leave
+begin()
+{
+    OUT=; told=; seq=0; t=0; calm=0; bus_until=0; bus_pids=
+    next_bus=$T_BUS; [ "$sec" -lt "$T_BUS" ] || next_bus=$((sec + 60))
+    make_key || leave
+    { mark start; echo "start $start"; echo "bad $bad"; cat /proc/cmdline; grep JCI_SW /jci/version.ini; ls -la "$SHM"; } >> "$B" 2>/dev/null
+    trap finish TERM INT HUP
+}
 mkfifo "$RAM/clock" && exec 4<> "$RAM/clock" || leave       # nobody writes to it: reading it is a way to wait
-trap finish TERM INT HUP
-
-bds=none; opera=none; OUT=; bus_until=0; bus_pids=; next_bus=$T_BUS; t=0; calm=0
-{ mark start; echo "start $start"; echo "bad $bad"; cat /proc/cmdline; grep JCI_SW /jci/version.ini; ls -la "$SHM"; } >> "$B" 2>/dev/null
+bds=none; opera=none
+begin
 
 while :; do
     now
@@ -339,11 +390,11 @@ while :; do
     if [ $((t % 10)) -eq 9 ]; then
         close_block
         if ! drain; then
-            # Gone, full or read-only after a first success: stop. Not there yet: wait, within limits.
-            [ -z "$OUT" ] || leave_later
+            # Gone, full or read-only after a first success: pause. Not there yet: go on, within limits.
             set -- $(du -sk "$RAM")
-            if [ "$sec" -ge "$T_STICK" ] || [ "$1" -gt "$MAX_QUEUE_KB" ]; then
-                leave_later
+            if [ -n "$OUT" ] || [ "$sec" -ge "$T_STICK" ] || [ "$1" -gt "$MAX_QUEUE_KB" ]; then
+                pause
+                continue
             fi
         elif [ -e "$stick/UNINSTALL" ]; then uninstall
         fi

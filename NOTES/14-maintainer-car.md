@@ -183,3 +183,18 @@ Pulled the whole `/jci` live over the hotspot (`jci-live.tar`, 5964 files, verif
 - **Rejected for now:** building on mzd-kit. Its start in about 3 seconds and its current libraries remain the reasons to look
   again, when it is declared ready and has run on a 124, or when this car leaves 56.00.530.
 - **Not done:** its simulator was not built or run. The permission check stopped it, and the choice did not depend on it.
+
+## 2026-12-30 — The recorder must say what it did, also when it does nothing (CAR-20, `#25`)
+
+- **Was:** silent when it found no stick, so five empty starts on the car could not be explained.
+- **Now:** every start leaves a line in the car, the installer writes a report on the stick and starts the recorder at once, and the
+  signed package stays active until the hook has been seen to work.
+- **Also:** the navigation card is excluded by name, so nothing is ever written on it.
+
+## 2026-12-30 — An ignition is not a start of the unit (CAR-20, `#25`)
+
+- **Was:** one recording for each start; when the stick went away the recorder stopped, and only the boot hook could start it again.
+- **Now:** a stick that goes away is a pause. The recorder stays, uses no memory, and begins a new recording when the stick is back.
+- **Why:** the second try showed that the unit stays on between two ignitions, while the USB sockets go off. The hook does not run then.
+- **Also:** the dialog's messages are short lines, because the maintainer saw them cut. A stick found read-only is made writable
+  again, and what cannot be written on it is written in the car.
