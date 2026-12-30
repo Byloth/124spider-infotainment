@@ -206,3 +206,9 @@ Pulled the whole `/jci` live over the hotspot (`jci-live.tar`, 5964 files, verif
 - **A check that was not accepted:** one agent marked 101 entries as checked all at once, with no correction. They were checked again
   from the start, and 49 needed one. Since other agents had marked whole files after reading a part, 120 random entries were
   verified independently, and the result is published with the catalogue.
+
+## 2026-12-30 — The simulator and the native interface have their own plan (`#21`, `#22`, `#24`)
+
+- **Was:** their tasks were here, in phase 4.
+- **Now:** plan, design and journal are in the private repository. Here stay the tasks done in the car, `#23` and `#26` among them.
+- **Decided by:** the author, in session.

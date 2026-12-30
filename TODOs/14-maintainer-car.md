@@ -74,25 +74,24 @@ changes pitch, and when the UI starts to respond well.
 
 ## Phase 4 — the UI: simulator, rework, native (C3)
 
-Order and reasons: design §6 (CAR-18). Design first; the code lives in the private repository (CAR-15).
+Order and reasons: design §6 (CAR-18). **The plan of the simulator and of the native interface is in the private repository**
+`124spider-cmu-lab`, with its own roadmap and journal. Here stays what is done in the car.
 
 - [~] **#14** Survey the middleware and decide between reworking `/jci` and the native application (CAR-Q8). Surveyed: the UI
-      is a thin client and the middleware can stay. Missing: the decision, which waits for `#24`.
-- [x] **#20** The private repository exists, empty: `Byloth/124spider-cmu-lab`, cloned beside this one.
+      is a thin client and the middleware can stay. Missing: the decision, which waits for
+      `02` `#2` of the private repository.
+- [x] **#20** The private repository exists: `Byloth/124spider-cmu-lab`, cloned beside this one.
 - [x] **#27** Greenlight, mzd-kit and its simulator read in depth (`MAINTAINER-CAR.md`, design §6.4). They replace the whole
-      system, do not start on 56.00.530, and their simulator cannot run Mazda's UI: `#21` is still needed. We build on
+      system, do not start on 56.00.530, and their simulator cannot run Mazda's UI: ours is still needed. We build on
       Mazda's system (CAR-22).
 - [x] **#28** The catalogue of the unit: 9,268 elements explained, in the private repository (`catalogue/`). How far to trust it is in
       `MAINTAINER-CAR.md`, 2026-12-30.
-- [ ] **#21** Design document of the simulator: the engine, the server that plays the unit, the inputs, the costs measured on
-      the car, how a backup is run in isolation (CAR-16).
-- [ ] **#22** Extract the messages of the saved starts from the backup and remove the personal data, for the simulator to
-      replay.
+- [ ] ~~**#21** Design document of the simulator~~ — moved to the private repository, `TODOs/01-simulator.md`.
+- [ ] ~~**#22** The messages of the saved starts, without personal data~~ — moved there too.
 - [ ] **#23** Measure what the recorder does not see: frame rate, response times, and the messages from the UI to the unit.
       Through the UI's own hook, parked.
 - [ ] **#26** From the recordings, list which of the car's values and signals are real on a 124, how often they change and in
       what unit. `BoostPressure` never comes: the unit receives it in message `0x106` and drops it. Next, read that message where it
       leaves `vim_app`.
       It decides what §6.3 can show.
-- [ ] **#24** A minimal Rust program on the unit: first that it runs, then that it draws through Wayland. Parked, and beside
-      Opera, never in its place.
+- [ ] ~~**#24** A minimal Rust program on the unit~~ — moved there too, `TODOs/02-native-ui.md`.

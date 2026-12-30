@@ -199,7 +199,7 @@ experts, a graph of the G forces for the track, a playful view that rewards savi
 | Start | Mazda's, about 23 s | About 3 s, by its author's measure |
 | Building Rust | Hard: glibc 2.11, kernel 3.0 | Easy: current versions |
 | Risk | An application that can be removed | A second system beside the first, with new partitions |
-| Today, on this car | To be proven (`#24`) | Does not start on 56.00.530; never reported on a 124 |
+| Today, on this car | To be proven | Does not start on 56.00.530; never reported on a 124 |
 
 **[Decided]** **Mazda's system now, mzd-kit kept under watch** (CAR-22). The author asked for an identical UI first, and that needs
 MMUI. The drawing code is kept apart from what feeds it, so the same screens could move to mzd-kit later. It is looked at again
