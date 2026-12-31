@@ -397,3 +397,11 @@ Read from the backup on the PC, nothing run. It completes the entry *Greenlight 
   confirmed by the kernel's own table of names, five by reading their instructions.
 - So the crash foreseen in that entry has one cause, and it can be corrected. ⚠️ That the rest works on this car is not known.
 - **Two cores is what the hardware has.** mzd-kit's author says the same of theirs: a four-core chip with two turned off by fuses.
+
+### 2026-12-31 — the reset by hand works
+
+**Back, Nav and Mute held together for 10 to 15 seconds restart the unit.** Tried by the maintainer, with Mazda's system running. mzd-kit's
+guide gives it as Mazda's own reset, with 10 seconds.
+
+- ❓ Who does it is not known. mzd-kit calls it a reset of the hardware, good also with the screen stuck. In the programs of this car we
+  found three other secret combinations of buttons, and not this one.
