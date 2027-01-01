@@ -185,3 +185,24 @@ state of the pages are those of each date.
 - Dependabot alerts are on for this repository. `byloth.github.io` has a `robots.txt` that points at this site's map,
   because crawlers read that file only at the root of an address.
 - **Decided by:** the author, answering Q13.
+
+## 2027-01-01 — The firmware `.up` packages are opened
+
+- **Was:** the official `cmu150_*.up` firmware packages were treated as opaque. They are zip archives, but the
+  payload is encrypted and no source records the password, so they were left unopened and only their entry lists
+  (`unzip -l`) were read.
+- **Now:** the project decrypts and reads them. The zip payload uses the legacy *ZipCrypto* cipher, which is weak
+  and carries one fixed password shared by every Mazda `.up`; the content is recovered offline from known
+  plaintext (each entry is a `stored` gzip stream with a predictable header), with no Mazda key — the private key
+  is needed only to sign a package, never to read one. All eleven packages held are extracted under
+  `downloads/firmware/extracted/` (git-ignored).
+- **Why:** it is the same activity the project already does with the 56.x firmware read from the maintainer's own
+  backup — observe Mazda's behaviour to write an independent replacement — applied to the versions we do not run.
+  It lets the new system be designed against 70.x/74.x behaviour without flashing a newer Mazda build onto the one
+  CMU. The work is on firmware lawfully held, on the PC, offline; nothing of Mazda's is redistributed.
+- **The wall that stays:** no Mazda file is committed anywhere (the extracted trees are git-ignored), Mazda's
+  assets are never reused, and the recovered keys/password are not written into any tracked file.
+- **Decided by:** the author, reopening the earlier "leave the `.up` closed" stance explicitly.
+- **Learned:** the manifests read directly — build dates (`PackageID` = build Unix time), the per-step
+  `execute.ini` / `files.ini` indexes, and `passwdupdate/` confirmed as the step that rewrites `authorized_keys`
+  and `passwd` (the serial/SSH lockdown). Recorded in `research/FIRMWARE-MATRIX.md` and OPEN-QUESTIONS 10b.

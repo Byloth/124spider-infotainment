@@ -31,10 +31,18 @@ steps (`Execute` / `ImageUpdate` / `FileUpdate`). Notable sub-packages: `fail-sa
 `bootstrap/`, `linux1/` (main kernel), `rootfs1upd/`, `vip/` (CAN/LIN microcontroller), and **`passwdupdate/`** —
 "scripts to update the passwd file as well as authorized_keys", i.e. the mechanism that sets or removes the
 serial/SSH credentials. **Every `.up` has always been signed** — signing is not something 70.00.367 introduced (see
-the row below). [F-62] Checked against a file the project holds: `cmu150_EU_70.00.100A_failsafe.up` lists exactly
-`jci_subord_cert.pem`, `publisher_cert.pem`, `main_instructions.ini`, `versions.ini.gz` plus `bootstrap/`,
-`checksumoption/`, `fail-safe/`, `ibc2/`; its entries are flagged encrypted and the file ends in 256 bytes that
-are not part of the zip. The structure matches; the signature itself was not verified.
+the row below). [F-62] Checked against the files the project holds, the structure matches.
+
+**The project opens these packages and reads them** (NOTES 2027-01-01). The container is an ordinary zip whose
+payload entries use the legacy *ZipCrypto* stream cipher — weak, and protected by one fixed password shared by
+every Mazda `.up` — so the content is recovered offline from known plaintext (each entry is a `stored` gzip
+stream with a predictable header), needing **no Mazda key**: the private key is required only to *sign* a
+package, never to read one. All eleven firmware packages held are decrypted and extracted under
+`downloads/firmware/extracted/` (git-ignored; Mazda's content is never committed or redistributed, and the
+recovered keys are not written down). `main_instructions.ini` lists the steps and carries a `PackageID` equal to
+the build's Unix time; each step folder has an `execute.ini` / `binary.ini` / `files.ini` index that maps its
+`eNNNNNN.dat` / `fNNNNNN.dat` blobs to files and SPI-NOR offsets; `passwdupdate/` is confirmed as the step that
+rewrites `authorized_keys` and `passwd`. The 256-byte trailing signature is still not verified.
 
 ---
 
@@ -85,8 +93,11 @@ the only Fiat move was a NA 59.00.5xx update. There is therefore **no "back to s
 
 All five are `JCI_SW_FLAVOR = NA`, patch `A`. 59.00.546 is *Mazda's* 59, not a Fiat build, but it shows that the
 CarPlay/AA modules are simply absent from the 59 line — the structural reason the upgrade exists at all.
-⚠️ unverified beyond this single source; EU/ADR equivalents unknown (they could be read from `versions.ini.gz`
-inside the `.up` files held locally — see OPEN-QUESTIONS).
+⚠️ unverified beyond this single source. The EU/ADR and the remaining NA versions are now read from the
+extracted packages (the `.up` note above): `versions.ini` gives the DisplayVersion, `main_instructions.ini`'s
+`PackageID` the build's Unix time. Every 70.00.100 build — NA, EU, ADR — is `DisplayVersion 70.00.100`, built
+2018-07-02; the NA line: 59.00.502 (2017-05-09), 59.00.545 (2018-03-26), 70.00.021 (2018-06-29), 70.00.367
+(2020-04-21), 74.00.324 (2022-08-30).
 
 ## 2. Upgrade rules
 

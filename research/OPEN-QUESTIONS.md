@@ -90,10 +90,11 @@ tested on the car. Ordered by how much they block the project. Source ids → `S
 10a. ~~❓ **Serial pin polarity.**~~ → **ANSWERED.** Both sources agree. [F-51] names the pins from the adapter's side (RX to
     2S, TX to 2T) and says in the text that the CMU transmits on 2S; [F-62] names them from the CMU's side (2S = TX).
 
-10b. **Build dates / SWI part numbers** are known for five NA builds only [F-62] (FIRMWARE-MATRIX §1a).
-    The EU/ADR equivalents should be readable from `versions.ini.gz` inside the EU/ADR `.up` files held
-    locally (`downloads/firmware/EU`, `ADR`). `unzip -l` lists the entries fine (and confirms the [F-62] layout),
-    but they are encrypted — reading `versions.ini.gz` needs the zip password, which no source records.
+10b. ~~**Build dates / SWI part numbers** readable for five NA builds only.~~ → **ANSWERED** (2027-01-01). The
+    `.up` packages are opened (FIRMWARE-MATRIX, the `.up` note), so `versions.ini` and `main_instructions.ini`
+    are read for every package held. Build dates (`PackageID`, a Unix time): 59.00.502 2017-05-09, 59.00.545
+    2018-03-26, 70.00.021 2018-06-29, 70.00.100 (NA/EU/ADR) 2018-07-02, 70.00.367 2020-04-21, 74.00.324
+    2022-08-30. The SWI part numbers are not in those two files; where they live is still open.
 
 10c. ❓ **Which firmware do the wireless clone hubs need?** Ameridan: 74.00.200+ [E-03]; sellers and m3r users: "all
     versions support CMU from 70.xx" [E-45][E-48 says v70.00.21+]. Matters because 74.00.310+ closes the USB road back to v70 and needs the MazdaToFiat script edits;
