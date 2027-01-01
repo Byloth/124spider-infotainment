@@ -405,3 +405,16 @@ guide gives it as Mazda's own reset, with 10 seconds.
 
 - ❓ Who does it is not known. mzd-kit calls it a reset of the hardware, good also with the screen stuck. In the programs of this car we
   found three other secret combinations of buttons, and not this one.
+
+### 2027-01-01 — the board is of the older kind, and holds the Apple chip
+
+Read in the recordings of this car, beside the programs of 74.00.324.
+
+- **The GPS receiver is an `STA8088`** (`Read GPS FW version is: STA8088.005a`). Mazda's 74 tells two kinds of board apart, and this
+  receiver goes with the older one. So Mazda's own wireless CarPlay would not start here, not even on 74
+  (`FIRMWARE-MATRIX` §1).
+- **The Apple authentication chip is inside the unit, and not in the hub:** the kernel finds it at each start (`i2css`, bus 2, address
+  `0x10`, reset on GPIO 16).
+- `cprxd`, a free receiver of wireless CarPlay made by the author of Greenlight, looks for that chip at exactly those places. ⚠️ Nobody has
+  tried it on a 124.
+- **No hub is needed for CarPlay without a cable** in the native system.

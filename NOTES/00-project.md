@@ -206,3 +206,15 @@ state of the pages are those of each date.
 - **Learned:** the manifests read directly — build dates (`PackageID` = build Unix time), the per-step
   `execute.ini` / `files.ini` indexes, and `passwdupdate/` confirmed as the step that rewrites `authorized_keys`
   and `passwd` (the serial/SSH lockdown). Recorded in `research/FIRMWARE-MATRIX.md` and OPEN-QUESTIONS 10b.
+
+## 2027-01-01 — What 74 does with CarPlay, read under its pages
+
+- **Was:** written this same day from the pages alone: wireless CarPlay in 74 explained the warning about 74.00.331, because
+  it takes the one Wi-Fi radio that the tweaks change too; and Mazda had never made wireless Android Auto for this unit.
+- **Now:** the programs under the pages were read. Wireless CarPlay starts only on a newer board and with one hub. The
+  warning about 74.00.331 is unexplained again. The Android Auto service of 74 holds a session over Wi-Fi that nothing
+  was seen turning on. `FIRMWARE-MATRIX` §1 and §5 say so.
+- **Why it matters here:** nobody should flash 74 for wireless CarPlay on a unit of the older kind.
+- **Not changed yet:** the pages of the site say that Mazda never offered wireless CarPlay for this unit. It is true for the
+  older board. Whether to say more is to be discussed.
+- **Decided by:** the author, in session.

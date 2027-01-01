@@ -135,7 +135,8 @@ tested on the car. Ordered by how much they block the project. Source ids → `S
     (10e). Mazda's trim PDFs and the full-install videos went with it.
 13. **70.00.130 / 70.00.137 / 70.00.150** — no source we read says anything about their tweak status.
 14. **74.00.331** — barely documented; reportedly breaks wireless CarPlay if tweaked. Public release or
-    dealer-only?
+    dealer-only? (Mazda's wireless CarPlay starts only on the newer board: `FIRMWARE-MATRIX` §1. Which 124s have it,
+    if any, is not known.)
 15. **Hub revisions:** does the current genuine `TK78-66-9U0E` work with 70.00.100 on a 124? Catalogues say
     it supersedes 9U0C, but no 124 report exists.
 16. **Torque values** for the CMU and trim bolts — not in Mazda's cable sheet; would be in the ND workshop

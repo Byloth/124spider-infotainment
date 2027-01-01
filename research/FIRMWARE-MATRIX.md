@@ -103,12 +103,29 @@ extracted packages (the `.up` note above): `versions.ini` gives the DisplayVersi
 and NA 74.00.324; NOTES 2027-01-01). The CarPlay app (`apps/carplay/js/carplayApp.js`) grows about five-fold,
 349 → 1763 lines: 74 adds a whole **wireless-CarPlay** path — Bluetooth pairing keyed by MAC address, then the
 unit switches its own Wi-Fi onto CarPlay (`SwitchWiFiForCarPlay`, `EnableWiFi`) with Apple's WAC handshake and a
-60-second connect timer — *alongside* the wired USB flow, which stays the bulk (84 USB references). **Android
-Auto (`androidautoApp.js`) barely changes (421 → 525 lines) and has no wireless path at all:** Mazda never
-shipped wireless Android Auto on this generation. This is the likely mechanism behind the 74.00.331 warning in
-§1: wireless CarPlay commandeers the single Wi-Fi radio, and AIO tweaks that reconfigure Wi-Fi collide with it.
-Whether *this* unit's hardware can actually carry wireless CarPlay is a separate, lower-layer question this GUI
-reading does not answer.
+60-second connect timer — *alongside* the wired USB flow, which stays the bulk (84 USB references). The Android
+Auto page (`androidautoApp.js`) barely changes, 421 → 525 lines.
+
+**Mazda's wireless CarPlay works only on a newer board** (read in the root filesystem of NA 74.00.324, 2027-01-01).
+The start reads two contacts of the board (`/jci/scripts/get_board_type.sh`, GPIO 115 and 135; the comment says
+"For WCP, New Hadware"). On the older board the unit starts another list of services (`sm.conf` and not
+`sm_WCP.conf`), and its network service puts the access point off. On the newer one the Bluetooth service also
+wants one hub, which the code calls "Clarion MY15". The newer board has a u-blox GPS receiver, the older one an
+STA8088. The one 124 whose logs were read has the older board `[MC]`; ❓ whether any 124 left the factory with the
+newer one is not known. So on a unit of the older kind, flashing 74 does not bring wireless CarPlay. The driver and the
+firmware of the radio are the same for both kinds.
+
+The Android Auto service of 74 (`aap_service`) also holds a session over Wi-Fi, which 70 does not have; nothing in
+Mazda's own programs was seen turning it on.
+
+**The updater of 74 refuses older packages** (`svcjciupdates.so`, `updates_sys_srv_ValidateInstallable`): it takes
+73.30.000 to 73.99.999, 74.00.300 to 74.00.999, and 74.01.000 onwards, and packages of the
+types "Custom" and "Gracenote" without asking. ⚠️ This is probably the wall that owners met at 74.00.310 (§3): that build was not read. On the newer
+board the package must also say `CMUBoardType = 3`.
+
+**The warning about 74.00.331** (§1) stays unexplained ❓. One thing that would do it was found: the package that
+opens SSH copies its own `jci-fw.sh` over Mazda's, and that one has no rule for the ports of wireless CarPlay. It
+would do the same on 74.00.324, and it means nothing on the older board.
 
 ## 2. Upgrade rules
 
@@ -188,7 +205,7 @@ guidance must state both the classic rule and this nuance, with the confidence l
 | Personal settings, favourites, sound settings | ❌ (re-enter) | Record them first; any re-flash resets to factory |
 | Android Auto "Exit" icon still Mazda | ❌ | AA package is signed; "hasn't been figured out" |
 | Touchscreen inside official Android Auto | ❌ | Disabled by Mazda design (CarPlay touch works when stationary) |
-| Wireless CarPlay | ❓ | The 74 firmware *does* ship the wireless-CarPlay GUI (BT pairing + Wi-Fi switch + WAC; see §1) — so it is not purely an aftermarket add-on — but whether this unit's hardware and lower layers run it is unconfirmed. Clone hubs offer it; which firmware they need is disputed ([B-16] against [E-45], [E-48]) |
+| Wireless CarPlay | ❌ on the older board | 74 has it, and turns it on only on a newer board and with one hub (see §1, read in the files). Clone hubs do it with a box of their own; which firmware they need is disputed ([B-16] against [E-45], [E-48]) |
 
 All the ✅ rows require tweak access (ID7 beforehand, serial, or the mp3 method). Gracenote also resets to
 v8 after the v70 flash and can be re-applied.
