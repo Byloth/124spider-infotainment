@@ -99,6 +99,17 @@ extracted packages (the `.up` note above): `versions.ini` gives the DisplayVersi
 2018-07-02; the NA line: 59.00.502 (2017-05-09), 59.00.545 (2018-03-26), 70.00.021 (2018-06-29), 70.00.367
 (2020-04-21), 74.00.324 (2022-08-30).
 
+**What changed in the CarPlay / Android Auto GUI, 70 → 74** (read from the decrypted `/jci/gui` of NA 70.00.100
+and NA 74.00.324; NOTES 2027-01-01). The CarPlay app (`apps/carplay/js/carplayApp.js`) grows about five-fold,
+349 → 1763 lines: 74 adds a whole **wireless-CarPlay** path — Bluetooth pairing keyed by MAC address, then the
+unit switches its own Wi-Fi onto CarPlay (`SwitchWiFiForCarPlay`, `EnableWiFi`) with Apple's WAC handshake and a
+60-second connect timer — *alongside* the wired USB flow, which stays the bulk (84 USB references). **Android
+Auto (`androidautoApp.js`) barely changes (421 → 525 lines) and has no wireless path at all:** Mazda never
+shipped wireless Android Auto on this generation. This is the likely mechanism behind the 74.00.331 warning in
+§1: wireless CarPlay commandeers the single Wi-Fi radio, and AIO tweaks that reconfigure Wi-Fi collide with it.
+Whether *this* unit's hardware can actually carry wireless CarPlay is a separate, lower-layer question this GUI
+reading does not answer.
+
 ## 2. Upgrade rules
 
 1. **≤ 59.00.560 (this includes every Fiat 124 factory build)** → you must pass through **70.00.100A as a
@@ -177,7 +188,7 @@ guidance must state both the classic rule and this nuance, with the confidence l
 | Personal settings, favourites, sound settings | ❌ (re-enter) | Record them first; any re-flash resets to factory |
 | Android Auto "Exit" icon still Mazda | ❌ | AA package is signed; "hasn't been figured out" |
 | Touchscreen inside official Android Auto | ❌ | Disabled by Mazda design (CarPlay touch works when stationary) |
-| Wireless CarPlay | ❓ | Not from Mazda. Clone hubs offer it; which firmware they need is disputed ([B-16] against [E-45], [E-48]) |
+| Wireless CarPlay | ❓ | The 74 firmware *does* ship the wireless-CarPlay GUI (BT pairing + Wi-Fi switch + WAC; see §1) — so it is not purely an aftermarket add-on — but whether this unit's hardware and lower layers run it is unconfirmed. Clone hubs offer it; which firmware they need is disputed ([B-16] against [E-45], [E-48]) |
 
 All the ✅ rows require tweak access (ID7 beforehand, serial, or the mp3 method). Gracenote also resets to
 v8 after the v70 flash and can be re-applied.
